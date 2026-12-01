@@ -2349,29 +2349,85 @@ $e^{-i\pi/4}$ replaced by its conjugate.)
 \bigskip
 
 % ============================================================
-\begin{ncexercise}{Exercise 7.49: (SWAP from Ising coupling)}
-Construct a circuit realizing a SWAP gate using only the primitive
-operations of Section 7.7.4 (single qubit rotations and the Ising
-evolution $\tau$), and simplify it as much as possible.
+% ============================================================
+\begin{ncexercise}{Exercise 7.49: (NMR swap gate)}
+An important chemical application of NMR is measurement of
+connectivity of spins, i.e.\ what protons, carbons, and
+phosphorus atoms are nearest neighbors in a molecule. One pulse
+sequence to do this is known as INADEQUATE (incredible natural
+abundance double quantum transfer experiment -- the art of NMR
+is full of wonderfully creative acronyms). In the language of
+quantum computation, it can be understood as simply trying to
+apply a CNOT between any two resonances; if the CNOT works, the
+two nuclei must be neighbors. Another building block which is
+used in sequences such as TOCSY (total correlation
+spectroscopy) is a swap operation, but not quite in the perfect
+form we can describe simply with quantum gates! Construct a
+quantum circuit using only $e^{-iH/2\hbar J}$, $R_x$, and $R_y$
+operations to implement a swap gate (you may start from the
+circuit in Figure 1.7).
 \end{ncexercise}
 
 \begin{solutionbox}
-Use the standard decomposition
-$\mathrm{SWAP} = \mathrm{CNOT}_{1\to2}\,\mathrm{CNOT}_{2\to1}\,
-\mathrm{CNOT}_{1\to2}$ (Figure 1.7), with each CNOT built as in
-Exercise 7.47 from an Ising evolution $\tau$ sandwiched by single qubit
-rotations. Substituting, the middle CNOT's target rotations and the
-flanking CNOTs' adjacent single qubit operations on the same spin
-partially cancel (rotations about the same axis compose;
-$R_y(\pi/2)R_y(-\pi/2) = I$), leaving a circuit with three $\tau$
-evolutions (which commute with each other, since they are all
-functions of $Z_1Z_2$) surrounded by a reduced set of single qubit
-pulses: since
-$\tau^3 = e^{-i3\pi Z_1Z_2/4} = \tau^{-1}\cdot e^{-i\pi Z_1Z_2}
-= -\tau^{-1}$, the three evolutions collapse to a single free evolution
-of duration $3/2J$ (i.e.\ $\tau^3$, up to a sign absorbed into a
-single qubit phase): a SWAP requires just one net coupling evolution
-plus single qubit rotations.
+Write $\tau = e^{-iH/2\hbar J} = e^{-i\pi Z_1Z_2/4}$ for one
+free evolution period of duration $1/2J$. A swap acts as $+1$
+on the triplet subspace and $-1$ on the singlet. Now
+$S_1\cdot S_2 = (X_1X_2+Y_1Y_2+Z_1Z_2)/4$ has eigenvalue $1/4$
+on the triplet and $-3/4$ on the singlet, so
+\[
+e^{i\pi/4}\,\exp\bigl(-i\pi\,S_1\cdot S_2\bigr)
+\]
+acts as $e^{i\pi/4}e^{-i\pi/4} = 1$ on the triplet and
+$e^{i\pi/4}e^{i3\pi/4} = e^{i\pi} = -1$ on the singlet, which
+is exactly the swap gate:
+\[
+\mathrm{SWAP} = e^{i\pi/4}\,
+\exp\Bigl[-i\frac{\pi}{4}\bigl(X_1X_2+Y_1Y_2+Z_1Z_2\bigr)\Bigr].
+\]
+Since the two-qubit Pauli products $X_1X_2$, $Y_1Y_2$, $Z_1Z_2$
+commute pairwise, the exponential factorizes, and each factor
+is a conjugated Ising evolution. Conjugation by simultaneous
+single qubit rotations rotates the coupling axis:
+\[
+e^{-i\pi X_1X_2/4} =
+\bigl(R_y(\tfrac{\pi}{2})\otimes R_y(\tfrac{\pi}{2})\bigr)\,
+\tau\,
+\bigl(R_y(-\tfrac{\pi}{2})\otimes R_y(-\tfrac{\pi}{2})\bigr),
+\]
+because $R_y(\pi/2)$ rotates $\hat z$ into $\hat x$, and
+similarly
+\[
+e^{-i\pi Y_1Y_2/4} =
+\bigl(R_x(\tfrac{\pi}{2})\otimes R_x(\tfrac{\pi}{2})\bigr)\,
+\tau\,
+\bigl(R_x(-\tfrac{\pi}{2})\otimes R_x(-\tfrac{\pi}{2})\bigr),
+\]
+since $R_x(\pi/2)$ rotates $\hat z$ into $- \hat y$. The
+complete circuit is therefore, in time order (left to right):
+$\tau$ (free evolution, the $Z_1Z_2$ term); then
+$R_x(\pi/2)$ on both spins, a second $\tau$, and
+$R_x(-\pi/2)$ on both spins (the $Y_1Y_2$ term); then
+$R_y(\pi/2)$ on both spins, a third $\tau$, and $R_y(-\pi/2)$
+on both spins (the $X_1X_2$ term). The global factor
+$e^{i\pi/4}$ is an irrelevant overall phase, which NMR never
+observes. Multiplying out all $8\times 8$ matrix elements
+confirms that this circuit equals the swap gate exactly.
+
+The construction suggested by the hint (three CNOT gates from
+Figure 1.7, each built as in Exercise 7.47 from a $\tau$
+evolution sandwiched by single qubit rotations) also works, but
+it cannot be collapsed to a single evolution period: the three
+$\tau$'s do collect into $\tau^3 = -\tau^{-1}$ (since
+$Z_1Z_2 = \pm 1$ on each basis state), i.e.\ a total coupling
+time of $3/2J$, and the single qubit $R_z$ phase corrections
+of the three CNOT circuits survive as nontrivial rotations,
+because they commute with $\tau$ but not with each other's
+$R_x$/$R_y$ pulses. The total free evolution time $3/2J$ is
+the same in both constructions, and it is unavoidable: the
+swap entangles and disentangles maximally, and a single period
+$1/2J$ provides only half the required interaction strength
+(it gives a $\sqrt{\mathrm{SWAP}}$-type operation, cf.\\
+Exercise 7.52).
 \end{solutionbox}
 
 \bigskip
