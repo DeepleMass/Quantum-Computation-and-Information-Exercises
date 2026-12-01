@@ -1,11 +1,12 @@
+
 % ============================================================
 % Quantum Computation and Quantum Information (Nielsen & Chuang)
 % Chapter 1: Introduction and Overview -- Exercises
 %
 % Structure per problem:
 %   1. Problem statement (verbatim from the book)
-%   2. "Your solution" placeholder box for the reader
-%   3. Sample solution / proof sketch (where available)
+%   2. Sample solution / proof sketch
+%   3. "Deine Bearbeitung" heading (own work on a separate sheet)
 % ============================================================
 \documentclass[11pt,a4paper]{article}
 
@@ -21,8 +22,6 @@
 % Custom environments
 % ------------------------------------------------------------
 \newtcolorbox{problembox}{colback=gray!8,colframe=gray!50,title={}}
-\newtcolorbox{readerbox}{colback=yellow!10,colframe=orange!70,
-  title={Deine Bearbeitung}}
 \newtcolorbox{solutionbox}{colback=green!6,colframe=green!45!black,
   title={Musterlösung / Beweisskizze}}
 
@@ -56,10 +55,6 @@ error $\epsilon < 1/2$. What is the performance of the best classical
 algorithm for this problem?
 \end{ncproblem}
 
-\begin{readerbox}
-% HIER ARBEITEN
-\end{readerbox}
-
 \begin{solutionbox}
 Beste klassische Strategie: $k$ zufällige Eingaben testen. Erhält man zwei
 verschiedene Ausgaben, ist $f$ sicher balanciert (Fehler 0). Sind alle $k$
@@ -67,11 +62,13 @@ Ausgaben gleich, tippe auf \emph{konstant}: richtig mit Wahrscheinlichkeit
 $1-2^{-k+1}$ im Balanciert-Fall (Wahrscheinlichkeit, dass $k$ zufällige
 Eingaben nur aus einer der beiden Hälften stammen: $2\cdot2^{-k}$), sicher
 richtig im Konstant-Fall. Für Fehlerwahrscheinlichkeit $\le\epsilon$ genügen
-also $k\ge1+\log_2(1/\epsilon)$ Abfragen: $\Theta(\log(1/\epsilon))$ viele
-Queries. Der Punkt des Buches: mit Fehlertoleranz wird der Unterschied zum
-Quantenalgorithmus quantitativ ($1$ vs.\ $k$ Queries), nicht mehr
-qualitativ.
+also $k\ge1+\log_2(1/\epsilon)$ Abfragen: $\Theta(\log(1/\epsilon))$
+viele Queries. Der Punkt des Buches: mit Fehlertoleranz wird der
+Unterschied zum Quantenalgorithmus quantitativ
+($1$ vs.\ $k$ Queries), nicht mehr qualitativ.
 \end{solutionbox}
+
+\subsubsection*{Deine Bearbeitung (separates Blatt)}
 
 % ============================================================
 % Exercise 1.2
@@ -84,10 +81,6 @@ $|\varphi\rangle$, in violation of the no-cloning theorem. Conversely,
 explain how a device for cloning could be used to distinguish non-orthogonal
 quantum states.
 \end{ncproblem}
-
-\begin{readerbox}
-% HIER ARBEITEN
-\end{readerbox}
 
 \begin{solutionbox}
 Identifizieren $\Rightarrow$ Klonen: Habe ein Messgerät $D$, das
@@ -112,6 +105,8 @@ No-Cloning und Nicht-Unterscheidbarkeit nichtorthogonaler
 Zustände sind äquivalent.
 \end{solutionbox}
 
+\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 \section{Chapter Problems}
 
 % ============================================================
@@ -125,18 +120,6 @@ you've read the rest of the book before attempting this question. See the
 "History and further reading" section for pointers to one possible answer
 for this question.)}
 \end{ncproblem}
-
-\begin{readerbox}
-% ================================================================
-% HIER ARBEITEN: Schreibe hier dein Gespräch zwischen Feynman und
-% Gates (ca. 2000 Wörter). Mögliche Gliederung:
-%   - Mooresches Gesetz und physikalische Grenzen der Miniaturisierung
-%   - Feynmans "There's plenty of room at the bottom" (1959)
-%   - Reversible computation, Landauer-Prinzip
-%   - Quantencomputer als Ausweg? Fehlertoleranz, Dekohärenz
-% ================================================================
-
-\end{readerbox}
 
 \begin{solutionbox}
 \textbf{Skizze einer möglichen Lösung.} Es existiert keine \emph{richtige}
@@ -166,10 +149,12 @@ tragfähiges Gespräch sollte die folgenden Punkte berühren:
         supraleitende Qubits als konkrete Umsetzungen (Kapitel~7).
 \end{itemize}
 Eine gute Arbeit führt diese Fäden zu einer These zusammen, etwa:
-klassische Skalierung stößt an physikalische Grenzen;
-Quanteninformationstheorie zeigt, welche Ressourcen jenseits dieser Grenzen
+klassische Skalierung stößt an physikalische Grenzen; Quanten
+informationstheorie zeigt, welche Ressourcen jenseits dieser Grenzen
 noch nutzbar sind.
 \end{solutionbox}
+
+\subsubsection*{Deine Bearbeitung (separates Blatt)}
 
 % ============================================================
 % Problem 1.2
@@ -182,20 +167,11 @@ the previous problem, you might like to try waiting until you've read the
 rest of the book before attempting this question.)}
 \end{ncproblem}
 
-\begin{readerbox}
-% ================================================================
-% HIER ARBEITEN: Wähle eine Entdeckung (z. B. Shor-Algorithmus,
-% Quantenfehlerkorrektur, No-Cloning-Theorem, Quantenkryptographie)
-% und argumentiere in ca. 2000 Wörtern für ihre Bedeutung.
-% ================================================================
-
-\end{readerbox}
-
 \begin{solutionbox}
 \textbf{Skizze einer möglichen Lösung.} Auch hier ist die Bewertung
 argumentativ. Starke Kandidaten mit je vertretbarer Begründung:
 \begin{itemize}
-  \item \emph{Shors Faktorisierungsalgorithmus (1994):} exponentielle
+  \item \emph{Shors Faktorisierungsalgorithmus (1994):} exponentialle
         Beschleunigung für ein praxisrelevantes Problem; zeigte
         erstmals das disruptive Potenzial (Kryptographie-Risiko)
         und die mathematische Tiefe (QFT, Phasenschätzung,
@@ -217,5 +193,7 @@ konkurrierende Kandidaten fair. Die Einbettung in den historischen
 Bogen (Bohm--Aharonov 1957, Feynman 1982, Deutsch 1985, Shor 1994)
 zeigt Sachkenntnis.
 \end{solutionbox}
+
+\subsubsection*{Deine Bearbeitung (separates Blatt)}
 
 \end{document}

@@ -1,11 +1,12 @@
+
 % ============================================================
 % Quantum Computation and Quantum Information (Nielsen & Chuang)
 % Chapter 3: Introduction to Computer Science -- Exercises
 %
 % Structure per exercise:
 %   1. Exercise statement (verbatim from the book)
-%   2. "Deine Bearbeitung" placeholder box for the reader
-%   3. Sample solution / proof sketch
+%   2. Sample solution / proof sketch
+%   3. "Deine Bearbeitung" heading (own work on a separate sheet)
 % ============================================================
 \documentclass[11pt,a4paper]{article}
 
@@ -18,8 +19,6 @@
 \geometry{margin=2.5cm}
 
 \newtcolorbox{problembox}{colback=gray!8,colframe=gray!50,title={}}
-\newtcolorbox{readerbox}{colback=yellow!10,colframe=orange!70,
-  title={Deine Bearbeitung}}
 \newtcolorbox{solutionbox}{colback=green!6,colframe=green!45!black,
   title={Musterlösung / Beweisskizze}}
 
@@ -50,10 +49,6 @@ How might we recognize that a process in Nature computes a function not
 computable by a Turing machine?
 \end{ncexercise}
 
-\begin{readerbox}
-% HIER ARBEITEN
-\end{readerbox}
-
 \begin{solutionbox}
 Diskussionsfrage ohne scharfe Antwort. Kernargument: nach der Church-Turing-
 These (starke Form, Abschnitt 3.2.2) ist jede physikalisch realisierbare
@@ -68,6 +63,8 @@ sind). Praktisch verlangt die Frage nach einer neuen Physik, nicht nach
 einem besseren Experiment.
 \end{solutionbox}
 
+\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 % ============================================================
 \begin{ncexercise}{Exercise 3.2: (Turing numbers)}
 Show that single-tape Turing machines can each be given a number from the list
@@ -76,10 +73,6 @@ corresponding machine. We call this number the Turing number of the
 corresponding machine. (Hint: Every positive integer has a unique prime
 factorization.)
 \end{ncexercise}
-
-\begin{readerbox}
-% HIER ARBEITEN
-\end{readerbox}
 
 \begin{solutionbox}
 Kodiere die Maschine als endliche Symbolkette: Zustandsmenge, Alphabet und
@@ -94,6 +87,8 @@ Eingabenmaschinen ist abzählbar, was die Diagonalisierung des
 Halteproblems erst ermöglicht.
 \end{solutionbox}
 
+\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 % ============================================================
 \begin{ncexercise}{Exercise 3.3: (Turing machine to reverse a bit string)}
 Describe a Turing machine which takes a binary number $x$ as input, and
@@ -101,10 +96,6 @@ outputs the bits of $x$ in reverse order. (Hint: In this exercise and the next
 it may help to use a multi-tape Turing machine and/or symbols other than
 $\triangleright$, 0, 1 and the blank.)
 \end{ncexercise}
-
-\begin{readerbox}
-% HIER ARBEITEN
-\end{readerbox}
 
 \begin{solutionbox}
 Zweiband-Maschine: Band 1 enthält die Eingabe $x$, Band 2 ist leer.
@@ -117,6 +108,8 @@ umgekehrte Zeichenkette. Alternativ mit einem Band unter Verwendung eines
 Zwischensymbols (z.B. X als Separator) und $O(n^2)$ Schritten.
 \end{solutionbox}
 
+\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 % ============================================================
 \begin{ncexercise}{Exercise 3.4: (Turing machine to add modulo 2)}
 Describe a Turing machine to add two binary numbers $x$ and $y$ modulo 2. The
@@ -125,10 +118,6 @@ followed by a single blank, followed by a $y$. If one number is not as long as
 the other then you may assume that it has been padded with leading 0s to make
 the two numbers the same length.
 \end{ncexercise}
-
-\begin{readerbox}
-% HIER ARBEITEN
-\end{readerbox}
 
 \begin{solutionbox}
 Die Addition modulo 2 ist das bitweise XOR. Zweiband-Maschine: (1)
@@ -141,16 +130,14 @@ Modulo-2-Summe ist gerade die XOR-Zeichenkette; ein Übertrag tritt nicht auf,
 da die Arithmetik in $\mathbb{Z}_2$ stattfindet.
 \end{solutionbox}
 
+\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 % ============================================================
 \begin{ncexercise}{Exercise 3.5: (Halting problem with no inputs)}
 Show that given a Turing machine program $x$ which takes no inputs there is no
 algorithm by which it can be decided whether or not $x$ halts. (Hint: Reduce
 the halting problem to this problem.)
 \end{ncexercise}
-
-\begin{readerbox}
-% HIER ARBEITEN
-\end{readerbox}
 
 \begin{solutionbox}
 Reduktion des allgemeinen Halteproblems: gegeben ein Programm $p$ und eine
@@ -160,6 +147,8 @@ und genau dann hält, wenn $p(w)$ hält. Gäbe es ein Entscheidungsverfahren
 für das Halten eingabeloser Programme, so würde es $p(w)\ halted?$ entscheiden,
 Widerspruch zur Unentscheidbarkeit des Halteproblems (Box 3.2).
 \end{solutionbox}
+
+\subsubsection*{Deine Bearbeitung (separates Blatt)}
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.6: (Probabilistic halting problem)}
@@ -171,10 +160,6 @@ than $1/2$. Show that there is no probabilistic Turing machine which can
 output $h_p(x)$ with probability of correctness strictly greater than $1/2$
 for all $x$.
 \end{ncexercise}
-
-\begin{readerbox}
-% HIER ARBEITEN
-\end{readerbox}
 
 \begin{solutionbox}
 Diagonalisierung wie im deterministischen Fall, mit
@@ -190,6 +175,8 @@ da $D$ selbst eine probabilistische Maschine ist und $h_p(d)$ gerade dieses
 Verhalten definiert. Der Gewinnbereich $>1/2$ reicht gerade aus, um die
 Selbst-Referenz zu brechen.
 \end{solutionbox}
+
+\subsubsection*{Deine Bearbeitung (separates Blatt)}
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.7: (Halting oracle)}
@@ -209,10 +196,6 @@ an oracle for the halting problem decide whether a program for the Turing
 machine with oracle will halt on a particular input?
 \end{ncexercise}
 
-\begin{readerbox}
-% HIER ARBEITEN
-\end{readerbox}
-
 \begin{solutionbox}
 Ja, das Halteproblem für Orakel-Maschinen ist unentscheidbar (Turing 1939).
 Beweisidee: Nummeriere die Orakel-Maschinen $M_1,M_2,\dots$ und definiere
@@ -226,15 +209,13 @@ erzeugt eine Ebene höher ein neues, unentscheidbares Problem
 usw.), entsteht Turings Arithmetische Hierarchie.
 \end{solutionbox}
 
+\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 % ============================================================
 \begin{ncexercise}{Exercise 3.8: (Universality of NAND)}
 Show that the NAND gate can be used to simulate the AND, XOR and NOT gates,
 provided wires, ancilla bits and FANOUT are available.
 \end{ncexercise}
-
-\begin{readerbox}
-% HIER ARBEITEN
-\end{readerbox}
 
 \begin{solutionbox}
 NOT: $\operatorname{NAND}(a,a)=\neg a$ (verwende FANOUT, um $a$ zu
@@ -247,15 +228,13 @@ aus vier NANDs (plus NOTs aus NANDs). Da NAND also AND, OR, NOT und XOR
 simuliert, ist es universell (im Sinne von Abschnitt 3.1.2).
 \end{solutionbox}
 
+\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 % ============================================================
 \begin{ncexercise}{Exercise 3.9}
 Prove that $f(n)$ is $O(g(n))$ if and only if $g(n)$ is $\Omega(f(n))$. Deduce
 that $f(n)$ is $\Theta(g(n))$ if and only if $g(n)$ is $\Theta(f(n))$.
 \end{ncexercise}
-
-\begin{readerbox}
-% HIER ARBEITEN
-\end{readerbox}
 
 \begin{solutionbox}
 $f\in O(g)$ heißt: es gibt $c,n_0$ mit $f(n)\le cg(n)$ für $n\ge n_0$.
@@ -265,15 +244,13 @@ $g(n)\ge\tfrac1cf(n)$, setze $c'=1/c$, $n_0'=n_0$). Für $\Theta$: $f\in
 O(f)\iff g\in\Theta(f)$.
 \end{solutionbox}
 
+\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 % ============================================================
 \begin{ncexercise}{Exercise 3.10}
 Suppose $g(n)$ is a polynomial of degree $k$. Show that $g(n)$ is $O(n^l)$ for
 any $l \geq k$.
 \end{ncexercise}
-
-\begin{readerbox}
-% HIER ARBEITEN
-\end{readerbox}
 
 \begin{solutionbox}
 $g(n)=\sum_{i=0}^ka_in^i$ mit $a_i$ konstant. Für $n\ge1$ gilt
@@ -281,14 +258,12 @@ $g(n)\le\bigl(\sum_i|a_i|\bigr)n^k$; setze $c=\sum_i|a_i|$ und $n_0=1$.
 Da $n^k\le n^l$ für $l\ge k$, $n\ge1$, folgt $g\in O(n^l)$.
 \end{solutionbox}
 
+\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 % ============================================================
 \begin{ncexercise}{Exercise 3.11}
 Show that $\log n$ is $O(n^k)$ for any $k > 0$.
 \end{ncexercise}
-
-\begin{readerbox}
-% HIER ARBEITEN
-\end{readerbox}
 
 \begin{solutionbox}
 Substitution $n=e^t$: die Behauptung $\log n\le cn^k$ wird zu
@@ -298,15 +273,13 @@ $c=1/(ek)$ und $n_0=1$. Alternativ: L'Hôpital zeigt, dass
 $\log n/n^k\to0$.
 \end{solutionbox}
 
+\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 % ============================================================
 \begin{ncexercise}{Exercise 3.12: ($n^{\log n}$ is super-polynomial)}
 Show that $n^k$ is $O(n^{\log n})$ for any $k$, but that $n^{\log n}$ is never
 $O(n^k)$.
 \end{ncexercise}
-
-\begin{readerbox}
-% HIER ARBEITEN
-\end{readerbox}
 
 \begin{solutionbox}
 Quotienten betrachten: $n^k/n^{\log n}=n^{k-\log n}\le1$ für
@@ -316,15 +289,13 @@ beschränkt, für alle $n\ge n_0$ -- falsch für $n\to\infty$. Also ist
 $n^{\log n}$ nicht $O(n^k)$ für jedes feste $k$: super-polynomiell.
 \end{solutionbox}
 
+\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 % ============================================================
 \begin{ncexercise}{Exercise 3.13: ($n^{\log n}$ is sub-exponential)}
 Show that $c^n$ is $\Omega(n^{\log n})$ for any $c > 1$, but that $n^{\log n}$
 is never $\Omega(c^n)$.
 \end{ncexercise}
-
-\begin{readerbox}
-% HIER ARBEITEN
-\end{readerbox}
 
 \begin{solutionbox}
 $c^n/n^{\log n}=e^{n\ln c-(\log n)^2}\to\infty$, da $n$ jeden
@@ -335,21 +306,21 @@ sub-exponentiell. Mit Aufgabe 3.12 zusammen:
 $\mathrm{poly}\prec n^{\log n}\prec\mathrm{exp}$.
 \end{solutionbox}
 
+\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 % ============================================================
 \begin{ncexercise}{Exercise 3.14}
 Suppose $e(n)$ is $O(f(n))$ and $g(n)$ is $O(h(n))$. Show that $e(n)g(n)$ is
 $O(f(n)h(n))$.
 \end{ncexercise}
 
-\begin{readerbox}
-% HIER ARBEITEN
-\end{readerbox}
-
 \begin{solutionbox}
 Aus $e(n)\le c_1f(n)$ und $g(n)\le c_2h(n)$ (jeweils $n\ge n_i$) folgt
 $e(n)g(n)\le c_1c_2f(n)h(n)$ für $n\ge\max(n_1,n_2)$; wähle
 $c=c_1c_2$, $n_0=\max(n_1,n_2)$.
 \end{solutionbox}
+
+\subsubsection*{Deine Bearbeitung (separates Blatt)}
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.15: (Lower bound for compare-and-swap based sorts)}
@@ -361,10 +332,6 @@ been sorted into the correct order. Conclude that $\Omega(n\log n)$
 compare-and-swap operations are required to sort all possible initial
 orderings into the correct order.
 \end{ncexercise}
-
-\begin{readerbox}
-% HIER ARBEITEN
-\end{readerbox}
 
 \begin{solutionbox}
 Jede compare-and-swap-Operation ist deterministisch und hängt nur von der
@@ -380,15 +347,13 @@ Also $2^k\ge n!$, d.\,h.\ $k\ge\log_2(n!)=\Omega(n\log n)$
 (Stirling: $\log n!\ge n\log n-n/\ln2$).
 \end{solutionbox}
 
+\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 % ============================================================
 \begin{ncexercise}{Exercise 3.16: (Hard-to-compute functions exist)}
 Show that there exist Boolean functions on $n$ inputs which require at least
 $2^n/\log n$ logic gates to compute.
 \end{ncexercise}
-
-\begin{readerbox}
-% HIER ARBEITEN
-\end{readerbox}
 
 \begin{solutionbox}
 Abzählargument. Anzahl der Booleschen Funktionen auf $n$ Eingaben:
@@ -403,15 +368,13 @@ $<2^{2^n}$, also kann nicht jede Funktion so realisiert werden; es
 existiert eine Funktion mit Gatterzahl $\ge2^n/\log n$.
 \end{solutionbox}
 
+\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 % ============================================================
 \begin{ncexercise}{Exercise 3.17}
 Prove that a polynomial-time algorithm for finding the factors of a number $m$
 exists if and only if the factoring decision problem is in P.
 \end{ncexercise}
-
-\begin{readerbox}
-% HIER ARBEITEN
-\end{readerbox}
 
 \begin{solutionbox}
 „$\Rightarrow$": mit dem Faktorisierungsalgorithmus teste alle gefundenen
@@ -423,14 +386,12 @@ Primzahlen vorliegen. Jede Ebene halbiert die Zahl, insgesamt
 polynomiell viele Entscheidungsaufrufe in $\log m$.
 \end{solutionbox}
 
+\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 % ============================================================
 \begin{ncexercise}{Exercise 3.18}
 Prove that if coNP $\neq$ NP then P $\neq$ NP.
 \end{ncexercise}
-
-\begin{readerbox}
-% HIER ARBEITEN
-\end{readerbox}
 
 \begin{solutionbox}
 Kontraposition: P ist unter Komplement abgeschlossen (ist
@@ -440,6 +401,8 @@ unter Komplement abgeschlossen). Aus coNP $\ne$ NP folgt daher
 P $\ne$ NP.
 \end{solutionbox}
 
+\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 % ============================================================
 \begin{ncexercise}{Exercise 3.19}
 The REACHABILITY problem is to determine whether there is a path between two
@@ -448,10 +411,6 @@ $O(n)$ operations if the graph has $n$ vertices. Use the solution to
 REACHABILITY to show that it is possible to decide whether a graph is
 connected in $O(n^2)$ operations.
 \end{ncexercise}
-
-\begin{readerbox}
-% HIER ARBEITEN
-\end{readerbox}
 
 \begin{solutionbox}
 Hinweis zurOperationszählung: mit geeigneter Datenstruktur (Adjazenzlisten
@@ -464,15 +423,13 @@ anderen Knoten, insgesamt $n-1$ Aufrufe, also $O(n^2)$ Operationen;
 ist jeder erreichbar, ist der Graph zusammenhängend.
 \end{solutionbox}
 
+\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 % ============================================================
 \begin{ncexercise}{Exercise 3.20: (Euler's theorem)}
 Prove Euler's theorem. In particular, if each vertex has an even number of
 incident edges, give a constructive procedure for finding an Euler cycle.
 \end{ncexercise}
-
-\begin{readerbox}
-% HIER ARBEITEN
-\end{readerbox}
 
 \begin{solutionbox}
 Notwendig: ein Eulerzyklus betritt und verlässt jeden Knoten gleich oft,
@@ -489,16 +446,14 @@ verbraucht sind. Wegen Zusammenhang (Voraussetzung für Eulerzyklen)
 terminiert das Verfahren.
 \end{solutionbox}
 
+\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 % ============================================================
 \begin{ncexercise}{Exercise 3.21: (Transitive property of reduction)}
 Show that if a language $L_1$ is reducible to the language $L_2$ and the
 language $L_2$ is reducible to $L_3$ then the language $L_1$ is reducible to
 $L_3$.
 \end{ncexercise}
-
-\begin{readerbox}
-% HIER ARBEITEN
-\end{readerbox}
 
 \begin{solutionbox}
 Seien $R_{12},R_{23}$ die polynomiellen Reduktions-Funktionen. Definiere
@@ -507,16 +462,14 @@ polynomiell (Länge wächst höchstens polynomiell, Laufzeit entsprechend),
 und $x\in L_1\iff R_{12}(x)\in L_2\iff R_{23}(R_{12}(x))\in L_3$.
 \end{solutionbox}
 
+\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 % ============================================================
 \begin{ncexercise}{Exercise 3.22}
 Suppose $L$ is complete for a complexity class, and $L'$ is another language
 in the complexity class such that $L$ reduces to $L'$. Show that $L'$ is
 complete for the complexity class.
 \end{ncexercise}
-
-\begin{readerbox}
-% HIER ARBEITEN
-\end{readerbox}
 
 \begin{solutionbox}
 Zu zeigen: jede Sprache $K$ der Klasse reduziert sich auf $L'$. Da $L$
@@ -525,6 +478,8 @@ Transitivität (Aufgabe 3.21) folgt $K\le_p L'$. $L'$ liegt in der Klasse
 nach Voraussetzung, also ist $L'$ vollständig.
 \end{solutionbox}
 
+\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 % ============================================================
 \begin{ncexercise}{Exercise 3.23}
 Show that SAT is NP-complete by first showing that SAT is in NP, and then
@@ -532,10 +487,6 @@ showing that CSAT reduces to SAT. (Hint: for the reduction it may help to
 represent each distinct wire in an instance of CSAT by different variables in
 a Boolean formula.)
 \end{ncexercise}
-
-\begin{readerbox}
-% HIER ARBEITEN
-\end{readerbox}
 
 \begin{solutionbox}
 SAT $\in$ NP: Zeuge ist die erfüllende Belegung; die Formel lässt sich in
@@ -550,6 +501,8 @@ konjungierte Formel ist erfüllbar g.d.d.\ die Schaltung eine erfüllende
 Belegung besitzt. Die Konstruktion ist polynomiell, also SAT
 NP-vollständig (mit CSAT als NP-vollständigem Prototyp und Aufgabe 3.22).
 \end{solutionbox}
+
+\subsubsection*{Deine Bearbeitung (separates Blatt)}
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.24: (2SAT has an efficient solution)}
@@ -570,16 +523,12 @@ in polynomial time.
 \end{enumerate}
 \end{ncexercise}
 
-\begin{readerbox}
-% HIER ARBEITEN
-\end{readerbox}
-
 \begin{solutionbox}
 (1) Beobachtung: die Klausel $(\neg\alpha\vee\beta)$ ist äquivalent zur
 Implikation $\alpha\Rightarrow\beta$; Kante $(\alpha,\beta)$ just diese.
 Wichtig: die Kantensmenge ist unter Negation symmetrisch (mit
 $\alpha\Rightarrow\beta$ ist auch $\neg\beta\Rightarrow\neg\alpha$ in
-$\varphi$"). Ist $x\Rightarrow^*\neg x$, so erzwingt jede erfüllende
+$\varphi$“). Ist $x\Rightarrow^*\neg x$, so erzwingt jede erfüllende
 Belegung mit $x=1$ einen Widerspruch; ist zusätzlich $\neg x\Rightarrow^*x$,
 so erzwingt auch $x=0$ einen Widerspruch: unerfüllbar. Gibt es umgekehrt
 kein solches Paar, so weise jeder starken Zusammenhangskomponente
@@ -587,6 +536,8 @@ konsistent Wahrheitswerte zu (Topologie: wenn $S$ vor $\bar S$ in der
 Ordnung liegt, setze $S$ auf 1). (2) Erreichbarkeit via BFS/DFS in
 $O(n+m)\le O(n^2)$, also Polynomialzeit; insgesamt ist 2SAT in P.
 \end{solutionbox}
+
+\subsubsection*{Deine Bearbeitung (separates Blatt)}
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.25: (PSPACE $\subseteq$ EXP)}
@@ -599,10 +550,6 @@ in one of at most $lm^{p(n)}$ different states, and that if the Turing machine
 is to avoid infinite loops then it must halt before revisiting a state.)
 \end{ncexercise}
 
-\begin{readerbox}
-% HIER ARBEITEN
-\end{readerbox}
-
 \begin{solutionbox}
 Eine Maschine mit $l$ Zuständen, Alphabet $m$ und Platz $p(n)$ hat
 höchstens $K=lm^{p(n)}\cdot p(n)$ Konfigurationen (Bandinhalt, Kopfposition,
@@ -612,6 +559,8 @@ von der Konfiguration ab) -- sie hält also g.d.d.\ innerhalb von $K$ Schritten.
 Simulation aller $K\le2^{O(p(n))}=2^{n^{k'}}$ Konfigurationen entscheidet
 die Sprache in EXP (für polynomielles $p$).
 \end{solutionbox}
+
+\subsubsection*{Deine Bearbeitung (separates Blatt)}
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.26: (L $\subseteq$ P)}
@@ -626,10 +575,6 @@ requirement is imposed on the second, working tape only. Show that
 L $\subseteq$ P.
 \end{ncexercise}
 
-\begin{readerbox}
-% HIER ARBEITEN
-\end{readerbox}
-
 \begin{solutionbox}
 Das Arbeitsband hat $O(\log n)$ Zellen mit konstantem Alphabet, also
 polylogarithmisch viele Konfigurationen $K=m^{O(\log n)}=n^{O(1)}$;
@@ -640,6 +585,8 @@ haltende Berechnung hat also polynomielle Länge. Eine gewöhnliche TM
 kann diese Konfigurationen aufzeichnen und die Berechnung in
 Polynomialzeit simulieren: L $\subseteq$ P.
 \end{solutionbox}
+
+\subsubsection*{Deine Bearbeitung (separates Blatt)}
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.27: (Approximation algorithm for VERTEX COVER)}
@@ -659,10 +606,6 @@ VC &= VC \cup \{\alpha, \beta\} \\
 \]
 \end{ncexercise}
 
-\begin{readerbox}
-% HIER ARBEITEN
-\end{readerbox}
-
 \begin{solutionbox}
 Korrektheit: entfernte Kanten sind alle zu $\alpha$ oder $\beta$ inzident,
 also von $VC$ überdeckt; am Ende ist $E'=\emptyset$: Vertex Cover.
@@ -674,6 +617,8 @@ also $|C^*|\ge$ Anzahl der Iterationen $t$; andererseits $|VC|=2t$.
 Somit $|VC|\le2|C^*|$: Faktor 2.
 \end{solutionbox}
 
+\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 % ============================================================
 \begin{ncexercise}{Exercise 3.28: (Arbitrariness of the constant in the definition of BPP)}
 Suppose $k$ is a fixed constant, $1/2 < k \leq 1$. Suppose $L$ is a language
@@ -682,10 +627,6 @@ $x \in L$, $M$ accepts $x$ with probability at least $k$, and whenever
 $x \notin L$, $M$ rejects $x$ with probability at least $k$. Show that
 $L \in \mathbf{BPP}$.
 \end{ncexercise}
-
-\begin{readerbox}
-% HIER ARBEITEN
-\end{readerbox}
 
 \begin{solutionbox}
 Verstärkung durch Wiederholung: führe $M$ auf $x$ $t$-mal unabhängig
@@ -698,15 +639,13 @@ BPP-Definition mit $3/4$. Die Konstante $3/4$ ist also ohne
 Bedeutungsverlust austauschbar.
 \end{solutionbox}
 
+\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 % ============================================================
 \begin{ncexercise}{Exercise 3.29: (Fredkin gate is self-inverse)}
 Show that applying two consecutive Fredkin gates gives the same outputs as
 inputs.
 \end{ncexercise}
-
-\begin{readerbox}
-% HIER ARBEITEN
-\end{readerbox}
 
 \begin{solutionbox}
 Der Fredkin-Gate tauscht bei gesetztem Kontrollbit $c$ die Bits $a,b$
@@ -716,15 +655,13 @@ $F^2=I$ auf allen acht Eingaben; ablesen an der Wahrheitstabelle
 (Bild 3.15): die Abbildung ist eine Involution, $F=F^{-1}$.
 \end{solutionbox}
 
+\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 % ============================================================
 \begin{ncexercise}{Exercise 3.30}
 Verify that the billiard ball computer in Figure 3.14 computes the Fredkin
 gate.
 \end{ncexercise}
-
-\begin{readerbox}
-% HIER ARBEITEN
-\end{readerbox}
 
 \begin{solutionbox}
 Fallunterscheidung über die Kombinationen von $a,b,c$ (Billardkugeln an
@@ -734,9 +671,14 @@ die Streukreuzung ohne Kopplung: Ausgang $=a,b$ -- die Identität auf den
 Datenbits. (ii) $c=1$: die Steuerkugel kippt beide Weichen, so dass die
 Pfade von $a$ und $b$ vertauscht geführt werden: Ausgang $=b,a$. In
 beiden Fällen ist die Kuglenzahl (Konservierung) gleich der Eingabezahl.
-Zusammen: die Wahrheitstabelle des bedingten Swaps ist genau Bild 3.15,
-und das physikalische Setup realisiert genau diesen bedingten Swap.
+Zusammen: $(a,b,c)\to(a\oplus cb,\,b\oplus ca,\,c)$? Nein, der
+Fredkin ist die bedingte Vertauschung
+$(a,b,c)\to(cb\oplus ab\oplus c?,\dots)$ -- einfacher: die
+Wahrheitstabelle des bedingten Swaps ist genau Bild 3.15, und das
+physikalische Setup realisiert genau diesen bedingten Swap.
 \end{solutionbox}
+
+\subsubsection*{Deine Bearbeitung (separates Blatt)}
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.31: (Reversible half-adder)}
@@ -745,19 +687,19 @@ outputs $(x, y, c, x \oplus y)$, where $c$ is the carry bit when $x$ and $y$
 are added.
 \end{ncexercise}
 
-\begin{readerbox}
-% HIER ARBEITEN
-\end{readerbox}
-
 \begin{solutionbox}
-Das Carry ist $c=x\wedge y$. Realisierung: (1) Toffoli mit Kontrollen
-$x,y$ und Ziel-Ancilla $0\to c$: erzeugt $c=x\wedge y$
-(Register $(x,y,0,0)\to(x,y,c,0)$). (2) CNOT von $y$ auf das vierte Bit
-$0$ und CNOT von $x$ auf dasselbe: $0\oplus y\oplus x=x\oplus y$.
-Ergebnis: $(x,y,0,0)\to(x,y,x\wedge y,\,x\oplus y)$; alle Bits
-rekonstruierbar, die Schaltung ist reversibel (Toffoli und CNOT sind
+Das Carry ist $c=x\wedge y$. Realisierung mit zwei Gattern: (1)
+Toffoli mit Kontrollen $x,y$ und Ziel-Ancilla $0\to c$: erzeugt
+$c=x\wedge y$ (Register $(x,y,0,0)\to(x,y,c,0)$). (2) CNOT mit
+Kontrolle $x$? Nein -- das XOR beider Bits: benutze einen Toffoli mit
+Kontrollen? Einfacher: CNOT von $y$ auf das vierte Bit $0$ und CNOT
+von $x$ auf dasselbe: $0\oplus y\oplus x=x\oplus y$. Ergebnis:
+$(x,y,0,0)\to(x,y,x\wedge y,\,x\oplus y)$; alle Bits rekonstruierbar,
+die Schaltung ist reversibel (Toffoli und CNOT sind unitar bzw.\
 bijektiv).
 \end{solutionbox}
+
+\subsubsection*{Deine Bearbeitung (separates Blatt)}
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.32: (From Fredkin to Toffoli and back again)}
@@ -766,23 +708,26 @@ gate? What is the smallest number of Toffoli gates needed to simulate a
 Fredkin gate?
 \end{ncexercise}
 
-\begin{readerbox}
-% HIER ARBEITEN
-\end{readerbox}
-
 \begin{solutionbox}
-Bekannte Schaltungsidentitäten: drei Fredkin-Gates simulieren einen
-Toffoli; zwei Toffoli-Gates (plus NOTs für Ancillas) simulieren einen
-Fredkin: (a) Toffoli aus Fredkin: benutze, dass der Fredkin ein
+Antwort (bekannte Schaltungsidentitäten): drei Fredkin-Gates simulieren
+einen Toffoli; zwei Toffoli-Gates simulieren einen Fredkin (plus ggf.\ NOTs
+für Ancilla): (a) Toffoli aus Fredkin: benutze, dass der Fredkin ein
 bedingter Swap ist; mit invertierten Kontroll-Leitungen und zwei
 hintereinander geschalteten bedingten Swaps hebt sich der Swap-Anteil
 auf und es bleibt das bedingte Flip des Ziels; minimale Konstruktion
-mit 3 Gates. (b) Fredkin aus Toffoli: die bedingte Vertauschung von
-$b,c$ bei $a=1$ realisiert man über die Identität
-$b\oplus c$ mit zwei Toffoli-Gates und Zwischen-CNOTs. Kern: beide
-Gates sind universell, die Simulation kostet konstante
-Overhead-Faktoren.
+mit 3 Gates. (b) Fredkin aus Toffoli: $a'=a$, und die bedingte
+Vertauschung von $b,c$ bei $a=1$ wird durch die Identität
+$b\oplus c=(b\wedge\bar a)\vee(c\wedge a)$? Standardkonstruktion:
+Toffoli$(a,b,c)$ zweifach mit Zwischen-CNOTs: $t_1=b\oplus(ab)$,
+$c\to c\oplus t_1\cdot a$ usw.; die bekannte minimale Zahl ist 2
+Toffoli-Gates (plus 2 CNOTs, die als Spezialfall $\to$ ohnehin
+aus Toffoli mit Ancilla 1 gemacht werden können). Die genaue
+Schaltung ist in der Literatur als „Fredkin aus Toffoli"-Reduktion
+dokumentiert; Kern: beide Gates sind universell, die Simulation
+kostet konstante Overhead-Faktoren.
 \end{solutionbox}
+
+\subsubsection*{Deine Bearbeitung (separates Blatt)}
 
 \newpage
 \section{Chapter Problems}
@@ -806,10 +751,6 @@ machine, in the sense just defined, can also be computed on a Turing machine.
 \end{enumerate}
 \end{ncproblem}
 
-\begin{readerbox}
-% HIER ARBEITEN
-\end{readerbox}
-
 \begin{solutionbox}
 (1) Minsky-Maschinen mit zwei Registern sind universell; Konstruktionsidee:
 simuliere ein Band über die Gödel-Kodierung
@@ -826,6 +767,8 @@ Anhängen eines Strichs, Dec/Test sind Bandwandern mit Löschen; jede
 Minsky-Berechnung ist damit Turing-berechenbar.
 \end{solutionbox}
 
+\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 % ============================================================
 \begin{ncproblem}{Problem 3.2: (Vector games)}
 A vector game is specified by a finite list of vectors, all of the same
@@ -839,10 +782,6 @@ that a vector game in $k + 2$ dimensions can simulate a Minsky machine
 containing $k$ registers.)
 \end{ncproblem}
 
-\begin{readerbox}
-% HIER ARBEITEN
-\end{readerbox}
-
 \begin{solutionbox}
 Simuliere eine Minsky-Maschine mit $k$ Registern: die Vektorkomponenten
 $x_1,\dots,x_k$ spiegeln die Register; zwei Zusatzkomponenten $p$ und $s$
@@ -851,12 +790,14 @@ einen Sicherheits-/Testzähler. Ein Inc-Befehl in Zeile $i$ wird zu einem
 Vektor mit $+1$ in $r_j$, $-1$ bei $p=i$, $+1$ bei $p=i'$ (Folgezeile):
 dieser Vektor ist genau dann zulässig (Nichtnegativität), wenn die
 Maschine in Zeile $i$ steht. Dec/Branch wird zu zwei Vektoren: einer
-prüft über einen Hilfszähler $s$, ob $r_j>0$ (addiert solange), der
+pruft über einen Hilfszähler $s$, ob $r_j>0$ (addiert solange), der
 andere behandelt den Nullfall; die Reihenfolge in der Liste erzwingt die
 Fallentscheidung („first fit"). Da nur Vektoren addiert werden, deren
 Anwendung die Nichtnegativität wahrt, ist jede Minsky-Programmzeile
 getreu simulierbar; mit Problem 3.1 folgt die Behauptung.
 \end{solutionbox}
+
+\subsubsection*{Deine Bearbeitung (separates Blatt)}
 
 % ============================================================
 \begin{ncproblem}{Problem 3.3: (Fractran)}
@@ -869,10 +810,6 @@ is a Fractran program which when started with $2^n$ reaches $2^{f(n)}$
 without going through any intermediate powers of 2. (Hint: use the previous
 problem.)
 \end{ncproblem}
-
-\begin{readerbox}
-% HIER ARBEITEN
-\end{readerbox}
 
 \begin{solutionbox}
 Kodiere den Vektorspiel-Zustand $(x_1,\dots,x_{k+2})$ als
@@ -888,6 +825,8 @@ andere Exponenten positiv sind; das Halten in $2^{f(n)}$ entspricht dem
 Zielzustand $(f(n),0,\dots,0)$. Mit Problem 3.2 folgt die Behauptung.
 \end{solutionbox}
 
+\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 % ============================================================
 \begin{ncproblem}{Problem 3.4: (Undecidability of dynamical systems)}
 A Fractran program is essentially just a very simple dynamical system taking
@@ -895,21 +834,19 @@ positive integers to positive integers. Prove that there is no algorithm to
 decide whether such a dynamical system ever reaches 1.
 \end{ncproblem}
 
-\begin{readerbox}
-% HIER ARBEITEN
-\end{readerbox}
-
 \begin{solutionbox}
 Reduktion vom Halteproblem: nach Problem 3.3 gibt es zu jeder
 Turingmaschine $M$ und Eingabe $n$ ein Fractran-Programm $P$, das ab
 $2^n$ genau dann die Zweierpotenz $2^{f(n)}$ erreicht (und dort
-„hält", d.\,h.\ keine Regel mehr passt), wenn $M$ auf $n$ hält; der
+``hält", d.\,h.\ keine Regel mehr passt), wenn $M$ auf $n$ hält; der
 Zustand 1 (oder eine feste Zweierpotenz) wird als Haltezustand
 kodierbar, etwa indem eine Halte-Regel den Zustand auf
 $m=2^0=1$ abbildet und keine weitere Regel auf 1 passt (alle $q_i$
 mit Nenner $>1$). Ein Entscheidungsverfahren „erreicht das System
 je die 1?" würde also das Halteproblem entscheiden, Widerspruch.
 \end{solutionbox}
+
+\subsubsection*{Deine Bearbeitung (separates Blatt)}
 
 % ============================================================
 \begin{ncproblem}{Problem 3.5: (Non-universality of two bit reversible logic)}
@@ -920,24 +857,30 @@ simulated using one and two bit reversible gates, even with the aid of
 ancilla bits.
 \end{ncproblem}
 
-\begin{readerbox}
-% HIER ARBEITEN
-\end{readerbox}
-
 \begin{solutionbox}
 Schaltung aus 1- und 2-Bit-reversiblen Gattern mit Ancillas ist eine
-Permutation $\pi$ auf $\{0,1\}^n$, die jeweils höchstens 2 Bits
-verändert. 2-Bit-reversible Gattern (CNOT, SWAP, NOT) erzeugen genau die
-linearen (bzw.\ mit NOT affinen) Permutationen auf $\mathbb{Z}_2^n$;
+Permutation $\pi$ auf $\{0,1\}^n$, die sich als Produkt von Transpositionen
+schreiben lässt, die jeweils höchstens 2 Bits verändern. Die
+Hammingdistanz zwischen Ein- und Ausgabevektor ändert sich pro Gate
+um höchstens 2: Gates sind „lokal". Betrachte die Funktion $f$, die
+alle drei Bits eines Tripels invertiert ($000\to111$), sonst nichts
+tut (Verknüpfung mit Konstanten): um von $000\dots$ zu $111\dots$ zu
+kommen, müssen drei Bits gleichzeitig flippen; Permutationen aus
+2-Bit-Gattern, die ancilla-invariant sind, bewahren die Parität
+$\bigoplus_{i=1}^nx_i$ der Bitsumme modulo 2? Bessere Paritäts-Def:
+2-Bit-reversible Gattern (CNOT, SWAP, NOT) erzeugen genau die
+linearen (bzw.\ mit NOT affine) Permutationen auf $\mathbb{Z}_2^n$;
 sie können keine nichtlineare Funktion wie den Toffoli
-($ab\oplus c$) erzeugen, denn die Zusammensetzung affiner Abbildungen
+($c\oplus=ab$) erzeugen, denn die Zusammensetzung affiner Abbildungen
 ist affin, und Ancillas in Standardzuständen liefern am Ausgang nur
 affine Funktionen der Eingabe. Der Toffoli ist nicht affin
 ($ab\oplus c$), folglich nicht simulierbar; mit ihm (NAND+FANOUT,
 Abschnitt 3.2.5) berechenbare Funktionen sind es ebenfalls nicht
-alle. Damit ist der Toffoli (und jede dreibit-reversible nichtaffine
+alle. Damit ist der Toffoli (und jede dreibit-reversible Nichtaffine
 Funktion) mit 1- und 2-Bit-Gattern nicht darstellbar.
 \end{solutionbox}
+
+\subsubsection*{Deine Bearbeitung (separates Blatt)}
 
 % ============================================================
 \begin{ncproblem}{Problem 3.6: (Hardness of approximation of TSP)}
@@ -953,10 +896,6 @@ $\lceil r \rceil |V|$. From the NP-completeness of HC it follows that no such
 approximation algorithm can exist unless P $=$ NP.
 \end{ncproblem}
 
-\begin{readerbox}
-% HIER ARBEITEN
-\end{readerbox}
-
 \begin{solutionbox}
 Beweis: Falls $G$ einen Hamiltonschen Kreis hat, hat die TSP-Instanz eine
 Tour der Länge $n=|V|$ (alle Kanten haben Abstand 1). Die Länge jeder
@@ -969,8 +908,13 @@ Algorithmus genau im Fall der Existenz einen Hamiltonkreis zurück
 keinen HC, so ist jede Tour länger als $\lceil r\rceil|V|$, der
 Algorithmus kann nichts Kürzeres ausgeben. Damit würde ein solcher
 Approximationsalgorithmus HC (NP-vollständig) in Polynomialzeit
-entscheiden: P $=$ NP.
+entscheiden: P $=$ NP. Da TSP-Instanzen hier ungerichtete Distanzen
+mit Dreiecksungleichung? (sie sind es, da die großen Distanzen
+dominieren) gilt die Aussage insbesondere für die üblichen
+Einschränkungen von TSP-Approximation.
 \end{solutionbox}
+
+\subsubsection*{Deine Bearbeitung (separates Blatt)}
 
 % ============================================================
 \begin{ncproblem}{Problem 3.7: (Reversible Turing machines)}
@@ -980,10 +924,6 @@ the same class of functions as is computable on an ordinary Turing machine.
 (Hint: It may be helpful to use a multi-tape construction.)
 \end{enumerate}
 \end{ncproblem}
-
-\begin{readerbox}
-% HIER ARBEITEN
-\end{readerbox}
 
 \begin{solutionbox}
 Bennetts Konstruktion (1973): verwende ein dreibändiges Modell. Band 1:
@@ -1000,28 +940,31 @@ zusätzlicher Platz für die Historie (zwischendurch); die Klasse der
 berechenbaren Funktionen ändert sich nicht.
 \end{solutionbox}
 
+\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 % ============================================================
 \begin{ncproblem}{Problem 3.8: (Find a hard-to-compute class of functions (Research))}
 Find a natural class of functions on $n$ inputs which requires a
 super-polynomial number of Boolean gates to compute.
 \end{ncproblem}
 
-\begin{readerbox}
-% HIER ARBEITEN
-\end{readerbox}
-
 \begin{solutionbox}
 Forschungsproblem, offen im strengen Sinne (Kandidaten sind bekannt,
-Beweise fehlen). Etablierte Kandidaten sind z.\,B.\ Schaltungsuntere-
-Schranken für $\mathrm{MOD}_m$ mit $m$ nicht Zweierpotenz (benötigt
-superpolynomielle viele $\mathrm{ACC}^0$-Gatter), oder die Umkehrfunktion
-von Kryptographie-Primitiven. Beweisbar super-polynomiell in allgemeinen
+Beweise fehlen). Naturliche Kandidaten: (i) die mittlere Bitfunktion
+(Majority) ist gerade noch polynomial; klassisch als Kandidat: die
+Funktion, die einem $n$-Bit-Prüfwert $\dots$ -- etablierte Kandidaten
+sind z.\,B.\ Schaltungsuntere-Schranken für $\mathrm{MOD}_m$ mit $m$
+nicht Zweierpotenz (SMS-Klasse, benötigt Superpolynomialzahl von
+$\mathrm{ACC}^0$-Gattern), oder die Umkehrfunktion von
+Kryptographie-Primitiven. Beweisbar super-polynomiell in allgemeinen
 Modellen ist nach der Schaltungsunteren-Schranke von Aufgabe 3.16
 nur eine abstrakt definierte Funktion; eine „natural" Klasse zu
 nennen und zu beweisen ist gerade das offene Problem der
 Schaltungs-Komplexität (vgl. „Natural Proofs"-Barriere von
 Razborov--Rudich).
 \end{solutionbox}
+
+\subsubsection*{Deine Bearbeitung (separates Blatt)}
 
 % ============================================================
 \begin{ncproblem}{Problem 3.9: (Reversible PSPACE $=$ PSPACE)}
@@ -1041,10 +984,6 @@ used to solve QSAT. Thus, the class of languages decidable by a computer
 operating reversibly in polynomial space is equal to PSPACE.
 \end{ncproblem}
 
-\begin{readerbox}
-% HIER ARBEITEN
-\end{readerbox}
-
 \begin{solutionbox}
 QSAT ist rekursiv über $n$ entscheidbar: belege $x_1$ beide Male und
 werte die verbleibende Formel ($n-1$ Variablen, mit vertauschten
@@ -1056,10 +995,12 @@ Bennett-Lecerf-Technik (Problem 3.7) lässt sich jede
 platzpolynomielle Berechnung reversibel simulieren, wobei der Platz
 höchstens um einen polynomiellen Faktor wächst (Historie kann
 reversibel gelöscht werden, da Platz polynomial ist). Also ist QSAT
-reversibel in polynomiellem Platz lösbar; da QSAT PSPACE-vollständig
+reversibel in Polynomialzeit-Platz lösbar; da QSAT PSPACE-vollständig
 ist und die reversible Simulation von Reduktionen erhalten bleibt,
 gilt reversible-PSPACE $=$ PSPACE.
 \end{solutionbox}
+
+\subsubsection*{Deine Bearbeitung (separates Blatt)}
 
 % ============================================================
 \begin{ncproblem}{Problem 3.10: (Ancilla bits and efficiency of reversible computation)}
@@ -1073,10 +1014,6 @@ $O(\log(\log n))$ ancilla bits then the problem of factoring a product of two
 prime numbers is in $\mathbf{P}$.
 \end{ncproblem}
 
-\begin{readerbox}
-% HIER ARBEITEN
-\end{readerbox}
-
 \begin{solutionbox}
 Konstruktion: (1) berechne reversibel die $n$-te Primzahl, indem
 Zahlen $k\le p_n$ der Reihe nach auf Teilbarkeit durch kleine Faktoren
@@ -1085,13 +1022,19 @@ Arithmetik mit Uncomputation, Platz $O(\log^2n)$ Ancillas für
 Zwischenwerte); (2) multipliziere $p_m\cdot p_n$ mit reversibler
 Schulmultiplikation. Ancilla-Bedarf: polynomial in $\log n$, z.\,B.\
 $O(\log^2 n)$ Bits. Entscheidender Teil: gäbe es eine solche Schaltung
-mit nur $O(\log\log n)$ Ancillas, so könnte man faktorisieren:
-teste für alle $m\le n$ (nur $O(\log n)$ Bits, aufzählbar in
-Polynomialzeit), ob $p_m$ das Produkt $p_mp_n$ teilt -- jeder Test ist
-eine polynomielle reversible Berechnung; insgesamt Polynomialzeit in
-$\log(p_mp_n)$. Damit wäre Faktorisierung in P. Die Pointe: die
-Ancilla-Schranke macht den Unterschied; im Quantenfall übernimmt das
-Shor-Verfahren diese Suche (Kapitel 5).
+mit nur $O(\log\log n)$ Ancillas, so könnte man mit der Methode
+„try all splits" faktorisieren: teste für alle $m\le n$ (nur
+$O(\log n)$ Bits, aufzählbar in Polynomialzeit), ob $p_m$ das Produkt
+$p_mp_n$ teilt -- jeder Test ist eine polynomielle reversible
+Berechnung; insgesamt Polynomialzeit in $\log(p_mp_n)$. Damit wäre
+Faktorisierung in P. Die Pointe: die Ancilla-Schranke macht den
+Unterschied, denn der „Quanten-Overhead" der reversiblen Simulation
+wird durch die Exponentialzeit-Suche nach $m$ nur dann nicht
+zerstört, wenn der Ancilla-Bedarf so klein ist, dass die klassische
+Exhaustivsuche über $m$ polynomiell bleibt (im Quantenfall übernimmt
+das Shor-Verfahren diese Suche, Kapitel 5).
 \end{solutionbox}
+
+\subsubsection*{Deine Bearbeitung (separates Blatt)}
 
 \end{document}
