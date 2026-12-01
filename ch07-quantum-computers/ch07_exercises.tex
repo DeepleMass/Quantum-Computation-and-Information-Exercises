@@ -1671,37 +1671,83 @@ ordinary single qubit $R_z$ corrections.
 \bigskip
 
 % ============================================================
-\begin{ncexercise}{Exercise 7.41: (CNOT from Ising coupling)}
-For two spins with an Ising coupling
-$H_{\mathrm{int}} = \hbar(\pi J/2)Z_1Z_2$, describe the pulse sequence
-which realizes a controlled-NOT gate, using the identity
-\[
-U_{CZ} = \sqrt{i}\,e^{iZ_1Z_2\pi/4}e^{-iZ_1\pi/4}e^{-iZ_2\pi/4}
-\tag{7.152}
-\]
-and the fact that a CNOT is a controlled-Z conjugated by Hadamards
-(Equation (7.31)).
+% ============================================================
+\begin{ncexercise}{Exercise 7.41: (NMR controlled-NOT)}
+Give an explicit sequence of single qubit rotations which realize
+a controlled-NOT between two spins evolving under the Hamiltonian
+of (7.147). You may start with (7.46), but the result can be
+simplified to reduce the number of single qubit rotations.
 \end{ncexercise}
 
 \begin{solutionbox}
-The free evolution under the Ising coupling for time $t$ gives
-$e^{-i(\pi J/2)Z_1Z_2t}$; choosing $t = 1/2J$ realizes
-$e^{-i\pi Z_1Z_2/4}$, i.e.\ the first factor of $U_{CZ}$ (with the sign
-of $J$ absorbed by replacing $t \to |1/2J|$, or noting that
-$e^{+i\pi Z_1Z_2/4}$ is obtained either way up to single qubit phases,
-since $e^{-i\pi Z_1Z_2/4} = e^{+i\pi Z_1Z_2/4}\cdot e^{-i\pi Z_1Z_2/2}$
-and the latter commutes through as single qubit $R_z$'s). The sequence
-is then:
-(1) Refocusing pulses (as in Exercise 7.38) to suppress the Zeeman
-terms and any coupling to other spins, leaving only $Z_1Z_2$.
-(2) Free evolution for $t = 1/2J$, giving $e^{-i\pi Z_1Z_2/4}$.
-(3) Single qubit $R_z(\pi/2)$ pulses on spins 1 and 2 (each an integer
-multiple of the same free evolution time, or composite
-$R_xR_yR_x$ pulses), providing the factors $e^{-iZ_k\pi/4}$ and the
-phase $\sqrt i$: together with step 2 this gives $U_{CZ}$.
-(4) $R_y(\pi/2)$ pulses on the target spin before and after, playing
-the role of the Hadamard (Exercise 7.31): the CNOT follows from
-$\mathrm{CNOT} = (I\otimes H)U_{CZ}(I\otimes H)$.
+Let the two spins evolve under
+$H^{\mathrm{sys}} = aZ_1 + bZ_2 + cZ_1Z_2$, and let
+\[
+\tau = \exp\!\left(-\frac{i}{\hbar}H^{\mathrm{sys}}\,\frac{\hbar\pi}{4c}\right)
+\]
+denote one free evolution period of duration $\hbar\pi/4c$. All
+terms of $H^{\mathrm{sys}}$ commute, so
+\[
+\tau = e^{-i(\pi a/4c)Z_1}\,e^{-i(\pi b/4c)Z_2}\,
+\underbrace{e^{-i\pi Z_1Z_2/4}}_{\equiv E}:
+\]
+the Zeeman accumulation on each spin is an ordinary $R_z$
+precession, and the only entangling part is
+$E = e^{-i\pi Z_1Z_2/4}$.
+
+Following the construction of (7.46), a controlled-NOT with
+control spin 1 and target spin 2 is
+$\mathrm{CNOT} = (I\otimes H)\,U_{CZ}\,(I\otimes H)$, where
+$U_{CZ} = \sqrt{i}\,e^{iZ_1Z_2\pi/4}e^{-iZ_1\pi/4}e^{-iZ_2\pi/4}$
+is the controlled phase gate of (7.152). Naively one would
+realize the factor $e^{i\pi Z_1Z_2/4}$, which has the opposite
+sign from the natural evolution $E$, by additional pulse
+conjugations. The simplification comes from observing that
+$(Z_1Z_2)^2 = I$ implies
+\[
+e^{i\pi Z_1Z_2/4} = e^{-i\pi Z_1Z_2/4}\cdot i Z_1 Z_2,
+\]
+and $Z_k = iR_{zk}(\pi)$, so the sign of the Ising evolution can
+be flipped using only single qubit $R_z(\pi)$ pulses. Working
+out the diagonal phases, using
+$e^{-i\pi Z_k/4} = R_{zk}(\pi/2)$ and
+$R_z(\alpha)R_z(\beta) = R_z(\alpha+\beta)$, gives the exact
+identity
+\[
+U_{CZ} = e^{-i\pi/4}\,E\;R_{z1}\!\left(\tfrac{3\pi}{2}\right)
+R_{z2}\!\left(\tfrac{3\pi}{2}\right),
+\]
+as is easily verified by evaluating the diagonal entries on the
+four basis states. Multiplying by the Zeeman undo pulses
+$R_z(-\pi a/2c)$ on spin 1 and $R_z(-\pi b/2c)$ on spin 2, which
+convert $\tau$ into $E$, and merging all the commuting $R_z$
+rotations on each spin into one, we obtain
+\[
+U_{CZ} \;=\; e^{-i\pi/4}\;
+\tau\;R_{z1}\!\left(\tfrac{3\pi}{2}-\tfrac{\pi a}{2c}\right)
+R_{z2}\!\left(\tfrac{3\pi}{2}-\tfrac{\pi b}{2c}\right).
+\]
+Finally, the Hadamard on the target spin is
+$H = R_y(\pi/2)\,Z = i\,R_y(\pi/2)R_z(\pi)$, up to an
+irrelevant global phase (compare Exercise 7.31).
+
+The complete pulse sequence for a controlled-NOT (control spin
+1, target spin 2) is therefore: (1) apply $H$ to spin 2;
+(2) let the system evolve freely for time $\hbar\pi/4c$
+(optionally with refocusing pulses, as in Exercise 7.38, to
+suppress couplings to other spins); (3) apply
+$R_z(3\pi/2 - \pi a/2c)$ to spin 1 and
+$R_z(3\pi/2 - \pi b/2c)$ to spin 2; (4) apply $H$ to spin 2
+again. The product is exactly the controlled-NOT gate, up to
+the global phase $e^{-3i\pi/4}$. In total only one two spin
+evolution period and four single qubit rotations are needed
+(two $R_y(\pi/2)$ pulses on the target, and one $R_z$ correction
+on each spin), instead of the larger number required by
+directly implementing the three factors of $U_{CZ}$ plus two
+Hadamards separately. Direct multiplication of the $4\times4$
+matrices confirms the circuit: for example, for $a=2$, $b=1$,
+$c=1$ the sequence above equals $e^{-3i\pi/4}\,\mathrm{CNOT}$
+exactly.
 \end{solutionbox}
 
 \bigskip
