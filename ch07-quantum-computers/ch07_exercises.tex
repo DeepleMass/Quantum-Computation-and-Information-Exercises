@@ -2578,60 +2578,94 @@ $x_0 = 0 = 00$ has none.
 \bigskip
 
 % ============================================================
-\begin{ncexercise}{Exercise 7.52: (Heisenberg exchange coupling)}
-The exchange coupling
-\[
-H = J\vec S_1\cdot\vec S_2
-\tag{7.165}
-\]
-where $\vec S_k = (X_k, Y_k, Z_k)/2$, is believed to play an important
-role in some condensed matter systems. Prove that evolution under this
-Hamiltonian for a time $t = \pi/J$ results in the SWAP gate (up to
-phase), and find the unitary operator for evolution under
-$H$ for a time $t = \pi/2J$ (the $\sqrt{\mathrm{SWAP}}$ gate). Describe
-how a CNOT can be built from $\sqrt{\mathrm{SWAP}}$ and single qubit
+% ============================================================
+\begin{ncexercise}{Exercise 7.52: (Universality of Heisenberg
+Hamiltonian)}
+Show that a swap operation $U$ can be implemented by turning on
+$J(t)$ for an appropriate amount of time in the Heisenberg
+coupling Hamiltonian of (7.174), to obtain
+$U = \exp(-i\pi\vec S_1\cdot\vec S_2)$. The
+$\sqrt{\mathrm{SWAP}}$ gate obtained by turning on the interaction for half this time
+is universal; compute this transform and show how to obtain a
+controlled-NOT gate by composing it with single qubit
 operations.
 \end{ncexercise}
 
 \begin{solutionbox}
-In the singlet/triplet basis, $\vec S_1\cdot\vec S_2$ has eigenvalue
-$-3/4$ on the singlet $|S\rangle = (|01\rangle - |10\rangle)/\sqrt2$
-and $+1/4$ on the three triplets $|T\rangle$ (Exercise 7.26). Thus
+The operator $\vec S_1\cdot\vec S_2 =
+(X_1X_2+Y_1Y_2+Z_1Z_2)/4$ has eigenvalue $1/4$ on the triplet
+subspace ($|00\rangle$, $|11\rangle$, and
+$(|01\rangle+|10\rangle)/\sqrt2$) and $-3/4$ on the singlet
+$(|01\rangle-|10\rangle)/\sqrt2$, so with $H = J\,\vec S_1\cdot
+\vec S_2$ the evolution $U(t) = e^{-iHt}$ for a time
+$t = \pi/J$ gives, up to the overall phase $e^{-i\pi/4}$,
+eigenvalue $1$ on the triplet and $-1$ on the singlet; that is
+exactly the swap gate, which is $+1$ on symmetric and $-1$ on
+antisymmetric states:
 \[
-e^{-iHt/J\cdot J} = e^{-iJt\vec S_1\cdot\vec S_2},\quad
-e^{-i\pi\vec S_1\cdot\vec S_2}
-= e^{-i\pi/4}\Bigl(|T\rangle\langle T| - |S\rangle\langle S|\Bigr)
-= e^{-i\pi/4}\,\mathrm{SWAP},
+U = e^{-i\pi\vec S_1\cdot\vec S_2} = e^{-i\pi/4}\,
+\mathrm{SWAP}.
 \]
-since the SWAP operator is exactly
-$\mathrm{SWAP} = |T\rangle\langle T| - |S\rangle\langle S|$: evolution
-for $t = \pi/J$ gives SWAP up to phase. For $t = \pi/2J$:
+Turning the interaction on for half this time,
+$t = \pi/2J$, gives the $\sqrt{\mathrm{SWAP}}$ gate (its square
+is $e^{-i\pi\vec S_1\cdot\vec S_2}$). In the computational
+basis it reads, with $\theta = \pi/2$,
 \[
-e^{-i(\pi/2)\vec S_1\cdot\vec S_2}
-= e^{-i\pi/8}\Bigl(|T\rangle\langle T| + i|S\rangle\langle S|\Bigr)
-= e^{i\pi/8}\sqrt{\mathrm{SWAP}}
+e^{-i\theta\vec S_1\cdot\vec S_2} =
+e^{i\pi/8}\frac{1}{\sqrt2}
+\begin{bmatrix}
+1-i & 0 & 0 & 0\\
+0 & 1 & -i & 0\\
+0 & -i & 1 & 0\\
+0 & 0 & 0 & 1-i
+\end{bmatrix},
 \]
-(up to phase), where the equality with the standard
-$\sqrt{\mathrm{SWAP}}$ follows because its square reproduces the SWAP
-pattern: the triplet sectors match with relative phase $+1$ and the
-singlet picks up the sign $-1$ upon squaring (the phases
-$i^2 = -1$). CNOT: $\sqrt{\mathrm{SWAP}}$ is entangling (it maps
-product states to entangled states, e.g.\
-$\sqrt{\mathrm{SWAP}}\,|01\rangle = (|01\rangle -
-i|10\rangle)/\sqrt2$ up to phase), and it is known that
-$\sqrt{\mathrm{SWAP}}\,(Z\otimes I)\,\sqrt{\mathrm{SWAP}}$ is a
-controlled-phase-type operation: conjugating the middle $Z_1$ with the
-two exchange evolutions produces a diagonal two qubit phase whose
-singlet component differs from the triplet one by more than a local
-phase, giving a gate equivalent to $CZ$ up to single qubit rotations
-(e.g.\ in the magic basis one finds the product equals
-$\mathrm{diag}(1,1,1,-1)$ up to local unitaries). Then
+i.e.\ $|00\rangle$ and $|11\rangle$ acquire the phase
+$e^{-i\pi/8}$, while on the one-excitation subspace
 \[
-\mathrm{CNOT} = (I\otimes H)\,\mathrm{CZ}\,(I\otimes H)
+|01\rangle \mapsto e^{i\pi/8}
+\frac{|01\rangle - i|10\rangle}{\sqrt2},
+\qquad
+|10\rangle \mapsto e^{i\pi/8}
+\frac{|10\rangle - i|01\rangle}{\sqrt2}.
 \]
-with $H$ and the $R_z$ corrections from single qubit pulses: two
-$\sqrt{\mathrm{SWAP}}$ evolutions (a total exchange time $\pi/J$) plus
-single qubit operations realize a CNOT.
+
+For the controlled-NOT, observe first that a single
+$\sqrt{\mathrm{SWAP}}$ evolution can be turned into a pure
+Ising entangler: since $X_1X_2$, $Y_1Y_2$, $Z_1Z_2$ commute
+pairwise, and conjugation by $Z_1$ flips the sign of $X_1X_2$
+and $Y_1Y_2$ but leaves $Z_1Z_2$ alone,
+\[
+e^{-i\pi Z_1Z_2/4}
+=
+e^{-i(\pi/2)\vec S_1\cdot\vec S_2}\,
+Z_1\,e^{-i(\pi/2)\vec S_1\cdot\vec S_2}\,Z_1,
+\]
+multiplying the two factors on the right, the $X_1X_2$ and
+$Y_1Y_2$ exponents cancel and the $Z_1Z_2$ exponents add
+(check by expanding
+$e^{-i(\pi/8)(X_1X_2+Y_1Y_2+Z_1Z_2)}
+e^{-i(\pi/8)(-X_1X_2-Y_1Y_2+Z_1Z_2)}$; the equality is exact,
+not just up to phase). This is precisely the entangling
+evolution $\tau$ of the NMR construction of Exercise 7.41, so
+the controlled-NOT circuit found there applies verbatim: with
+single qubit $R_z$ and $R_y$ rotations,
+\[
+\mathrm{CNOT} = e^{i\pi/4}\,\bigl(I\otimes
+R_y(\tfrac{\pi}{2})\bigr)\,e^{-i\pi Z_1Z_2/4}\,
+R_{z1}\bigl(\tfrac{3\pi}{2}\bigr)
+R_{z2}\bigl(\tfrac{3\pi}{2}\bigr)\,
+\bigl(I\otimes R_y(-\tfrac{\pi}{2})\bigr),
+\]
+which acts on the computational basis exactly as the controlled-NOT
+(control qubit 1, target qubit 2). In total this uses two
+$\sqrt{\mathrm{SWAP}}$ evolutions, i.e.\ a total exchange time
+$\pi/J$ (each $Z_1$ is a single qubit $\pi$ rotation about
+$\hat z$, and all remaining factors are single qubit
+rotations), so the Heisenberg coupling plus local rotations is
+universal. Since any two-qubit entangling gate together with
+single qubit rotations is universal for quantum computation,
+the $\sqrt{\mathrm{SWAP}}$ gate is universal.
 \end{solutionbox}
 
 \bigskip
