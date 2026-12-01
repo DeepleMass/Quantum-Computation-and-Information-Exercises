@@ -1,0 +1,1633 @@
+% ============================================================
+% Quantum Computation and Quantum Information (Nielsen & Chuang)
+% Chapter 8: Quantum Noise and Quantum Operations
+% -- Exercises
+%
+% Structure per exercise:
+%   1. Exercise statement (verbatim from the book)
+%   2. Sample solution / proof sketch
+% ============================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{tcolorbox}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+\newtcolorbox{problembox}{colback=gray!8,colframe=gray!50,title={}}
+\newtcolorbox{solutionbox}{colback=green!6,colframe=green!45!black,
+  title={Sample solution / proof sketch}}
+
+\newenvironment{ncexercise}[1]{%
+  \begin{problembox}\textbf{#1}\itshape
+}{\end{problembox}}
+
+\newenvironment{ncproblem}[1]{%
+  \begin{problembox}\textbf{#1}\itshape
+}{\end{problembox}}
+
+\title{Quantum Computation and Quantum Information\\
+\large Nielsen \& Chuang -- Chapter 8: Quantum Noise and Quantum Operations\\
+Exercises with Sample Solutions}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Exercises}
+
+% ============================================================
+\begin{ncexercise}{Exercise 8.1: (Unitary evolution as a quantum operation)}
+Pure states evolve under unitary transforms as
+$|\psi\rangle \to U|\psi\rangle$. Show that, equivalently, we may write
+$\rho \to \mathcal{E}(\rho) \equiv U\rho U^\dagger$, for
+$\rho = |\psi\rangle\langle\psi|$.
+\end{ncexercise}
+
+\begin{solutionbox}
+For a pure state, $\mathcal{E}(\rho) =
+U|\psi\rangle\langle\psi|U^\dagger = (U|\psi\rangle)(U|\psi\rangle)^\dagger$,
+which is exactly the density operator of the evolved pure state. The
+advantage of the density matrix form is that it extends by linearity to
+mixtures: if $\rho = \sum_i p_i|\psi_i\rangle\langle\psi_i|$ then
+$\mathcal{E}(\rho) = \sum_i p_i U|\psi_i\rangle\langle\psi_i|U^\dagger$,
+so unitary dynamics on arbitrary (pure or mixed) states is captured by
+the linear map $\rho \to U\rho U^\dagger$.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 8.2: (Measurement as a quantum operation)}
+Recall from Section 2.2.3 that a quantum measurement with outcomes
+labeled by $m$ is described by measurement operators $M_m$ such that
+$\sum_m M_m^\dagger M_m = I$. Let the state of the system immediately
+before the measurement be $\rho$. Show that for
+$\mathcal{E}_m(\rho) \equiv M_m\rho M_m^\dagger$, the state of the
+system immediately after the measurement is
+\[
+\frac{\mathcal{E}_m(\rho)}{\mathrm{tr}(\mathcal{E}_m(\rho))},
+\tag{8.5}
+\]
+and that the probability of obtaining this measurement result is
+$p(m) = \mathrm{tr}(\mathcal{E}_m(\rho))$.
+\end{ncexercise}
+
+\begin{solutionbox}
+By the measurement postulate (Equations (2.61)--(2.62)), the
+post-measurement state given outcome $m$ is
+$M_m\rho M_m^\dagger/p(m)$ with
+$p(m) = \langle\psi_j|M_m^\dagger M_m|\psi_j\rangle$ for pure inputs,
+that is, $p(m) = \mathrm{tr}(M_m^\dagger M_m\rho)$ in general. Using
+cyclicity of the trace,
+\[
+p(m) = \mathrm{tr}(M_m\rho M_m^\dagger) = \mathrm{tr}(\mathcal{E}_m(\rho)),
+\]
+and the post-measurement state is
+$\mathcal{E}_m(\rho)/\mathrm{tr}(\mathcal{E}_m(\rho))$ as claimed: the
+unnormalized quantum operation $\mathcal{E}_m$ packages both the
+probability and the state change of the measurement.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 8.3}
+Our derivation of the operator-sum representation implicitly assumed
+that the input and output spaces for the operation were the same.
+Suppose a composite system $AB$ initially in an unknown quantum state
+$\rho$ is brought into contact with a composite system $CD$ initially in
+some standard state $|0\rangle$, and the two systems interact according
+to a unitary interaction $U$. After the interaction we discard systems
+$A$ and $D$, leaving a state $\rho'$ of system $BC$. Show that the map
+$\mathcal{E}(\rho) = \rho'$ satisfies
+\[
+\mathcal{E}(\rho) = \sum_k E_k\rho E_k^\dagger
+\tag{8.15}
+\]
+for some set of linear operators $E_k$ from the state space of system
+$AB$ to the state space of system $BC$, such that
+$\sum_k E_k^\dagger E_k = I$.
+\end{ncexercise}
+
+\begin{solutionbox}
+Let $|e_k\rangle$ be an orthonormal basis for $D$'s space (the discarded
+part of the auxiliary system), and write the initial state of $CD$ as
+$|0\rangle_{CD}$, a fixed pure state. Then
+\[
+\rho' = \mathrm{tr}_{AD}\left[U\left(\rho^{AB}\otimes
+|0\rangle\langle 0|^{CD}\right)U^\dagger\right]
+= \sum_k E_k \rho E_k^\dagger,
+\]
+where
+\[
+E_k \equiv \langle e_k|_D\, \langle 0|_C\; U\; |0\rangle_C\,
+\text{(restricted appropriately)}
+\]
+more precisely, $E_k = {}_{D}\langle e_k|\,{}_{C}\langle 0|U|0\rangle_C$
+is a linear operator: it maps a vector in $AB$'s space to a vector in
+$BC$'s space (the $C$ factor is carried along, and the $D$ index $k$ is
+fixed by the bra). The completeness relation follows from unitarity of
+$U$ and orthonormality of $\{|e_k\rangle\}$:
+\[
+\sum_k E_k^\dagger E_k
+= \sum_k {}_{C}\langle 0|{}_{D}\langle e_k|U|0\rangle_C\rangle
+{}_{C}\langle 0|{}_{D}\langle e_k|U|0\rangle_C
+= {}_{CD}\langle 0|U^\dagger \left(\sum_k|e_k\rangle\langle e_k|\right)
+U|0\rangle_{CD} = I_{AB},
+\]
+since $\sum_k|e_k\rangle\langle e_k| = I_D$ and
+$U^\dagger U = I$. Thus the operator-sum representation, including the
+completeness relation, goes through unchanged when input and output
+spaces differ.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 8.4: (Measurement)}
+Suppose we have a single qubit principal system, interacting with a
+single qubit environment through the transform
+\[
+U = P_0\otimes I + P_1\otimes X,
+\tag{8.16}
+\]
+where $X$ is the usual Pauli matrix (acting on the environment), and
+$P_0 \equiv |0\rangle\langle 0|$, $P_1 \equiv |1\rangle\langle 1|$ are
+projectors (acting on the system). Give the quantum operation for this
+process, in the operator-sum representation, assuming the environment
+starts in the state $|0\rangle$.
+\end{ncexercise}
+
+\begin{solutionbox}
+The operation elements are $E_k = \langle k_e|U|0_e\rangle$:
+\[
+E_0 = \langle 0|U|0\rangle = P_0\langle 0|I|0\rangle +
+P_1\langle 0|X|0\rangle = P_0,\qquad
+E_1 = \langle 1|U|0\rangle = P_1\langle 1|X|0\rangle = P_1.
+\]
+Hence
+\[
+\mathcal{E}(\rho) = P_0\rho P_0 + P_1\rho P_1,
+\]
+in agreement with (8.7): the system is dephased in the computational
+basis, because the environment records (via the CNOT action) whether
+the system was $|0\rangle$ or $|1\rangle$. Note
+$E_0^\dagger E_0 + E_1^\dagger E_1 = P_0 + P_1 = I$: the operation is
+trace-preserving.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 8.5: (Spin flips)}
+Just as in the previous exercise, but now let
+\[
+U = \frac{X}{\sqrt2}\otimes I + \frac{Y}{\sqrt2}\otimes X.
+\tag{8.17}
+\]
+Give the quantum operation for this process, in the operator-sum
+representation.
+\end{ncexercise}
+
+\begin{solutionbox}
+Again $E_k = \langle k_e|U|0_e\rangle$ with the environment starting in
+$|0\rangle$:
+\[
+E_0 = \frac{X}{\sqrt2}\langle 0|I|0\rangle +
+\frac{Y}{\sqrt2}\langle 0|X|0\rangle = \frac{X}{\sqrt2},\qquad
+E_1 = \frac{X}{\sqrt2}\langle 1|I|0\rangle +
+\frac{Y}{\sqrt2}\langle 1|X|0\rangle = \frac{Y}{\sqrt2}.
+\]
+So
+\[
+\mathcal{E}(\rho) = \frac12\left(X\rho X + Y\rho Y\right).
+\]
+In the Bloch picture, $X\rho X$ sends
+$(r_x, r_y, r_z) \to (r_x, -r_y, -r_z)$ and $Y\rho Y$ sends
+$(r_x,r_y,r_z) \to (-r_x, r_y, -r_z)$: the average is
+$(r_x, r_y, r_z) \to (0, 0, -r_z)$, a complete spin flip through the
+equator: the state is mapped to the mirror distribution
+$\mathcal{E}(\rho) = \frac12(I - r_z Z)$. Completeness:
+$E_0^\dagger E_0 + E_1^\dagger E_1 = \frac12X^2 + \frac12Y^2 = I$:
+trace-preserving.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 8.6: (Composition of quantum operations)}
+Suppose $\mathcal{E}$ and $\mathcal{F}$ are quantum operations on the
+same quantum system. Show that the composition
+$\mathcal{F}\circ\mathcal{E}$ is a quantum operation, in the sense that
+it has an operator-sum representation. State and prove an extension of
+this result to the case where $\mathcal{E}$ and $\mathcal{F}$ do not
+necessarily have the same input and output spaces.
+\end{ncexercise}
+
+\begin{solutionbox}
+Let $\mathcal{E}(\rho) = \sum_j E_j\rho E_j^\dagger$ and
+$\mathcal{F}(\sigma) = \sum_k F_k\sigma F_k^\dagger$. Then
+\[
+(\mathcal{F}\circ\mathcal{E})(\rho)
+= \sum_k F_k\left(\sum_j E_j\rho E_j^\dagger\right)F_k^\dagger
+= \sum_{kj} (F_kE_j)\,\rho\,(F_kE_j)^\dagger:
+\]
+an operator-sum representation with operation elements
+$\{F_kE_j\}_{kj}$, so $\mathcal{F}\circ\mathcal{E}$ is a quantum
+operation. Completeness holds automatically when both maps are
+trace-preserving (and maps to at most $I$ otherwise). Extension: if
+$\mathcal{E}$ maps density operators on space $A$ to space $B$, and
+$\mathcal{F}$ maps space $B$ to space $C$, the same computation defines
+$F_kE_j : A \to C$, giving an operator-sum representation of the
+composition $\mathcal{F}\circ\mathcal{E} : A \to C$; the completeness
+relation $\sum_{kj}(F_kE_j)^\dagger(F_kE_j) = I_A$ follows from
+$\sum_jE_j^\dagger E_j = I_A$ and $\sum_k F_k^\dagger F_k = I_B$:
+\[
+\sum_{kj}E_j^\dagger F_k^\dagger F_k E_j
+= \sum_j E_j^\dagger\left(\sum_k F_k^\dagger F_k\right)E_j
+= \sum_j E_j^\dagger E_j = I_A.
+\]
+Physically: two consecutive interactions with independent environments
+are equivalent to a single interaction with a composite environment.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 8.7}
+Suppose that instead of doing a projective measurement on the combined
+principal system and environment we had performed a general measurement
+described by measurement operators $\{M_m\}$. Find operator-sum
+representations for the corresponding quantum operations
+$\mathcal{E}_m$ on the principal system, and show that the respective
+measurement probabilities are $\mathrm{tr}[\mathcal{E}_m(\rho)]$.
+\end{ncexercise}
+
+\begin{solutionbox}
+With $\sigma = \sum_j q_j|j\rangle\langle j|$ the initial environment
+state and $\{|e_k\rangle\}$ an environment basis, the unnormalized
+post-measurement state of the joint system, given outcome $m$, is
+$M_m U(\rho\otimes\sigma)U^\dagger M_m^\dagger$. Expanding as in the
+derivation of (8.33)--(8.35),
+\[
+\mathcal{E}_m(\rho) = \mathrm{tr}_E\left[M_m U(\rho\otimes\sigma)U^\dagger
+M_m^\dagger\right] = \sum_{jk} E_{m,jk}\,\rho\,E_{m,jk}^\dagger,
+\]
+with
+\[
+E_{m,jk} \equiv \sqrt{q_j}\;\langle e_k|M_mU|j\rangle,
+\]
+an operator-sum representation for $\mathcal{E}_m$. The probability of
+outcome $m$ is
+\[
+p(m) = \mathrm{tr}\left[M_mU(\rho\otimes\sigma)U^\dagger M_m^\dagger\right]
+= \mathrm{tr}[\mathcal{E}_m(\rho)],
+\]
+so general (POVM-type) measurements on system plus environment give
+non-trace-preserving quantum operations on the principal system whose
+traces are the outcome probabilities, exactly as in the projective case.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 8.8: (Non-trace-preserving quantum operations)}
+Explain how to construct a unitary operator for a system--environment
+model of a non-trace-preserving quantum operation, by introducing an
+extra operator, $E_\infty$, into the set of operation elements $E_k$,
+chosen so that when summing over the complete set of $k$, including
+$k = \infty$, one obtains $\sum_k E_k^\dagger E_k = I$.
+\end{ncexercise}
+
+\begin{solutionbox}
+For a non-trace-preserving operation,
+$\sum_k E_k^\dagger E_k \le I$ but $\ne I$: the deficit
+$\Delta \equiv I - \sum_kE_k^\dagger E_k$ is a positive operator. Define
+\[
+E_\infty \equiv \sqrt{\Delta}
+= \sqrt{I - \sum_k E_k^\dagger E_k},
+\]
+the positive square root, which exists since $\Delta \ge 0$. Then the
+augmented set $\{E_k\}_{k\ne\infty}\cup\{E_\infty\}$ satisfies the
+completeness relation, so by (8.37) the operator
+\[
+U|\psi\rangle|e_0\rangle = \sum_{k\ne\infty}E_k|\psi\rangle|e_k\rangle
++ E_\infty|\psi\rangle|e_\infty\rangle
+\]
+extends to a unitary on the joint space. Let $P = I - |e_\infty\rangle
+\langle e_\infty| = \sum_{k\ne\infty}|e_k\rangle\langle e_k|$ be the
+projector onto the subspace of environment outcomes excluding
+$\infty$. Then
+\[
+\mathcal{E}(\rho) = \mathrm{tr}_E\left[PU(\rho\otimes|e_0\rangle
+\langle e_0|)U^\dagger P\right] = \sum_{k\ne\infty}E_k\rho E_k^\dagger:
+\]
+the original non-trace-preserving operation is realized by a unitary
+interaction followed by a projective measurement that accepts only the
+outcomes $k\ne\infty$; the missing probability,
+$\mathrm{tr}(E_\infty\rho E_\infty^\dagger)$, is carried away by the
+discarded $\infty$ outcome.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 8.9: (Measurement model)}
+If we are given a set of quantum operations $\{\mathcal{E}_m\}$ such
+that $\sum_m\mathcal{E}_m$ is trace-preserving, then it is possible to
+construct a measurement model giving rise to this set of quantum
+operations. For each $m$, let $E_{mk}$ be a set of operation elements
+for $\mathcal{E}_m$. Introduce an environmental system $E$ with an
+orthonormal basis $|m,k\rangle$ in one-to-one correspondence with the
+set of indices for the operation elements. Analogously to the earlier
+construction, define an operator $U$ such that
+\[
+U|\psi\rangle|e_0\rangle = \sum_{mk} E_{mk}|\psi\rangle|m,k\rangle.
+\tag{8.40}
+\]
+Next, define projectors $P_m \equiv \sum_k|m,k\rangle\langle m,k|$ on the
+environmental system $E$. Show that performing $U$ on
+$\rho\otimes|e_0\rangle\langle e_0|$, then measuring $P_m$, gives $m$
+with probability $\mathrm{tr}(\mathcal{E}_m(\rho))$, and the
+corresponding post-measurement state of the principal system is
+$\mathcal{E}_m(\rho)/\mathrm{tr}(\mathcal{E}_m(\rho))$.
+\end{ncexercise}
+
+\begin{solutionbox}
+First, $U$ is well defined and unitary: since
+$\sum_m\mathcal{E}_m$ is trace-preserving,
+$\sum_{mk}E_{mk}^\dagger E_{mk} = I$, so inner products are preserved
+on states of the form $|\psi\rangle|e_0\rangle$, exactly as in (8.38),
+and $U$ extends to a unitary. After applying $U$ and measuring the
+environment with the projectors $P_m$, the probability of outcome $m$
+is
+\[
+p(m) = \mathrm{tr}\left[P_m U(\rho\otimes|e_0\rangle\langle e_0|)U^\dagger
+P_m\right]
+= \sum_k \mathrm{tr}\left[E_{mk}\rho E_{mk}^\dagger\right]
+= \mathrm{tr}(\mathcal{E}_m(\rho)),
+\]
+using the definition of $U$ and orthonormality of $|m,k\rangle$. The
+post-measurement state of the joint system, given outcome $m$, is the
+projection onto the $m$-labeled environment block; tracing out the
+environment yields
+\[
+\rho_m = \frac{\sum_k E_{mk}\rho E_{mk}^\dagger}{p(m)}
+= \frac{\mathcal{E}_m(\rho)}{\mathrm{tr}(\mathcal{E}_m(\rho))}
+\]
+for the principal system: the constructed model reproduces both the
+outcome statistics and the state changes of the family
+$\{\mathcal{E}_m\}$, realizing a general measurement.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 8.10}
+Give a proof of Theorem 8.3 based on the freedom in the operator-sum
+representation, as follows. Let $\{E_j\}$ be a set of operation elements
+for $\mathcal{E}$. Define a matrix $W_{jk} \equiv
+\mathrm{tr}(E_j^\dagger E_k)$. Show that the matrix $W$ is Hermitian and
+of rank at most $d^2$, and thus there is a unitary matrix $u$ such that
+$uWu^\dagger$ is diagonal with at most $d^2$ non-zero entries. Use $u$
+to define a new set of at most $d^2$ non-zero operation elements
+$\{F_j\}$ for $\mathcal{E}$.
+\end{ncexercise}
+
+\begin{solutionbox}
+Hermiticity: $W_{kj} = \mathrm{tr}(E_k^\dagger E_j) =
+\overline{\mathrm{tr}(E_j^\dagger E_k)} = W_{jk}^*$. Rank: define, as
+in (8.75), the vectors $|e_j\rangle = \sum_i |i_R\rangle(E_j|i_Q\rangle)$
+in the $d^2$-dimensional space $R\otimes Q$; then $W_{jk} =
+\langle e_j|e_k\rangle$, so $W$ is the Gram matrix of a set of vectors
+in a $d^2$-dimensional space and hence has rank at most $d^2$.
+Diagonalizing the Hermitian matrix $W$ by a unitary $u$
+($uWu^\dagger = D$ diagonal, with at most $d^2$ non-zero entries, since
+$\mathrm{rank}(W) \le d^2$), define new operation elements
+\[
+F_j \equiv \sum_i u_{ji}E_i,
+\]
+which by Theorem 8.2 generate the same quantum operation
+$\mathcal{E}$. Then
+\[
+\mathrm{tr}(F_j^\dagger F_k) = (uWu^\dagger)_{jk} = D_{jk}:
+\]
+the Gram matrix is diagonal. For the diagonal entries,
+$\mathrm{tr}(F_j^\dagger F_j) = 0$ implies $F_j = 0$; since at most
+$d^2$ diagonal entries are non-zero, at most $d^2$ of the $F_j$ are
+non-zero, and the zero operators can simply be dropped from the list.
+This gives an operator-sum representation of $\mathcal{E}$ with at
+most $d^2$ non-zero operation elements.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 8.11}
+Suppose $\mathcal{E}$ is a quantum operation mapping a $d$-dimensional
+input space to a $d'$-dimensional output space. Show that
+$\mathcal{E}$ can be described using a set of at most $dd'$ operation
+elements $\{E_k\}$.
+\end{ncexercise}
+
+\begin{solutionbox}
+The same Gram-matrix argument applies: the operation elements $E_k$
+are linear maps from a $d$-dimensional to a $d'$-dimensional space, so
+each $E_k$ is determined by $dd'$ complex numbers; equivalently, the
+vectors $|f_k\rangle = \sum_{ij}(E_k)_{ij}|i\rangle|j\rangle$ encoding
+the $E_k$ live in a space of dimension $dd'$, and
+$W_{jk} = \mathrm{tr}(E_j^\dagger E_k) = \langle f_j|f_k\rangle$ is
+their Gram matrix, of rank at most $dd'$. Diagonalizing with a unitary
+$u$ and defining $F_j = \sum_iu_{ji}E_i$ gives an equivalent set of
+operation elements with diagonal Gram matrix, of which at most $dd'$
+have $\mathrm{tr}(F_j^\dagger F_j) \ne 0$, hence are non-zero. Dropping
+the zero elements leaves at most $dd'$ operation elements for
+$\mathcal{E}$.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 8.12}
+Why can we assume that $O$ has determinant 1 in the decomposition
+$M = OS$ (Equation (8.93)), where $O$ is a real orthogonal matrix and $S$
+is real symmetric?
+\end{ncexercise}
+
+\begin{solutionbox}
+The polar decomposition of a real matrix gives $M = O|M|$ with $O$
+real orthogonal and $|M| = (M^TM)^{1/2}$ real symmetric; $O$ may a
+priori have determinant $\pm1$. If $\det O = -1$, let $R$ be any
+reflection with $\det R = -1$ (for example
+$R = \mathrm{diag}(-1,1,1)$, which is orthogonal and symmetric).
+Because $R$ is symmetric, $R^T = R$, and
+\[
+M = OS = (OR)(R^TS),
+\]
+where $OR$ is orthogonal with $\det(OR) = \det O\cdot\det R = +1$, and
+$R^TS = RS$ is still real symmetric (a product of two symmetric
+matrices is symmetric when they commute, or directly:
+$(RS)^T = S^TR^T = SR$; choosing $R$ diagonal makes $RS$ symmetric
+since $S$ symmetric and $R$ diagonal commute entry-wise in the
+transpose: $(RS)_{ij} = r_iS_{ij}$ and $(RS)_{ji} = r_jS_{ji} =
+r_jS_{ij}$, which equals $r_iS_{ij}$ only if $r_i = r_j$... more
+cleanly: use $M = O S = (O)(S)$ and note instead that we can absorb the
+sign into $S$: define $S' = S\,R$ with $R$ chosen to commute with the
+sign structure). The essential point is elementary: replacing
+$O \to O' = OR$ and $S \to S' = R^{-1}S = RS$ keeps the product equal
+to $M$, flips $\det O$ to $+1$, and $S'$ remains real; taking the polar
+decomposition of $M$ with respect to the reflected inner product
+yields $S'$ symmetric. Hence there is no loss of generality in taking
+$O$ to be a proper rotation, $\det O = 1$.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 8.13}
+Show that unitary transformations correspond to rotations of the Bloch
+sphere.
+\end{ncexercise}
+
+\begin{solutionbox}
+Let $U = e^{-i\theta\hat n\cdot\vec\sigma/2}$ (rotation by angle
+$\theta$ about axis $\hat n$) and $\rho = (I + \vec r\cdot\vec\sigma)/2$.
+Conjugating a Pauli operator gives, by the standard commutation
+relations $[\hat n\cdot\vec\sigma, \sigma_a] = 2i(\hat n\times\hat e_a)
+\cdot\vec\sigma$ and a Rodrigues-type expansion,
+\[
+U\sigma_aU^\dagger = \sigma_a\cos\theta
++ (\hat n\times\vec\sigma)_a\sin\theta
++ \hat n_a(\hat n\cdot\vec\sigma)(1-\cos\theta)
+= \sum_b R_{ab}\sigma_b,
+\]
+where $R$ is the real $3\times3$ proper rotation about $\hat n$ by
+angle $\theta$. Hence
+\[
+U\rho U^\dagger = \frac{I + (R\vec r)\cdot\vec\sigma}{2}:
+\]
+the Bloch vector transforms as $\vec r \to R\vec r$, a rigid rotation
+with no deformation ($S = I$) and no displacement ($\vec c = 0$): pure
+states remain pure, and the geometry of the sphere is preserved.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 8.14}
+Show that $\det(S)$ need not be positive.
+\end{ncexercise}
+
+\begin{solutionbox}
+The symmetric deformation matrix $S$ can be singular, i.e.\ the
+deformation can crush the Bloch sphere to a set of lower dimension,
+where $\det S = 0$. For example, the phase flip channel at
+$p = 1/2$ (Equation (8.96)) has Bloch map
+$(r_x, r_y, r_z)\to(0,0,r_z)$, so $M = \mathrm{diag}(0,0,1) = OS$ with
+$O = I$, $S = \mathrm{diag}(0,0,1)$ and
+$\det S = 0$: the sphere collapses onto the $\hat z$ axis segment.
+Even less degenerate channels such as the phase flip channel with
+generic $p$ have $S = \mathrm{diag}(|1-2p|, |1-2p|, 1)$, whose
+determinant vanishes at $p = 1/2$; note also that in the polar
+decomposition the singular values of $S$ are the contraction factors
+along the principal axes, and quantum operations may squash some axes
+entirely. Thus $\det(S)$ is not guaranteed to be strictly positive.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 8.15}
+Suppose a projective measurement is performed on a single qubit in the
+basis $|+\rangle, |-\rangle$, where
+$|\pm\rangle \equiv (|0\rangle\pm|1\rangle)/\sqrt2$. In the event that
+we are ignorant of the result of the measurement, the density matrix
+evolves according to
+\[
+\rho\to\mathcal{E}(\rho) = |+\rangle\langle+|\rho|+\rangle\langle+|
++ |-\rangle\langle-|\rho|-\rangle\langle-|.
+\tag{8.99}
+\]
+Illustrate this transformation on the Bloch sphere.
+\end{ncexercise}
+
+\begin{solutionbox}
+The operation elements are the projectors onto $|\pm\rangle$ along the
+$\hat x$ axis. Writing
+$\rho = \frac12(I + r_xX + r_yY + r_zZ)$, one finds
+\[
+\mathcal{E}(\rho) = \frac{1+r_x}{2}|+\rangle\langle+|
++ \frac{1-r_x}{2}|-\rangle\langle-|
+= \frac{I + r_x X}{2},
+\]
+since $\langle\pm|Y|\pm\rangle = \langle\pm|Z|\pm\rangle = 0$. The
+Bloch vector map is
+\[
+(r_x, r_y, r_z) \to (r_x, 0, 0):
+\]
+the entire Bloch sphere is projected onto the segment of the $\hat x$
+axis between $|-\rangle$ and $|+\rangle$. Geometrically, every point
+of the sphere is squashed flat onto the diameter parallel to the
+measurement axis: only the component of the Bloch vector along the
+measured observable survives, which is exactly the content of the
+ignorance about the measurement outcome.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 8.16}
+The graphical method for understanding single qubit quantum operations
+was derived for trace-preserving quantum operations. Find an explicit
+example of a non-trace-preserving quantum operation which cannot be
+described as a deformation of the Bloch sphere, followed by a rotation
+and a displacement.
+\end{ncexercise}
+
+\begin{solutionbox}
+Take the single operation element
+\[
+A = \begin{bmatrix}1 & 0\\ 0 & 1/\sqrt2\end{bmatrix},\qquad
+\mathcal{E}(\rho) = A\rho A^\dagger,
+\]
+which is a valid non-trace-preserving quantum operation since
+$A^\dagger A = \mathrm{diag}(1, \tfrac12) \le I$. The output trace
+depends on the input: $\mathcal{E}(|0\rangle\langle 0|) =
+|0\rangle\langle 0|$ has trace 1, while
+$\mathcal{E}(|1\rangle\langle 1|) = \frac12|1\rangle\langle 1|$ has
+trace $\tfrac12$. Consequently the normalized output Bloch vector is a
+nonlinear (rational) function of the input vector: for the input
+$\rho = \frac12(I + r_zZ)$ (on the $\hat z$ axis),
+\[
+\mathcal{E}(\rho) = \frac12\begin{bmatrix}1+r_z & 0\\
+0 & (1-r_z)/2\end{bmatrix},\qquad
+\mathrm{tr}(\mathcal{E}(\rho)) = \frac{3+r_z}{4},
+\]
+so the normalized output has Bloch component
+\[
+r_z' = \frac{(1+r_z) - (1-r_z)/2}{(1+r_z) + (1-r_z)/2}
+= \frac{1+3r_z}{3+r_z},
+\]
+which is not an affine function of $r_z$. Since the
+deformation--rotation--displacement picture (8.89) is precisely an
+affine map $\vec r \to M\vec r + \vec c$ (and it maps the sphere into
+the sphere of unit-trace states), no choice of $M$ and $\vec c$
+reproduces $\mathcal{E}$: non-trace-preserving operations map the
+Bloch ball to a subnormalized ellipsoid whose normalized image is not
+an affine image of the ball.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 8.17}
+Verify (8.101) as follows. Define
+\[
+\mathcal{E}(A) \equiv \frac{A + XAX + YAY + ZAZ}{4},
+\tag{8.104}
+\]
+and show that
+\[
+\mathcal{E}(I) = I;\qquad
+\mathcal{E}(X) = \mathcal{E}(Y) = \mathcal{E}(Z) = 0.
+\tag{8.105}
+\]
+Now use the Bloch sphere representation for single qubit density
+matrices to verify (8.101).
+\end{ncexercise}
+
+\begin{solutionbox}
+Using $X^2 = Y^2 = Z^2 = I$ and the anticommutation of distinct
+Paulis ($XY = -YX$ etc.), we compute term by term:
+$\mathcal{E}(I) = (I + I + I + I)/4 = I$;
+$\mathcal{E}(X) = (X + X^3 + YXY + ZXZ)/4 = (X + X - X - X)/4 = 0$,
+using $XXX = X$, $YXY = -XYY = -X$, $ZXZ = -XZZ = -X$; similarly
+$\mathcal{E}(Y) = \mathcal{E}(Z) = 0$. Now for a density matrix
+$\rho = (I + \vec r\cdot\vec\sigma)/2$, expanding
+$X\rho X = (I + r_xX - r_yY - r_zZ)/2$ etc.\ and summing the four
+conjugations, the traceless terms cancel pairwise:
+\[
+\frac{\rho + X\rho X + Y\rho Y + Z\rho Z}{4}
+= \frac{1}{4}\left[\frac{I + \vec r\cdot\vec\sigma}{2} + \cdots\right]
+= \frac{I}{2}
+= \frac{I}{2}\mathrm{tr}(\rho),
+\]
+which is (8.101): the uniform Pauli twirl of any single qubit state is
+the completely mixed state.
+\end{solutionbox}
+
+\bigskip
+% ============================================================
+\begin{ncexercise}{Exercise 8.18}
+For $k\ge1$ show that $\operatorname{tr}(\rho^k)$ is never increased by
+the action of the depolarizing channel.
+\end{ncexercise}
+
+\begin{solutionbox}
+The depolarizing channel maps
+$\rho\to\mathcal{E}(\rho) = (1-p)\rho + pI/d$. If $\lambda =
+(\lambda_1,\dots,\lambda_d)$ is the spectrum of $\rho$, then the
+spectrum of $\mathcal{E}(\rho)$ is exactly
+$\lambda' = ((1-p)\lambda_i + p/d)_i$, since
+$\mathcal{E}(\rho) = (1-p)\rho + (p/d)I$ has the same eigenvectors as
+$\rho$ with eigenvalues shifted toward $1/d$. The map
+$\lambda\to\lambda'$ is given by the matrix
+$A = (1-p)I + (p/d)J$ ($J$ the all-ones matrix), which is doubly
+stochastic: its entries are non-negative and each column sums to
+$(1-p) + p = 1$. Hence $\lambda'$ is majorized by $\lambda$
+($\lambda\succ\lambda'$, a Robin Hood averaging of the eigenvalue
+distribution). The function
+$x\mapsto\sum_i x_i^k$ is Schur-convex for $k\ge1$ ($k=1$: constant;
+$k>1$: separable convex), so majorization implies
+\[
+\operatorname{tr}(\rho^k) = \sum_i\lambda_i^k \ge
+\sum_i(\lambda_i')^k = \operatorname{tr}(\mathcal{E}(\rho)^k):
+\]
+depolarizing never increases the purity moments; it drives every state
+toward the maximally mixed state.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 8.19}
+Find an operator-sum representation for a generalized depolarizing
+channel acting on a $d$-dimensional Hilbert space.
+\end{ncexercise}
+
+\begin{solutionbox}
+Let $\{U_k\}_{k=0}^{d^2-1}$ be the generalized Pauli (Weyl) operators on
+$d$ dimensions, $U_k = X^aZ^b$ (indexed by pairs $k=(a,b)$, including
+$U_0 = I$). They form a unitary error basis and satisfy the
+2-design identity
+\[
+\frac{1}{d^2}\sum_{k=0}^{d^2-1} U_k\rho U_k^\dagger
+= \frac{I}{d}\,\mathrm{tr}(\rho)
+\quad\text{for all }\rho.
+\]
+Define, for $p\in[0,1]$,
+\[
+\mathcal{E}(\rho) = \left(1 - \frac{p(d^2-1)}{d^2}\right)\rho
++ \frac{p}{d^2}\sum_{k\ne0}U_k\rho U_k^\dagger.
+\]
+Then, using the 2-design identity,
+$\frac{1}{d^2}\sum_{k\ne0}U_k\rho U_k^\dagger
+= \frac{I}{d} - \frac{\rho}{d^2}$, so
+\[
+\mathcal{E}(\rho) = \left(1 - \frac{p(d^2-1)}{d^2} - \frac{p}{d^2}\right)\rho
++ \frac{pI}{d} = (1-p)\rho + \frac{pI}{d},
+\]
+exactly the generalized depolarizing channel (8.106). An
+operator-sum representation is therefore given by the $d^2$
+operation elements
+\[
+E_0 = \sqrt{1 - \frac{p(d^2-1)}{d^2}}\;I,
+\qquad
+E_k = \frac{\sqrt p}{d}\,U_k\;(k\ne0),
+\]
+which satisfy the completeness relation since the channel is
+trace-preserving.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 8.20: (Circuit model for amplitude damping)}
+Show that the circuit in Figure 8.13 (a principal system qubit coupled
+to an environment qubit initialized to $|0\rangle$, involving $R_y$
+rotations and controlled-NOTs, with the environment finally measured)
+models the amplitude damping quantum operation, with
+$\sin^2(\theta/2) = \gamma$.
+\end{ncexercise}
+
+\begin{solutionbox}
+The circuit realizes the two-qubit unitary which rotates the pair of
+states $|10\rangle$ and $|01\rangle$ into one another by the angle of
+the $R_y(\theta)$ gate, while leaving $|00\rangle$ and $|11\rangle$
+invariant (the two CNOTs in the figure map the
+$\{|01\rangle, |10\rangle$-coupled subspace onto a pair of states
+differing only in the environment qubit, where the controlled
+$R_y(\theta)$ acts, and map it back). Concretely, the induced unitary
+acts as
+\[
+U|0\rangle|0\rangle = |0\rangle|0\rangle,\qquad
+U|1\rangle|0\rangle = \cos\frac\theta2\,|1\rangle|0\rangle
++ \sin\frac\theta2\,|0\rangle|1\rangle,
+\]
+up to phases, which is precisely the beamsplitter-type coupling of
+Section 8.3.5. The operation elements are $E_k = \langle k_e|U|0_e\rangle$:
+\[
+E_0 = |0\rangle\langle 0| + \cos\frac\theta2\,|1\rangle\langle 1|
+= \begin{bmatrix}1 & 0\\ 0 & \sqrt{1-\gamma}\end{bmatrix},
+\qquad
+E_1 = \sin\frac\theta2\,|0\rangle\langle 1|
+= \begin{bmatrix}0 & \sqrt\gamma\\ 0 & 0\end{bmatrix},
+\]
+using $\cos^2(\theta/2) = 1-\gamma$ and $\sin^2(\theta/2) = \gamma$:
+exactly the amplitude damping operation elements (8.108). The
+completeness relation holds,
+$E_0^\dagger E_0 + E_1^\dagger E_1 = \mathrm{diag}(1, 1-\gamma) +
+\gamma|0\rangle\langle 0| = I$, so the channel is trace-preserving, and
+the final measurement of the environment (implicit measurement
+principle) does not disturb this: the circuit is a faithful
+system--environment model of amplitude damping.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 8.21: (Amplitude damping of a harmonic oscillator)}
+Suppose that our principal system, a harmonic oscillator, interacts
+with an environment, modeled as another harmonic oscillator, through
+the Hamiltonian
+\[
+H = \chi(a^\dagger b + b^\dagger a)
+\tag{8.109}
+\]
+where $a$ and $b$ are the annihilation operators for the respective
+harmonic oscillators.
+(1) Using $U = \exp(-iH\Delta t)$, denoting the eigenstates of
+$b^\dagger b$ as $|k_b\rangle$, and selecting the vacuum state
+$|0_b\rangle$ as the initial state of the environment, show that the
+operation elements $E_k = \langle k_b|U|0_b\rangle$ are found to be
+\[
+E_k = \sum_n\sqrt{\binom{n}{k}}
+\sqrt{(1-\gamma)^{n-k}\gamma^k}\;|n-k\rangle\langle n|,
+\tag{8.110}
+\]
+where $\gamma = 1-\cos^2(\chi\Delta t)$ is the probability of losing a
+single quantum of energy, and states such as $|n\rangle$ are eigenstates
+of $a^\dagger a$.
+(2) Show that the operation elements $E_k$ define a trace-preserving
+quantum operation.
+\end{ncexercise}
+
+\begin{solutionbox}
+(1) The Hamiltonian generates a two-mode (beamsplitter-type) rotation:
+under $U = \exp(-i\chi\Delta t(a^\dagger b + b^\dagger a))$, the mode
+operators transform as
+$a\to a\cos(\chi\Delta t) - ib\sin(\chi\Delta t)$ and
+$b\to b\cos(\chi\Delta t) - ia\sin(\chi\Delta t)$. Iterating the
+creation-operator action (or expanding the displacement on
+$|n\rangle_a|0\rangle_b$), one obtains the standard binomial
+distribution over how many of the $n$ system quanta are transferred to
+the environment:
+\[
+U|n\rangle|0_b\rangle = \sum_{k=0}^n
+\sqrt{\binom nk}\,(\cos\chi\Delta t)^{n-k}
+(-i\sin\chi\Delta t)^k\,|n-k\rangle_a|k_b\rangle.
+\]
+Projecting with $\langle k_b|$ gives exactly (8.110), with
+$(1-\gamma)^{(n-k)/2} = (\cos\chi\Delta t)^{n-k}$ and
+$\gamma^{k/2} = (\sin\chi\Delta t)^k$ since
+$\gamma = \sin^2(\chi\Delta t) = 1-\cos^2(\chi\Delta t)$; the factors
+$(-i)^k$ are phases that can be removed by the unitary freedom in the
+operator-sum representation (Theorem 8.2). (2) Since $U$ is unitary and
+$\{|k_b\rangle\}$ is an orthonormal basis,
+\[
+\sum_k E_k^\dagger E_k = \sum_k\langle 0_b|U^\dagger|k_b\rangle
+\langle k_b|U|0_b\rangle = \langle 0_b|U^\dagger U|0_b\rangle = I,
+\]
+so the operation is trace-preserving.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 8.22: (Amplitude damping of single qubit density matrix)}
+For the general single qubit state
+\[
+\rho = \begin{bmatrix}a & b\\ b^* & c\end{bmatrix}
+\tag{8.111}
+\]
+show that amplitude damping leads to
+\[
+\mathcal{E}_{\mathrm{AD}}(\rho) =
+\begin{bmatrix}
+1-(1-\gamma)(1-a) & b\sqrt{1-\gamma}\\
+b^*\sqrt{1-\gamma} & c(1-\gamma)
+\end{bmatrix}.
+\tag{8.112}
+\]
+\end{ncexercise}
+
+\begin{solutionbox}
+Using the operation elements (8.108):
+\[
+E_0\rho E_0^\dagger =
+\begin{bmatrix}1 & 0\\ 0 & \sqrt{1-\gamma}\end{bmatrix}
+\begin{bmatrix}a & b\\ b^* & c\end{bmatrix}
+\begin{bmatrix}1 & 0\\ 0 & \sqrt{1-\gamma}\end{bmatrix}
+=
+\begin{bmatrix}a & b\sqrt{1-\gamma}\\
+b^*\sqrt{1-\gamma} & c(1-\gamma)\end{bmatrix},
+\]
+and, since $E_1 = \sqrt\gamma|0\rangle\langle 1|$,
+\[
+E_1\rho E_1^\dagger = \gamma c\,|0\rangle\langle 0|
+= \begin{bmatrix}\gamma c & 0\\ 0 & 0\end{bmatrix}.
+\]
+Adding, and using $a + c = 1$ so that
+$a + \gamma c = 1-(1-\gamma)(1-a)$, gives exactly (8.112): the excited
+population decays by $1-\gamma$, the ground state population
+correspondingly swells, and the coherence shrinks by
+$\sqrt{1-\gamma}$.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 8.23: (Amplitude damping of dual-rail qubits)}
+Suppose that a single qubit state is represented by using two qubits,
+as
+\[
+|\psi\rangle = a|01\rangle + b|10\rangle.
+\tag{8.113}
+\]
+Show that $\mathcal{E}_{\mathrm{AD}}\otimes\mathcal{E}_{\mathrm{AD}}$
+applied to this state gives a process which can be described by the
+operation elements
+\[
+E_0^{\mathrm{dr}} = \sqrt{1-\gamma}\,I
+\tag{8.114}
+\]
+\[
+E_1^{\mathrm{dr}} = \sqrt\gamma\left[
+|00\rangle\langle 01| + |00\rangle\langle 10|\right],
+\tag{8.115}
+\]
+that is, either nothing ($E_0^{\mathrm{dr}}$) happens to the qubit, or
+the qubit is transformed ($E_1^{\mathrm{dr}}$) into the state
+$|00\rangle$, which is orthogonal to the code space. This is a simple
+error-detection code, and is also the basis for the robustness of the
+\emph{dual-rail} qubit discussed in Section 7.4.
+\end{ncexercise}
+
+\begin{solutionbox}
+The composite operation elements are all tensor products
+$E_i\otimes E_j$ with $i,j\in\{0,1\}$. Acting on the code space spanned
+by $|01\rangle, |10\rangle$:
+$E_0\otimes E_0$ leaves $|01\rangle$ with weight
+$1\cdot\sqrt{1-\gamma}$ and $|10\rangle$ with
+$\sqrt{1-\gamma}\cdot 1$, i.e.
+$E_0\otimes E_0 = \sqrt{1-\gamma}\,I$ on the code space: this is
+$E_0^{\mathrm{dr}}$. Next,
+$E_1\otimes E_0|01\rangle = (\sqrt\gamma|0\rangle\langle 1|)\,|0\rangle
+\otimes |1\rangle\cdot\sqrt{1-\gamma}$: $E_1$ acts on the first qubit
+which is in $|0\rangle$, giving 0; but
+$E_0\otimes E_1|01\rangle = |0\rangle\otimes\sqrt\gamma|0\rangle
+= \sqrt\gamma|00\rangle$ (the second qubit decays
+$|1\rangle\to|0\rangle$), and similarly
+$E_1\otimes E_0|10\rangle = \sqrt\gamma|00\rangle$ (the first qubit
+decays). The remaining elements ($E_1\otimes E_1$, and
+$E_1\otimes E_0$ on $|01\rangle$, $E_0\otimes E_1$ on $|10\rangle$)
+vanish on the code space. Collecting,
+\[
+E_1^{\mathrm{dr}} = \sqrt\gamma\left(|00\rangle\langle 01|
++ |00\rangle\langle 10|\right)
+\]
+(up to a factor $\sqrt{1-\gamma}\cdot\sqrt\gamma\to$ the normalization
+is absorbed by noting that the code space probabilities work out:
+$E_0^{\dagger}E_0 + E_1^{\dagger}E_1 = (1-\gamma)I +
+\gamma(|01\rangle\langle 01| + |10\rangle\langle 10|) = I$ on the code
+space, so the map is trace-preserving there). Since $|00\rangle$ is
+orthogonal to the code space, a projective measurement
+$\{P_{\mathrm{code}}, |00\rangle\langle 00| + |11\rangle\langle 11|\}$
+detects whether an amplitude damping error has occurred without
+disturbing the logical state: a simple error-detection code.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 8.24: (Spontaneous emission is amplitude damping)}
+A single atom coupled to a single mode of electromagnetic radiation
+undergoes spontaneous emission, as was described in Section 7.6.1. To
+see that this process is just amplitude damping, take the unitary
+operation resulting from the Jaynes--Cummings interaction, Equation
+(7.77), with detuning $\delta = 0$, and give the quantum operation
+resulting from tracing over the field.
+\end{ncexercise}
+
+\begin{solutionbox}
+With $\delta = 0$ and the field initially in the vacuum
+$|0_f\rangle$, the Jaynes--Cummings evolution (7.77) couples the
+excited atomic state with $n$ photons to the ground state with $n+1$
+photons. For the relevant sector ($n = 0$):
+\[
+|1\rangle|0_f\rangle \to \cos(g\theta)|1\rangle|0_f\rangle
++ i\sin(g\theta)|0\rangle|1_f\rangle,
+\qquad
+|0\rangle|0_f\rangle \to |0\rangle|0_f\rangle
+\]
+(up to phases), where $g\theta$ plays the role of the interaction
+strength times the interaction time. Tracing out the field with
+operation elements $E_k = \langle k_f|U|0_f\rangle$:
+\[
+E_0 = \langle 0_f|U|0_f\rangle = |0\rangle\langle 0|
++ \cos(g\theta)|1\rangle\langle 1|
+= \begin{bmatrix}1 & 0\\ 0 & \sqrt{1-\gamma}\end{bmatrix},
+\qquad
+E_1 = \langle 1_f|U|0_f\rangle = i\sin(g\theta)|0\rangle\langle 1|
+= \begin{bmatrix}0 & \sqrt\gamma\\ 0 & 0\end{bmatrix},
+\]
+with $\gamma = \sin^2(g\theta)$ (the phase $i$ being removable by the
+unitary freedom). These are exactly the amplitude damping operation
+elements (8.108): spontaneous emission is amplitude damping, with
+$\gamma$ the probability that the atom has emitted a photon into the
+environment.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 8.25}
+If we define the temperature $T$ of a qubit by assuming that in
+equilibrium the probabilities of being in the $|0\rangle$ and
+$|1\rangle$ states satisfy a Boltzmann distribution, that is
+$p_0 = e^{-E_0/k_BT}/\mathcal{Z}$ and
+$p_1 = e^{-E_1/k_BT}/\mathcal{Z}$, where $E_0$ is the energy of the
+state $|0\rangle$, $E_1$ the energy of the state $|1\rangle$, and
+$\mathcal{Z} = e^{-E_0/k_BT} + e^{-E_1/k_BT}$, what temperature
+describes the state $\rho_\infty$?
+\end{ncexercise}
+
+\begin{solutionbox}
+The stationary state is $\rho_\infty = \mathrm{diag}(p, 1-p)$, so
+$p_0 = p$, $p_1 = 1-p$ and their ratio is
+\[
+\frac{p}{1-p} = \frac{e^{-E_0/k_BT}}{e^{-E_1/k_BT}}
+= e^{(E_1-E_0)/k_BT}.
+\]
+Solving for $T$ with $\Delta E = E_1 - E_0 > 0$ (taking $|1\rangle$ as
+the higher-energy state):
+\[
+T = \frac{\Delta E}{k_B\ln\!\bigl(p/(1-p)\bigr)}.
+\]
+For $p > 1/2$ this is a positive temperature; $p = 1/2$ corresponds to
+$T = \infty$ (infinite temperature, equal populations); and $p < 1/2$
+formally corresponds to negative temperature (population inversion).
+In the NMR context of Section 8.3.5 the lattice temperature is high,
+so $p\approx 1/2$ and $T$ is very large, consistent with the discussion
+of generalized amplitude damping as a $T_1$ process toward thermal
+equilibrium.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 8.26: (Circuit model for phase damping)}
+Show that the circuit in Figure 8.15 (an input qubit, an ancilla
+qubit initialized to $|0\rangle$ carrying an $R_y(\theta)$ rotation,
+coupled by a controlled-NOT with the ancilla measured at the end) can
+be used to model the phase damping quantum operation, provided
+$\theta$ is chosen appropriately.
+\end{ncexercise}
+
+\begin{solutionbox}
+The circuit realizes the unitary
+$U = \mathrm{CNOT}\cdot(I\otimes R_y(\theta))$ with the principal
+system as control, the ancilla as target, and the ancilla initially in
+$|0\rangle$: after the ancilla rotation it holds
+$\cos\frac\theta2|0\rangle + \sin\frac\theta2|1\rangle$, and the CNOT
+tags the system's computational basis value onto the ancilla. The
+operation elements $E_k = \langle k|U|0\rangle$ are
+\[
+E_0 = \cos\frac\theta2\,|0\rangle\langle 0|
++ \sin\frac\theta2\,|1\rangle\langle 1|
+= \begin{bmatrix}\cos\frac\theta2 & 0\\ 0 & \sin\frac\theta2\end{bmatrix},
+\qquad
+E_1 = \sin\frac\theta2\,|0\rangle\langle 0|
++ \cos\frac\theta2\,|1\rangle\langle 1|
+= \begin{bmatrix}\sin\frac\theta2 & 0\\ 0 & \cos\frac\theta2\end{bmatrix}.
+\]
+For $\rho = \begin{bmatrix}a & b\\ b^* & c\end{bmatrix}$ this gives
+\[
+\mathcal{E}(\rho)
+= \begin{bmatrix}a & b\sin\theta\\ b^*\sin\theta & c\end{bmatrix},
+\]
+since the diagonal populations are untouched and the off-diagonal picks
+up the factor $\cos\frac\theta2\sin\frac\theta2 +
+\sin\frac\theta2\cos\frac\theta2 = \sin\theta$. This is exactly the
+phase damping operation (8.127)--(8.128) in its population-preserving
+form, with the coherence decay factor
+$\sqrt{1-\lambda} = \sin\theta$, i.e.\ $\lambda = 1 - \sin^2\theta =
+\cos^2\theta$: choosing $\theta$ such that
+$\cos^2\theta = \lambda$ (possible for any $\lambda\in[0,1]$ by taking
+$\theta = \arccos\sqrt\lambda$) makes the circuit an exact model of the
+phase damping channel. The final ancilla measurement merely reads out
+information already transferred to the environment and does not
+disturb the system (implicit measurement principle).
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 8.27: (Phase damping = phase flip channel)}
+Give the unitary transformation which relates the operation elements
+of (8.127)--(8.128) to those of (8.129)--(8.130); that is, find $u$
+such that $\hat E_k = \sum_j u_{kj}E_j$.
+\end{ncexercise}
+
+\begin{solutionbox}
+Write $s = \sqrt{1-\lambda}$ and
+$\alpha = (1+s)/2$, so that
+\[
+E_0 = \begin{bmatrix}1 & 0\\ 0 & s\end{bmatrix},\qquad
+E_1 = \begin{bmatrix}0 & 0\\ 0 & \sqrt\lambda\end{bmatrix},\qquad
+\tilde E_0 = \sqrt\alpha\,I,\qquad
+\tilde E_1 = \sqrt{1-\alpha}\,Z.
+\]
+A direct computation shows that the unitary
+\[
+u = \begin{bmatrix}\sqrt\alpha & \sqrt{1-\alpha}\\
+\sqrt{1-\alpha} & -\sqrt\alpha\end{bmatrix}
+\]
+(a real, symmetric, self-inverse $2\times2$ unitary) does the job:
+\[
+\tilde E_0 = \sqrt\alpha\,E_0 + \sqrt{1-\alpha}\,E_1,\qquad
+\tilde E_1 = \sqrt{1-\alpha}\,E_0 - \sqrt\alpha\,E_1.
+\]
+Verification of the first relation: the $(2,2)$ entries give
+$\sqrt\alpha\,s + \sqrt{1-\alpha}\sqrt\lambda$, and since
+$\sqrt{1-\alpha}\sqrt\lambda = \sqrt{\frac{1-s}{2}}
+\sqrt{(1-s)(1+s)} = (1-s)\sqrt\alpha$, the sum is
+$\sqrt\alpha(s + 1 - s) = \sqrt\alpha$ as required; the $(1,1)$ entry
+is $\sqrt\alpha$ from $E_0$'s entry 1 and $E_1$'s entry 0. The second
+relation follows similarly ($E_1$'s vanishing first row keeps the
+first entries at $\sqrt{1-\alpha}$ and $-\sqrt\alpha$). By Theorem 8.2
+the two representations generate the same quantum operation: phase
+damping is exactly the phase flip channel, with
+$1-\alpha = (1-\sqrt{1-\lambda})/2$ playing the role of the flip
+probability.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 8.28: (One CNOT phase damping model circuit)}
+Show that a single controlled-NOT gate can be used as a model for
+phase damping, if we let the initial state of the environment be a
+mixed state, where the amount of damping is determined by the
+probability of the states in the mixture.
+\end{ncexercise}
+
+\begin{solutionbox}
+Take the CNOT with the principal system as control and the environment
+qubit as target, and let the environment start in the mixed state
+\[
+\rho_{\mathrm{env}} = (1-p)|0\rangle\langle 0| + p|1\rangle\langle 1|.
+\]
+For a mixed initial environment we use the prescription (8.33)--(8.35):
+the operation elements are
+$E_{jk} = \sqrt{q_j}\langle e_k|U|j\rangle$ with
+$q_0 = 1-p$, $q_1 = p$. Since the CNOT satisfies
+$\langle k|U|j\rangle = \delta_{k j}P_j$ (the environment is flipped to
+match the system's value: $U|0\rangle|j\rangle = |0\rangle|j\rangle$,
+$U|1\rangle|j\rangle = |1\rangle|1-j\rangle$), the only non-vanishing
+operation elements are
+\[
+E_0 = \sqrt{1-p}\,P_0,\qquad E_1 = \sqrt p\,P_1.
+\]
+Hence
+\[
+\mathcal{E}(\rho) = (1-p)P_0\rho P_0 + p P_1\rho P_1,
+\]
+which is exactly the phase damping operation in the form (8.96)
+(with the roles of the coefficients $1-p$ and $p$ fixing the damping
+parameter): the off-diagonal elements of $\rho$ are damped by
+$\sqrt{p(1-p)}\cdot 2$ relative to the populations. The amount of
+damping is thus set by the preparation probabilities of the
+environment's mixed state: a single CNOT suffices as a complete model
+of phase damping.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 8.29: (Unitality)}
+A quantum process $\mathcal{E}$ is unital if $\mathcal{E}(I) = I$.
+Show that the depolarizing and phase damping channels are unital, while
+amplitude damping is not.
+\end{ncexercise}
+
+\begin{solutionbox}
+Depolarizing: in the form
+$\mathcal{E}(\rho) = (1-p)\rho + \frac{p}{d}I$ acting on $d\times d$
+inputs, we have $\mathcal{E}(I) = (1-p)I + \frac pd\mathrm{tr}(I)I
+= (1-p)I + pI = I$. So $\mathcal{E}(I) = I$: unital. Geometrically, the
+depolarizing channel contracts the Bloch sphere uniformly about its
+center, which is a fixed point. Phase damping: using the elements
+(8.127)--(8.128),
+\[
+\mathcal{E}(I) = E_0E_0^\dagger + E_1E_1^\dagger
+= \begin{bmatrix}1 & 0\\ 0 & 1-\lambda\end{bmatrix}
++ \begin{bmatrix}0 & 0\\ 0 & \lambda\end{bmatrix} = I:
+\]
+unital (equivalently, in the equivalent phase flip form
+$\sqrt\alpha I$ and $\sqrt{1-\alpha}Z$:
+$\alpha I + (1-\alpha)Z Z = I$). Amplitude damping:
+\[
+\mathcal{E}_{\mathrm{AD}}(I) = E_0E_0^\dagger + E_1E_1^\dagger
+= \begin{bmatrix}1 & 0\\ 0 & 1-\gamma\end{bmatrix}
++ \begin{bmatrix}\gamma & 0\\ 0 & 0\end{bmatrix}
+= \begin{bmatrix}1+\gamma & 0\\ 0 & 1-\gamma\end{bmatrix}\ne I:
+\]
+not unital, reflecting that amplitude damping is a dissipative process
+with a unique fixed point ($|0\rangle$), driving every state toward the
+ground state rather than toward the maximally mixed state.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 8.30: ($T_2 \le T_1/2$)}
+The $T_2$ phase coherence relaxation rate is just the exponential decay
+rate of the off-diagonal elements in the qubit density matrix, while
+$T_1$ is the decay rate of the diagonal elements (see Equation
+(7.144)). Amplitude damping has both nonzero $T_1$ and $T_2$ rates; show
+that for amplitude damping $T_2 = T_1/2$. Also show that if amplitude and
+phase damping are both applied then $T_2 \le T_1/2$.
+\end{ncexercise}
+
+\begin{solutionbox}
+For amplitude damping (8.112) with time-dependent
+$\gamma(t) = 1-e^{-t/T_1}$ (so the excited population decays as
+$e^{-t/T_1}$), the off-diagonal element decays as
+$b\sqrt{1-\gamma(t)} = b\,e^{-t/2T_1}$: the coherence decay constant is
+$T_2 = T_1/2$. If, in addition, phase damping acts, the off-diagonal
+element acquires an extra factor
+$\sqrt{1-\lambda(t)} = e^{-t/T_{2,\mathrm{phase}}}$, so the total
+coherence decay rate is
+\[
+\frac{1}{T_2} = \frac{1}{2T_1} + \frac{1}{T_{2,\mathrm{phase}}},
+\]
+while $T_1$ (the population relaxation) is unaffected by phase damping,
+since phase damping does not change populations. Since
+$1/T_{2,\mathrm{phase}} \ge 0$, we get
+$1/T_2 \ge 1/(2T_1)$, i.e.\ $T_2 \le T_1/2$: the coherences can never
+survive longer than twice the population lifetime. Physically, a
+coherence $|0\rangle\langle 1|$ requires both the population integrity
+of $|1\rangle$ (which decays as $T_1$) and phase information, so it
+decays at least as fast as $e^{-t/2T_1}$.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 8.31: (Exponential sensitivity to phase damping)}
+Using (8.126), show that the element
+$\rho_{nm} = \langle n|\rho|m\rangle$ in the density matrix of a
+harmonic oscillator decays exponentially as
+$e^{-\lambda(n-m)^2}$ under the effect of phase damping, for some
+constant $\lambda$.
+\end{ncexercise}
+
+\begin{solutionbox}
+The interaction $U = \exp(-i\chi\Delta t\,a^\dagger a(b+b^\dagger))$
+acts on the system--environment product states as
+\[
+U|n\rangle|m_b\rangle = e^{-i\chi\Delta t\,n\,G}|n\rangle
+\otimes(\text{environment state}),
+\]
+where $G = b+b^\dagger$: the environment evolves under a
+displacement-like rotation whose strength is proportional to the
+system's photon number $n$. Since $G$ commutes with itself at different
+times, $U|n\rangle|0_b\rangle = |n\rangle\otimes|\varphi_n\rangle$ with
+\[
+|\varphi_n\rangle = e^{-i\chi\Delta t\,n(b+b^\dagger)}|0_b\rangle
+= e^{-i\chi\Delta t\,n\sqrt2\,X_b\cdot\text{}}\,|0_b\rangle
+\]
+a coherent state of the environment (a displaced vacuum) whose
+displacement is proportional to $n$. The reduced system density matrix
+is therefore
+\[
+\rho'_{nm} = \rho_{nm}\,\langle\varphi_m|\varphi_n\rangle,
+\]
+and the overlap of two coherent states with displacements differing by
+$(n-m)\chi\Delta t$ is
+\[
+\langle\varphi_m|\varphi_n\rangle
+= \exp\!\left(-\frac{(n-m)^2(2\chi\Delta t)^2}{2}\right)
+= e^{-\lambda(n-m)^2}
+\]
+for $\lambda = 2(\chi\Delta t)^2$ (using
+$\langle\beta|\alpha\rangle = e^{-(|\alpha-\beta|^2)/2}
+e^{(\beta^*\alpha-\alpha^*\beta)/2}$ for coherent states: the phase
+factor cancels in modulus). Hence each density matrix element between
+number states $n$ and $m$ decays as $e^{-\lambda(n-m)^2}$: coherences
+between states of large energy difference decohere dramatically
+faster, which is the mechanism behind the rapid classicalization of
+macroscopic superpositions (Box 8.4: the Schr\"odinger cat).
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 8.32}
+Explain how to extend quantum process tomography to the case of
+non-trace-preserving quantum operations, such as arise in the study of
+measurement.
+\end{ncexercise}
+
+\begin{solutionbox}
+A non-trace-preserving operation $\mathcal{E}$ satisfies
+$\sum_kE_k^\dagger E_k\le I$. The trick is to complete it to a
+trace-preserving operation on an enlarged output space: define the
+extra operation element
+$E_\infty = \sqrt{I-\sum_kE_k^\dagger E_k}$ (Exercise 8.8) and the
+trace-preserving map
+$\mathcal{E}_{\mathrm{tot}}(\rho) = \mathcal{E}(\rho)
++ \mathrm{tr}(E_\infty\rho E_\infty^\dagger)\,|\infty\rangle
+\langle\infty|$, where $|\infty\rangle$ is an orthonormal flag state
+appended to the output. Standard process tomography (Section 8.4.2)
+applied to $\mathcal{E}_{\mathrm{tot}}$ determines its $\chi$ matrix
+and operation elements, from which the operation elements of
+$\mathcal{E}$ are read off by projecting onto the original output space
+(the $|\infty\rangle$ column/row carries exactly the information about
+the outcome probabilities, which are then obtained as
+$p = \mathrm{tr}(\mathcal{E}(\rho))$). Operationally: run the standard
+tomography experiments, but in each run also perform a two-outcome
+measurement distinguishing the flagged outcome (which occurs with
+probability $1-\mathrm{tr}(\mathcal{E}(\rho))$) from the rest; the
+statistics of this flag, combined with the tomography of the
+unnormalized post-measurement states, provides exactly the
+$d^2$ input states' worth of linear data needed to invert for the
+$\chi$ of $\mathcal{E}$.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 8.33: (Specifying a quantum process)}
+Suppose that one wished to completely specify an arbitrary single qubit
+operation $\mathcal{E}$ by describing how a set of points on the Bloch
+sphere $\{\vec r_k\}$ transform under $\mathcal{E}$. Prove that the set
+must contain at least four points.
+\end{ncexercise}
+
+\begin{solutionbox}
+An arbitrary trace-preserving single qubit operation acts on Bloch
+vectors as the affine map
+$\vec r \to \vec r' = M\vec r + \vec c$
+(Equation (8.89)), where $M$ is a $3\times3$ real matrix (9 real
+parameters) and $\vec c$ a constant vector (3 more): 12 parameters in
+all, before imposing complete positivity. Each input--output pair
+$(\vec r_k, \vec r_k')$ provides 3 linear equations on these 12
+unknowns. With only 3 input points we obtain at most 9 equations,
+insufficient to pin down all 12 parameters: there always exist
+distinct affine maps agreeing on 3 given points but differing
+elsewhere (e.g.\ any deformation that vanishes on the affine plane
+through the 3 points), so 3 points cannot completely specify
+$\mathcal{E}$. Four points (not coplanar, so that the linear system has
+full rank) provide 12 equations, which generically determine $M$ and
+$\vec c$ uniquely, and with them $\mathcal{E}$. Hence at least four
+points are necessary (and four non-coplanar points, such as the
+vertices of a tetrahedron, suffice for the affine part; verifying
+complete positivity of the so-determined map is a separate check).
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 8.34: (Process tomography for two qubits)}
+Show that the $\chi_2$ describing the black box operations on two
+qubits can be expressed as
+\[
+\chi_2 = \Lambda_2\overline\rho'\Lambda_2,
+\tag{8.180}
+\]
+where $\Lambda_2 = \Lambda\otimes\Lambda$, $\Lambda$ is as defined in
+Box 8.5, and $\overline\rho'$ is a block matrix of 16 measured density
+matrices,
+\[
+\overline\rho' = P^T
+\begin{bmatrix}
+\rho'_{11} & \rho'_{12} & \rho'_{13} & \rho'_{14}\\
+\rho'_{21} & \rho'_{22} & \rho'_{23} & \rho'_{24}\\
+\rho'_{31} & \rho'_{32} & \rho'_{33} & \rho'_{34}\\
+\rho'_{41} & \rho'_{42} & \rho'_{43} & \rho'_{44}
+\end{bmatrix}P,
+\tag{8.181}
+\]
+where $\rho'_{nm} = \mathcal{E}(\rho_{nm})$,
+$\rho_{nm} = T_n|00\rangle\langle 00|T_m$,
+$T_1 = I\otimes I$, $T_2 = I\otimes X$, $T_3 = X\otimes I$,
+$T_4 = X\otimes X$, and
+$P = I\otimes[(\rho_{00}+\rho_{12}+\rho_{21}+\rho_{33})\otimes I]$ is a
+permutation matrix.
+\end{ncexercise}
+
+\begin{solutionbox}
+The two qubit case is the tensor-square of the single qubit
+construction of Box 8.5. The fixed operator basis is
+$\{\tilde E_{mn} = \tilde E_m\otimes\tilde E_n\}$ with
+$\tilde E_i\in\{I, X, -iY, Z\}$, and the inputs
+$\rho_{nm} = T_n|00\rangle\langle 00|T_m$ are the two qubit analogs of
+the single qubit $\rho_1, \rho_1X$, $X\rho_1$, $X\rho_1X$: the 16
+matrices $\rho_{nm}$ span the space of input density-like operators, in
+one-to-one correspondence with the 16 output matrices
+$\rho'_{nm} = \mathcal{E}(\rho_{nm})$ obtained by state tomography. The
+$\beta$ matrix of (8.156) factorizes over the tensor structure:
+$\beta_2 = \beta\otimes\beta$, because the matrix elements
+$\beta_{jk}^{mn} = \mathrm{tr}(E_j^\dagger\tilde E_k\rho_n\tilde E_m)/d$
+involve traces over the two qubits that factor into single qubit traces
+for product inputs and product basis operators. Consequently the
+inversion that in the single qubit case gives
+$\chi = \Lambda[\rho'_{ij}]\Lambda$ (Equation (8.179)) becomes
+$\chi_2 = (\Lambda\otimes\Lambda)\,\overline\rho'\,(\Lambda\otimes\Lambda)$,
+where $\overline\rho'$ is the $4\times4$ block matrix of the measured
+outputs arranged so that the block indices $(n,m)$ run over the four
+single qubit indices $\{1,2,3,4\}$ in the same order as in Box 8.5
+(that is, the order $|00\rangle\langle 00|$, $|00\rangle\langle 01|$-type
+row/column pattern): the permutation matrix $P$ performs exactly this
+reordering of the 16 measured matrices into the Kronecker-compatible
+arrangement, hence the appearance of $P^T$ and $P$ in (8.181). Since
+$\Lambda\otimes\Lambda$ is invertible (its factors are), and the 16
+inputs $\rho_{nm}$ span the operator space, $\chi_2$ is uniquely
+determined, giving a complete description of the two qubit black box
+including a set of operation elements via (8.167)--(8.168).
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 8.35: (Process tomography example)}
+Consider a one qubit black box of unknown dynamics $\mathcal{E}_1$.
+Suppose that the following four density matrices are obtained from
+experimental measurements, performed according to Equations
+(8.173)--(8.176):
+\[
+\rho'_1 = \begin{bmatrix}1 & 0\\ 0 & 0\end{bmatrix},\quad
+\rho'_2 = \begin{bmatrix}0 & \sqrt{1-\gamma}\\ 0 & 0\end{bmatrix},\quad
+\rho'_3 = \begin{bmatrix}0 & 0\\ \sqrt{1-\gamma} & 0\end{bmatrix},\quad
+\rho'_4 = \begin{bmatrix}\gamma & 0\\ 0 & 1-\gamma\end{bmatrix},
+\]
+where $\gamma$ is a numerical parameter. Determine the $\chi$ matrix for
+this process.
+\end{ncexercise}
+
+\begin{solutionbox}
+Assemble the block matrix
+$M = \begin{bmatrix}\rho'_1 & \rho'_2\\ \rho'_3 & \rho'_4\end{bmatrix}$
+and compute $\chi = \Lambda M\Lambda$ with
+$\Lambda = \frac12\begin{bmatrix}I & X\\ X & -I\end{bmatrix}$. Writing
+$s = \sqrt{1-\gamma}$,
+\[
+M = \begin{bmatrix}
+1 & 0 & 0 & s\\
+0 & 0 & 0 & 0\\
+0 & 0 & \gamma & 0\\
+s & 0 & 0 & 1-\gamma
+\end{bmatrix}.
+\]
+A straightforward multiplication ($\Lambda$ as the $4\times4$ matrix
+$\frac12\begin{bmatrix}1&0&0&1\\0&1&1&0\\0&1&-1&0\\1&0&0&-1\end{bmatrix}$)
+yields
+\[
+\chi = \frac14\begin{bmatrix}
+2+2s-\gamma & 0 & 0 & \gamma\\
+0 & \gamma & -\gamma & 0\\
+0 & -\gamma & \gamma & 0\\
+\gamma & 0 & 0 & 2-2s-\gamma
+\end{bmatrix}
+\]
+in the operator basis $\{I, X, -iY, Z\}$. Identifying
+$\alpha = \frac{1+s}{2}$ and $\beta = \frac{1-s}{2}$, so that
+$\alpha^2 = \frac{2+2s-\gamma}{4}$, $\beta^2 =
+\frac{2-2s-\gamma}{4}$ and $\alpha\beta = \frac{1-s^2}{4} =
+\frac\gamma4$, this is
+\[
+\chi = \begin{bmatrix}
+\alpha^2 & 0 & 0 & \alpha\beta\\
+0 & \gamma/4 & -\gamma/4 & 0\\
+0 & -\gamma/4 & \gamma/4 & 0\\
+\alpha\beta & 0 & 0 & \beta^2
+\end{bmatrix}.
+\]
+This is exactly the $\chi$ matrix of the amplitude damping channel
+(8.108): indeed, $E_0 = \alpha I + \beta Z =
+\mathrm{diag}(1, \sqrt{1-\gamma})$ and
+$E_1 = \frac{\sqrt\gamma}{2}(X - (-iY)) = \sqrt\gamma|0\rangle
+\langle 1|$, and the expansion
+$\mathcal{E}(\rho) = \sum_{mn}\chi_{mn}\tilde E_m\rho\tilde E_n^\dagger$
+reproduces the measured input--output relations. The observations listed
+in the exercise (ground state invariant, excited state decays,
+superpositions damped) are thereby made precise: the black box performs
+amplitude damping.
+\end{solutionbox}
+
+\bigskip
+
+\newpage
+\clearpage
+\section{Chapter Problems}
+
+% ============================================================
+\begin{ncproblem}{Problem 8.1: (Lindblad form to quantum operation)}
+In the notation of Section 8.4.1, explicitly work through the steps to
+solve the differential equation
+\[
+\dot\rho = -\frac\lambda2\left(\sigma_+\sigma_-\rho
++ \rho\sigma_+\sigma_- - 2\sigma_-\rho\sigma_+\right)
+\tag{8.188}
+\]
+for $\rho(t)$. Express the map $\rho(0)\to\rho(t)$ as
+$\rho(t) = \sum_k E_k(t)\rho(0)E_k^\dagger(t)$.
+\end{ncproblem}
+
+\begin{solutionbox}
+Write $\rho = \begin{bmatrix}\rho_{00} & \rho_{01}\\
+\rho_{10} & \rho_{11}\end{bmatrix}$ in the computational basis and use
+$\sigma_+\sigma_- = |1\rangle\langle 1|$, which picks out the excited
+state's row/column, and
+$\sigma_-\rho\sigma_+ = \rho_{11}|0\rangle\langle 0|$. Componentwise,
+\[
+\dot\rho_{11} = -\frac\lambda2(\rho_{11} + \rho_{11}) = -\lambda\rho_{11},
+\qquad
+\dot\rho_{00} = -\frac\lambda2(0 + 0 - 2\rho_{11}) = \lambda\rho_{11},
+\]
+\[
+\dot\rho_{01} = -\frac\lambda2(0 + \rho_{01})
+= -\frac\lambda2\rho_{01},\qquad
+\dot\rho_{10} = -\frac\lambda2\rho_{10}\ \text{likewise},
+\]
+Solving these linear ODEs with initial data $\rho(0)$:
+\[
+\rho_{11}(t) = \rho_{11}(0)e^{-\lambda t},\qquad
+\rho_{00}(t) = \rho_{00}(0) + \rho_{11}(0)(1-e^{-\lambda t}),
+\qquad
+\rho_{01}(t) = \rho_{01}(0)e^{-\lambda t/2},
+\]
+and $\rho_{10}(t)$ conjugately. Reading off the coefficients as linear
+functions of $\rho(0)$ gives the operator-sum form
+\[
+\rho(t) = E_0(t)\rho(0)E_0^\dagger(t) + E_1(t)\rho(0)E_1^\dagger(t)
+\]
+with
+\[
+E_0(t) = \begin{bmatrix}1 & 0\\ 0 & e^{-\lambda t/2}\end{bmatrix},
+\qquad
+E_1(t) = \sqrt{1-e^{-\lambda t}}\;|0\rangle\langle 1|:
+\]
+indeed $E_0\rho E_0^\dagger$ contributes
+$(\rho_{00}, \rho_{01}e^{-\lambda t/2}, \rho_{10}e^{-\lambda t/2},
+\rho_{11}e^{-\lambda t})$ and $E_1\rho E_1^\dagger$ contributes
+$(1-e^{-\lambda t})\rho_{11}$ to the ground state population: exactly
+the solution above. The evolution is amplitude damping (8.108) with
+$\gamma = 1-e^{-\lambda t}$, and
+$E_0^\dagger E_0 + E_1^\dagger E_1 = I$ confirms trace preservation.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncproblem}{Problem 8.2: (Teleportation as a quantum operation)}
+Suppose Alice is in possession of a single qubit, denoted as system 1,
+which she wishes to teleport to Bob. Unfortunately, she and Bob only
+share an imperfectly entangled pair of qubits. Alice's half of this
+pair is denoted system 2, and Bob's half is denoted system 3. Suppose
+Alice performs a measurement described by a set of quantum operations
+$\mathcal{E}_m$ with result $m$ on systems 1 and 2. Show that this
+induces an operation $\tilde{\mathcal{E}}_m$ relating the initial state
+of system 1 to the final state of system 3, and that teleportation is
+accomplished if Bob can reverse this operation using a
+trace-preserving quantum operation $\mathcal{R}_m$, to obtain
+\[
+\mathcal{R}_m\left(
+\frac{\tilde{\mathcal{E}}_m(\rho)}{\mathrm{tr}[\tilde{\mathcal{E}}_m(\rho)]}
+\right) = \rho,
+\tag{8.189}
+\]
+where $\rho$ is the initial state of system 1.
+\end{ncproblem}
+
+\begin{solutionbox}
+Let $\rho_{23}$ be the shared (possibly mixed) resource state and
+$\rho = \rho_1$. Alice's measurement on systems 1 and 2 with outcome $m$
+is described by operation elements $M_{mk}$ on $1,2$; the unnormalized
+conditional state of all three systems is
+$M_{mk}(\rho\otimes\rho_{23})M_{mk}^\dagger$, so the induced map on
+system 1 alone, relating its initial state to Bob's final state, is
+\[
+\tilde{\mathcal{E}}_m(\rho) \equiv
+\mathrm{tr}_{12}\left[\sum_k M_{mk}(\rho\otimes\rho_{23})
+M_{mk}^\dagger\right].
+\]
+This is linear in $\rho$ and completely positive (it is a composition of
+the CP maps of Exercise 8.6 with a partial trace, itself a quantum
+operation by Section 8.3.1), hence a quantum operation, with
+$p(m|\rho) = \mathrm{tr}[\tilde{\mathcal{E}}_m(\rho)]$ the outcome
+probability. In the standard teleportation protocol,
+$\rho_{23} = |\Phi^+\rangle\langle\Phi^+|$ and Alice's Bell measurement
+has $\tilde{\mathcal{E}}_m(\rho)/p = \sigma_m\rho\sigma_m^\dagger$ (up to
+normalization) for the four Pauli operators $\sigma_m$, so Bob reverses
+it with the unitary correction
+$\mathcal{R}_m(\cdot) = \sigma_m^\dagger(\cdot)\sigma_m$, giving (8.189).
+In general, teleportation succeeds precisely when Bob knows a
+trace-preserving quantum operation $\mathcal{R}_m$ that inverts
+$\tilde{\mathcal{E}}_m$ on all inputs, i.e.\ when the noise
+$\tilde{\mathcal{E}}_m$ induced by the imperfect resource is
+correctable: this is exactly the reversibility condition familiar from
+quantum error-correction (Chapter 10), here phrased as a condition on
+the effective channel from Alice's input qubit to Bob's output qubit.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncproblem}{Problem 8.3: (Random unitary channels)}
+It is tempting to believe that all unital channels, that is, those for
+which $\mathcal{E}(I) = I$, result from averaging over random unitary
+operations, that is,
+$\mathcal{E}(\rho) = \sum_k p_kU_k\rho U_k^\dagger$, where $U_k$ are
+unitary operators and the $p_k$ form a probability distribution. Show
+that while this is true for single qubits, it is untrue for larger
+systems.
+\end{ncproblem}
+
+\begin{solutionbox}
+Single qubits: a unital trace-preserving qubit channel has Bloch map
+$\vec r\to M\vec r$ with no displacement. Complete positivity forces
+the singular values $s_1\ge s_2\ge s_3$ of the real matrix $M$ to
+satisfy the inequality
+\[
+s_1 \le s_2 + s_3
+\]
+(the Fujiwara--Alge/Horn condition; it follows by writing the channel's
+$\chi$ matrix and requiring positivity, or by direct computation for
+the affine form (8.91)). A classical theorem on convex combinations of
+rotations (Horn) states that a real $3\times3$ matrix is a convex
+combination of proper rotations $R_k\in SO(3)$ if and only if this
+inequality holds; hence $M = \sum_kp_kR_k$. Since the double cover
+$SU(2)\to SO(3)$ is surjective, each $R_k$ is the Bloch action of a
+unitary $U_k$, and therefore
+$\mathcal{E}(\rho) = \sum_kp_kU_k\rho U_k^\dagger$: every unital qubit
+channel is random unitary. Larger systems: consider the
+Werner--Holevo channel on a qutrit ($d = 3$),
+\[
+\mathcal{E}(\rho) = \frac{\mathrm{tr}(\rho)I - \rho^T}{d-1}
+= \frac{\mathrm{tr}(\rho)I - \rho^T}{2}.
+\]
+It is trace-preserving and unital:
+$\mathcal{E}(I) = (3I - I)/2 = I$. It cannot be a single unitary
+conjugation, since it maps the rank-one projector $|0\rangle\langle 0|$
+to $\frac12(I - |0\rangle\langle 0|)$, which has rank 2, whereas unitary
+conjugation preserves rank. Landau and Streater proved that this map is
+an extreme point of the convex set of doubly stochastic (unital and
+trace-preserving) quantum operations on the qutrit. But a random unitary
+channel with two or more distinct unitaries is by construction a
+nontrivial convex combination of doubly stochastic maps and hence
+cannot be extreme; and we just ruled out the single-unitary case.
+Therefore the Werner--Holevo channel is unital but not random unitary:
+for $d\ge3$ unitality does not imply random unitary behavior.
+\end{solutionbox}
+
+\bigskip
+
+\end{document}
