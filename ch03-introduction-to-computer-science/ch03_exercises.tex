@@ -41,6 +41,7 @@ Exercises with Workspace and Sample Solutions}
 \tableofcontents
 \newpage
 
+\clearpage
 \section{Exercises}
 
 % ============================================================
@@ -63,7 +64,7 @@ sind). Praktisch verlangt die Frage nach einer neuen Physik, nicht nach
 einem besseren Experiment.
 \end{solutionbox}
 
-\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.2: (Turing numbers)}
@@ -87,7 +88,7 @@ Eingabenmaschinen ist abzählbar, was die Diagonalisierung des
 Halteproblems erst ermöglicht.
 \end{solutionbox}
 
-\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.3: (Turing machine to reverse a bit string)}
@@ -108,7 +109,7 @@ umgekehrte Zeichenkette. Alternativ mit einem Band unter Verwendung eines
 Zwischensymbols (z.B. X als Separator) und $O(n^2)$ Schritten.
 \end{solutionbox}
 
-\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.4: (Turing machine to add modulo 2)}
@@ -130,7 +131,7 @@ Modulo-2-Summe ist gerade die XOR-Zeichenkette; ein Übertrag tritt nicht auf,
 da die Arithmetik in $\mathbb{Z}_2$ stattfindet.
 \end{solutionbox}
 
-\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.5: (Halting problem with no inputs)}
@@ -148,7 +149,7 @@ für das Halten eingabeloser Programme, so würde es $p(w)\ halted?$ entscheiden
 Widerspruch zur Unentscheidbarkeit des Halteproblems (Box 3.2).
 \end{solutionbox}
 
-\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.6: (Probabilistic halting problem)}
@@ -176,7 +177,7 @@ Verhalten definiert. Der Gewinnbereich $>1/2$ reicht gerade aus, um die
 Selbst-Referenz zu brechen.
 \end{solutionbox}
 
-\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.7: (Halting oracle)}
@@ -209,7 +210,7 @@ erzeugt eine Ebene höher ein neues, unentscheidbares Problem
 usw.), entsteht Turings Arithmetische Hierarchie.
 \end{solutionbox}
 
-\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.8: (Universality of NAND)}
@@ -228,7 +229,7 @@ aus vier NANDs (plus NOTs aus NANDs). Da NAND also AND, OR, NOT und XOR
 simuliert, ist es universell (im Sinne von Abschnitt 3.1.2).
 \end{solutionbox}
 
-\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.9}
@@ -244,7 +245,7 @@ $g(n)\ge\tfrac1cf(n)$, setze $c'=1/c$, $n_0'=n_0$). Für $\Theta$: $f\in
 O(f)\iff g\in\Theta(f)$.
 \end{solutionbox}
 
-\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.10}
@@ -258,7 +259,7 @@ $g(n)\le\bigl(\sum_i|a_i|\bigr)n^k$; setze $c=\sum_i|a_i|$ und $n_0=1$.
 Da $n^k\le n^l$ für $l\ge k$, $n\ge1$, folgt $g\in O(n^l)$.
 \end{solutionbox}
 
-\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.11}
@@ -273,7 +274,7 @@ $c=1/(ek)$ und $n_0=1$. Alternativ: L'Hôpital zeigt, dass
 $\log n/n^k\to0$.
 \end{solutionbox}
 
-\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.12: ($n^{\log n}$ is super-polynomial)}
@@ -289,7 +290,7 @@ beschränkt, für alle $n\ge n_0$ -- falsch für $n\to\infty$. Also ist
 $n^{\log n}$ nicht $O(n^k)$ für jedes feste $k$: super-polynomiell.
 \end{solutionbox}
 
-\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.13: ($n^{\log n}$ is sub-exponential)}
@@ -306,7 +307,7 @@ sub-exponentiell. Mit Aufgabe 3.12 zusammen:
 $\mathrm{poly}\prec n^{\log n}\prec\mathrm{exp}$.
 \end{solutionbox}
 
-\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.14}
@@ -320,7 +321,7 @@ $e(n)g(n)\le c_1c_2f(n)h(n)$ für $n\ge\max(n_1,n_2)$; wähle
 $c=c_1c_2$, $n_0=\max(n_1,n_2)$.
 \end{solutionbox}
 
-\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.15: (Lower bound for compare-and-swap based sorts)}
@@ -347,7 +348,7 @@ Also $2^k\ge n!$, d.\,h.\ $k\ge\log_2(n!)=\Omega(n\log n)$
 (Stirling: $\log n!\ge n\log n-n/\ln2$).
 \end{solutionbox}
 
-\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.16: (Hard-to-compute functions exist)}
@@ -368,7 +369,7 @@ $<2^{2^n}$, also kann nicht jede Funktion so realisiert werden; es
 existiert eine Funktion mit Gatterzahl $\ge2^n/\log n$.
 \end{solutionbox}
 
-\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.17}
@@ -386,7 +387,7 @@ Primzahlen vorliegen. Jede Ebene halbiert die Zahl, insgesamt
 polynomiell viele Entscheidungsaufrufe in $\log m$.
 \end{solutionbox}
 
-\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.18}
@@ -401,7 +402,7 @@ unter Komplement abgeschlossen). Aus coNP $\ne$ NP folgt daher
 P $\ne$ NP.
 \end{solutionbox}
 
-\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.19}
@@ -423,7 +424,7 @@ anderen Knoten, insgesamt $n-1$ Aufrufe, also $O(n^2)$ Operationen;
 ist jeder erreichbar, ist der Graph zusammenhängend.
 \end{solutionbox}
 
-\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.20: (Euler's theorem)}
@@ -446,7 +447,7 @@ verbraucht sind. Wegen Zusammenhang (Voraussetzung für Eulerzyklen)
 terminiert das Verfahren.
 \end{solutionbox}
 
-\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.21: (Transitive property of reduction)}
@@ -462,7 +463,7 @@ polynomiell (Länge wächst höchstens polynomiell, Laufzeit entsprechend),
 und $x\in L_1\iff R_{12}(x)\in L_2\iff R_{23}(R_{12}(x))\in L_3$.
 \end{solutionbox}
 
-\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.22}
@@ -478,7 +479,7 @@ Transitivität (Aufgabe 3.21) folgt $K\le_p L'$. $L'$ liegt in der Klasse
 nach Voraussetzung, also ist $L'$ vollständig.
 \end{solutionbox}
 
-\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.23}
@@ -502,7 +503,7 @@ Belegung besitzt. Die Konstruktion ist polynomiell, also SAT
 NP-vollständig (mit CSAT als NP-vollständigem Prototyp und Aufgabe 3.22).
 \end{solutionbox}
 
-\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.24: (2SAT has an efficient solution)}
@@ -537,7 +538,7 @@ Ordnung liegt, setze $S$ auf 1). (2) Erreichbarkeit via BFS/DFS in
 $O(n+m)\le O(n^2)$, also Polynomialzeit; insgesamt ist 2SAT in P.
 \end{solutionbox}
 
-\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.25: (PSPACE $\subseteq$ EXP)}
@@ -560,7 +561,7 @@ Simulation aller $K\le2^{O(p(n))}=2^{n^{k'}}$ Konfigurationen entscheidet
 die Sprache in EXP (für polynomielles $p$).
 \end{solutionbox}
 
-\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.26: (L $\subseteq$ P)}
@@ -586,7 +587,7 @@ kann diese Konfigurationen aufzeichnen und die Berechnung in
 Polynomialzeit simulieren: L $\subseteq$ P.
 \end{solutionbox}
 
-\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.27: (Approximation algorithm for VERTEX COVER)}
@@ -617,7 +618,7 @@ also $|C^*|\ge$ Anzahl der Iterationen $t$; andererseits $|VC|=2t$.
 Somit $|VC|\le2|C^*|$: Faktor 2.
 \end{solutionbox}
 
-\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.28: (Arbitrariness of the constant in the definition of BPP)}
@@ -639,7 +640,7 @@ BPP-Definition mit $3/4$. Die Konstante $3/4$ ist also ohne
 Bedeutungsverlust austauschbar.
 \end{solutionbox}
 
-\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.29: (Fredkin gate is self-inverse)}
@@ -655,7 +656,7 @@ $F^2=I$ auf allen acht Eingaben; ablesen an der Wahrheitstabelle
 (Bild 3.15): die Abbildung ist eine Involution, $F=F^{-1}$.
 \end{solutionbox}
 
-\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.30}
@@ -678,7 +679,7 @@ Wahrheitstabelle des bedingten Swaps ist genau Bild 3.15, und das
 physikalische Setup realisiert genau diesen bedingten Swap.
 \end{solutionbox}
 
-\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.31: (Reversible half-adder)}
@@ -699,7 +700,7 @@ die Schaltung ist reversibel (Toffoli und CNOT sind unitar bzw.\
 bijektiv).
 \end{solutionbox}
 
-\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.32: (From Fredkin to Toffoli and back again)}
@@ -727,9 +728,10 @@ dokumentiert; Kern: beide Gates sind universell, die Simulation
 kostet konstante Overhead-Faktoren.
 \end{solutionbox}
 
-\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 
 \newpage
+\clearpage
 \section{Chapter Problems}
 
 % ============================================================
@@ -767,9 +769,10 @@ Anhängen eines Strichs, Dec/Test sind Bandwandern mit Löschen; jede
 Minsky-Berechnung ist damit Turing-berechenbar.
 \end{solutionbox}
 
-\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 
 % ============================================================
+\clearpage
 \begin{ncproblem}{Problem 3.2: (Vector games)}
 A vector game is specified by a finite list of vectors, all of the same
 dimension, and with integer co-ordinates. The game is to start with a vector
@@ -797,9 +800,10 @@ Anwendung die Nichtnegativität wahrt, ist jede Minsky-Programmzeile
 getreu simulierbar; mit Problem 3.1 folgt die Behauptung.
 \end{solutionbox}
 
-\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 
 % ============================================================
+\clearpage
 \begin{ncproblem}{Problem 3.3: (Fractran)}
 A Fractran program is defined by a list of positive rational numbers
 $q_1, \ldots, q_n$. It acts on a positive integer $m$ by replacing it by
@@ -825,9 +829,10 @@ andere Exponenten positiv sind; das Halten in $2^{f(n)}$ entspricht dem
 Zielzustand $(f(n),0,\dots,0)$. Mit Problem 3.2 folgt die Behauptung.
 \end{solutionbox}
 
-\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 
 % ============================================================
+\clearpage
 \begin{ncproblem}{Problem 3.4: (Undecidability of dynamical systems)}
 A Fractran program is essentially just a very simple dynamical system taking
 positive integers to positive integers. Prove that there is no algorithm to
@@ -846,9 +851,10 @@ mit Nenner $>1$). Ein Entscheidungsverfahren „erreicht das System
 je die 1?" würde also das Halteproblem entscheiden, Widerspruch.
 \end{solutionbox}
 
-\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 
 % ============================================================
+\clearpage
 \begin{ncproblem}{Problem 3.5: (Non-universality of two bit reversible logic)}
 Suppose we are trying to build circuits using only one and two bit reversible
 logic gates, and ancilla bits. Prove that there are Boolean functions which
@@ -880,9 +886,10 @@ alle. Damit ist der Toffoli (und jede dreibit-reversible Nichtaffine
 Funktion) mit 1- und 2-Bit-Gattern nicht darstellbar.
 \end{solutionbox}
 
-\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 
 % ============================================================
+\clearpage
 \begin{ncproblem}{Problem 3.6: (Hardness of approximation of TSP)}
 Let $r \ge 1$ and suppose that there is an approximation algorithm for TSP
 which is guaranteed to find the shortest tour among $n$ cities to within a
@@ -914,9 +921,10 @@ dominieren) gilt die Aussage insbesondere für die üblichen
 Einschränkungen von TSP-Approximation.
 \end{solutionbox}
 
-\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 
 % ============================================================
+\clearpage
 \begin{ncproblem}{Problem 3.7: (Reversible Turing machines)}
 \begin{enumerate}
 \item Explain how to construct a reversible Turing machine that can compute
@@ -940,9 +948,10 @@ zusätzlicher Platz für die Historie (zwischendurch); die Klasse der
 berechenbaren Funktionen ändert sich nicht.
 \end{solutionbox}
 
-\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 
 % ============================================================
+\clearpage
 \begin{ncproblem}{Problem 3.8: (Find a hard-to-compute class of functions (Research))}
 Find a natural class of functions on $n$ inputs which requires a
 super-polynomial number of Boolean gates to compute.
@@ -964,9 +973,10 @@ Schaltungs-Komplexität (vgl. „Natural Proofs"-Barriere von
 Razborov--Rudich).
 \end{solutionbox}
 
-\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 
 % ============================================================
+\clearpage
 \begin{ncproblem}{Problem 3.9: (Reversible PSPACE $=$ PSPACE)}
 It can be shown that the problem 'quantified satisfiability', or QSAT, is
 PSPACE-complete. That is, every other language in PSPACE can be reduced to
@@ -1000,9 +1010,10 @@ ist und die reversible Simulation von Reduktionen erhalten bleibt,
 gilt reversible-PSPACE $=$ PSPACE.
 \end{solutionbox}
 
-\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 
 % ============================================================
+\clearpage
 \begin{ncproblem}{Problem 3.10: (Ancilla bits and efficiency of reversible computation)}
 Let $p_m$ be the $m$th prime number. Outline the construction of a reversible
 circuit which, upon input of $m$ and $n$ such that $n > m$, outputs the
@@ -1035,6 +1046,6 @@ Exhaustivsuche über $m$ polynomiell bleibt (im Quantenfall übernimmt
 das Shor-Verfahren diese Suche, Kapitel 5).
 \end{solutionbox}
 
-\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 
 \end{document}

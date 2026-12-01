@@ -25,6 +25,8 @@
 \newtcolorbox{solutionbox}{colback=green!6,colframe=green!45!black,
   title={Musterlösung / Beweisskizze}}
 
+\newcounter{chapter}
+\setcounter{chapter}{1}
 \newcounter{problem}[chapter]
 \renewcommand{\theproblem}{\arabic{chapter}.\arabic{problem}}
 
@@ -43,6 +45,7 @@ Exercises with Workspace and Sample Solutions}
 \begin{document}
 \maketitle
 
+\clearpage
 \section{Exercises}
 
 % ============================================================
@@ -68,11 +71,12 @@ Unterschied zum Quantenalgorithmus quantitativ
 ($1$ vs.\ $k$ Queries), nicht mehr qualitativ.
 \end{solutionbox}
 
-\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 
 % ============================================================
 % Exercise 1.2
 % ============================================================
+\clearpage
 \begin{ncproblem}{Exercise 1.2}
 Explain how a device which, upon input of one of two non-orthogonal quantum
 states $|\psi\rangle$ or $|\varphi\rangle$, correctly identified the state,
@@ -105,8 +109,9 @@ No-Cloning und Nicht-Unterscheidbarkeit nichtorthogonaler
 Zustände sind äquivalent.
 \end{solutionbox}
 
-\subsubsection*{Deine Bearbeitung (separates Blatt)}
 
+
+\clearpage
 \section{Chapter Problems}
 
 % ============================================================
@@ -154,11 +159,12 @@ informationstheorie zeigt, welche Ressourcen jenseits dieser Grenzen
 noch nutzbar sind.
 \end{solutionbox}
 
-\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 
 % ============================================================
 % Problem 1.2
 % ============================================================
+\clearpage
 \begin{ncproblem}{}
 What is the most significant discovery yet made in quantum computation
 and quantum information? Write an essay of about 2000 words for an
@@ -194,6 +200,6 @@ Bogen (Bohm--Aharonov 1957, Feynman 1982, Deutsch 1985, Shor 1994)
 zeigt Sachkenntnis.
 \end{solutionbox}
 
-\subsubsection*{Deine Bearbeitung (separates Blatt)}
+
 
 \end{document}
