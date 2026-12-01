@@ -1,0 +1,771 @@
+% ============================================================
+% Quantum Computation and Quantum Information (Nielsen & Chuang)
+% Chapter 6: Quantum Search Algorithms
+% -- Exercises
+%
+% Structure per exercise:
+%   1. Exercise statement (verbatim from the book)
+%   2. Sample solution / proof sketch
+% ============================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{tcolorbox}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+\newtcolorbox{problembox}{colback=gray!8,colframe=gray!50,title={}}
+\newtcolorbox{solutionbox}{colback=green!6,colframe=green!45!black,
+  title={Sample solution / proof sketch}}
+
+\newenvironment{ncexercise}[1]{%
+  \begin{problembox}\textbf{#1}\itshape
+}{\end{problembox}}
+
+\newenvironment{ncproblem}[1]{%
+  \begin{problembox}\textbf{#1}\itshape
+}{\end{problembox}}
+
+\title{Quantum Computation and Quantum Information\\
+\large Nielsen \& Chuang -- Chapter 6: Quantum Search Algorithms\\
+Exercises with Sample Solutions}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Exercises}
+
+% ============================================================
+\begin{ncexercise}{Exercise 6.1}
+Show that the unitary operator corresponding to the phase shift in the Grover
+iteration is $2|0\rangle\langle 0| - I$.
+\end{ncexercise}
+
+\begin{solutionbox}
+The conditional phase shift of step 3 maps $|0\rangle \to |0\rangle$ and
+$|x\rangle \to -|x\rangle$ for every $x \ne 0$. The operator with exactly
+this action is diagonal in the computational basis with entries $+1$ for
+$x=0$ and $-1$ otherwise, which is precisely
+$2|0\rangle\langle 0| - I$: it acts as $2|0\rangle - |0\rangle = |0\rangle$
+on $|0\rangle$ and as $0 - |x\rangle = -|x\rangle$ on states orthogonal to
+$|0\rangle$. It is unitary since it is diagonal with entries of modulus
+one.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 6.2}
+Show that the operation $(2|\psi\rangle\langle\psi| - I)$ applied to a
+general state $\sum_k \alpha_k |k\rangle$ produces
+\[
+\sum_k \left[ -\alpha_k + 2\langle\alpha\rangle \right] |k\rangle,
+\tag{6.7}
+\]
+where $\langle\alpha\rangle \equiv \sum_k \alpha_k / N$ is the mean value of
+the $\alpha_k$. For this reason, $(2|\psi\rangle\langle\psi| - I)$ is
+sometimes referred to as the inversion about mean operation.
+\end{ncexercise}
+
+\begin{solutionbox}
+With $|\psi\rangle = \sum_k |k\rangle / \sqrt N$ we have
+$\langle\psi|\varphi\rangle = \sum_k \alpha_k/\sqrt N = \sqrt N\,
+\langle\alpha\rangle$, so
+$2|\psi\rangle\langle\psi|\varphi\rangle
+= 2\,|\psi\rangle \sqrt N\,\langle\alpha\rangle
+= 2\sum_k \langle\alpha\rangle |k\rangle$.
+Subtracting $|\varphi\rangle = \sum_k\alpha_k|k\rangle$ gives exactly
+$\sum_k[-\alpha_k + 2\langle\alpha\rangle]|k\rangle$: each amplitude is
+reflected about the mean of all amplitudes.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 6.3}
+Show that in the $|\alpha\rangle$, $|\beta\rangle$ basis, we may write the
+Grover iteration as
+\[
+G = \begin{bmatrix}\cos\theta & -\sin\theta\\
+\sin\theta & \cos\theta\end{bmatrix},
+\tag{6.13}
+\]
+where $\theta$ is a real number in the range 0 to $\pi/2$ (assuming for
+simplicity that $M \le N/2$), chosen so that
+\[
+\sin\theta = \frac{2\sqrt{M(N-M)}}{N}. \tag{6.14}
+\]
+\end{ncexercise}
+
+\begin{solutionbox}
+In the $\{|{\alpha}\rangle,|{\beta}\rangle\}$ basis the oracle is the
+reflection $O = \mathrm{diag}(1,-1)$ (it flips $|\beta\rangle$, the
+superposition of solutions, and fixes $|\alpha\rangle$), and
+$2|\psi\rangle\langle\psi| - I$ is the reflection about $|\psi\rangle =
+\cos\frac\theta2|\alpha\rangle + \sin\frac\theta2|\beta\rangle$, where
+$\cos\frac\theta2 = \sqrt{(N-M)/N}$, $\sin\frac\theta2 = \sqrt{M/N}$. A
+reflection about a line at angle $\varphi$ from the $\alpha$-axis is, in
+matrix form,
+$\begin{bmatrix}\cos 2\varphi & \sin 2\varphi\\
+\sin 2\varphi & -\cos 2\varphi\end{bmatrix}$; with $\varphi = \theta/2$ the
+reflection about $|\psi\rangle$ is
+$\begin{bmatrix}\cos\theta & \sin\theta\\
+\sin\theta & -\cos\theta\end{bmatrix}$. Multiplying,
+\[
+(2|\psi\rangle\langle\psi| - I)\,O
+= \begin{bmatrix}\cos\theta & \sin\theta\\
+\sin\theta & -\cos\theta\end{bmatrix}
+\begin{bmatrix}1 & 0\\ 0 & -1\end{bmatrix}
+= \begin{bmatrix}\cos\theta & -\sin\theta\\
+\sin\theta & \cos\theta\end{bmatrix},
+\]
+with $\sin\theta = 2\sin\frac\theta2\cos\frac\theta2
+= 2\sqrt{M(N-M)}/N$ as claimed.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 6.4}
+Give explicit steps for the quantum search algorithm, as above, but for the
+case of multiple solutions ($1 < M < N/2$).
+\end{ncexercise}
+
+\begin{solutionbox}
+Inputs: oracle $O$ with $f(x)=1$ for exactly $M$ values of $x$;
+$n+1$ qubits in $|0\rangle$. Output: a solution $x_0$ with $f(x_0)=1$.
+Procedure: (1) prepare $|0\rangle^{\otimes n}\bigl(
+|0\rangle-|1\rangle\bigr)/\sqrt2$; (2) apply $H^{\otimes n}$ to the first
+register, obtaining $|\psi\rangle = \sum_x |x\rangle/\sqrt N$; (3) apply the
+Grover iteration $G = (2|\psi\rangle\langle\psi| - I)\,O$ exactly
+\[
+R = \mathrm{CI}\!\left(\frac{\arccos\sqrt{M/N}}{\theta}\right)
+\quad\text{times, where}\quad
+\sin\theta = \frac{2\sqrt{M(N-M)}}{N},
+\]
+and $\mathrm{CI}$ rounds to the closest integer (halves down); (4) measure
+the first register in the computational basis. By (6.12) the state is then
+within angle $\theta/2 \le \pi/4$ of $|\beta\rangle$, so the measurement
+returns one of the $M$ solutions with probability $\ge \cos^2(\theta/2)
+\ge 1/2$ (for $M \ll N$ the error probability is at most $M/N$). Runtime:
+$O(\sqrt{N/M})$ oracle calls.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 6.5}
+Show that the augmented oracle $O'$ may be constructed using one
+application of $O$, and elementary quantum gates, using the extra qubit
+$|q\rangle$.
+\end{ncexercise}
+
+\begin{solutionbox}
+The augmented oracle acts on $n+1$ qubits ($n$-bit index $x$, extra bit
+$q$) and must mark $|x\rangle|q\rangle$ with a $-1$ phase exactly when
+$q=0$ and $f(x)=1$. Using one call to the bit oracle
+$O: |x\rangle|b\rangle \to |x\rangle|b\oplus f(x)\rangle$ with the
+oracle qubit prepared in $|-\rangle = (|0\rangle-|1\rangle)/\sqrt2$,
+the call yields the phase $(-1)^{f(x)}$ on $|x\rangle$ while returning
+the qubit to $|-\rangle$. To make the marking conditional on $q=0$,
+first apply $X$ to $|q\rangle$ (so $q=0$ becomes the ``active'' value
+$1$), run the oracle call controlled on the extra qubit (elementary
+gates realize the control), and apply $X$ again. The result is
+$(-1)^{(1-q)f(x)}$-type marking: only strings with $q=0$ and $f(x)=1$
+acquire the phase $-1$. This uses exactly one application of $O$ plus
+one-qubit gates and controls.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 6.6}
+Verify that the gates in the dotted box in the second figure of Box 6.1
+perform the conditional phase shift operation $2|00\rangle\langle 00| - I$,
+up to an unimportant global phase factor.
+\end{ncexercise}
+
+\begin{solutionbox}
+The dotted box consists of $X$ gates on both qubits, followed by a
+controlled phase flip of $|11\rangle$ (a controlled-$Z$; equivalently an
+$H$ on the target, a Toffoli-type doubly-controlled flip, and an $H$
+again), followed by $X$ gates on both qubits again, with Hadamards
+arranged around the box in the full circuit. Verification by truth
+table: the conjugation $X\otimes X$ exchanges $|00\rangle
+\leftrightarrow |11\rangle$, so the controlled-$Z$ (which flips the phase
+of $|11\rangle$ only) becomes a phase flip on $|00\rangle$: the sequence
+acts as $\mathrm{diag}(-1,1,1,1) = I - 2|00\rangle\langle 00| =
+-\bigl(2|00\rangle\langle 00| - I\bigr)$, which equals the desired
+conditional phase shift up to the global phase $-1$. Checking the four
+basis states one by one confirms the phases $(-1,1,1,1)$.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 6.7}
+Verify that the circuits shown in Figures 6.4 and 6.5 implement the
+operations $\exp(-i|x\rangle\langle x|\Delta t)$ and
+$\exp(-i|\psi\rangle\langle\psi|\Delta t)$, respectively, with $|\psi\rangle$
+as in (6.24).
+\end{ncexercise}
+
+\begin{solutionbox}
+Figure 6.4 (two oracle calls): with the oracle qubit initially $|0\rangle$,
+the first (bit) oracle call maps a basis state $|k\rangle|0\rangle \to
+|k\rangle|f(k)\rangle$, where $f(k)=1$ iff $k=x$. The intermediate
+controlled phase gate $S(\Delta t) = \mathrm{diag}(1, e^{-i\Delta t})$ on
+the oracle qubit then multiplies the amplitude by $e^{-i\Delta t f(k)}$,
+and the second oracle call uncomputes the qubit back to $|0\rangle$. The
+net effect on the index register is the diagonal map $|k\rangle \mapsto
+e^{-i\Delta t f(k)}|k\rangle$, i.e.\ $e^{-i\Delta t}$ on $|x\rangle$ and
+$1$ elsewhere: exactly $\exp(-i|x\rangle\langle x|\Delta t)$. Figure 6.5:
+conjugation by $H^{\otimes n}$ turns the uniform superposition state into
+$|0\rangle^{\otimes n}$, so
+$H^{\otimes n}\,\exp(-i|0\rangle\langle 0|\Delta t)\,H^{\otimes n}
+= \exp\bigl(-i\,H^{\otimes n}|0\rangle\langle 0|H^{\otimes n}\,\Delta t\bigr)
+= \exp(-i|\psi\rangle\langle\psi|\Delta t)$, and the inner conditional
+phase (a two-level operation on $|0\ldots0\rangle$, implementable with
+$O(n)$ gates) is exactly $\exp(-i|0\rangle\langle 0|\Delta t)$.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 6.8}
+Suppose the simulation step is performed to an accuracy $O(\Delta t^r)$.
+Show that the number of oracle calls required to simulate $H$ to reasonable
+accuracy is $O(N^{r/2(r-1)})$. Note that as $r$ becomes large the exponent
+of $N$ approaches $1/2$.
+\end{ncexercise}
+
+\begin{solutionbox}
+The total simulation time is $t = \pi\sqrt N/2 = \Theta(\sqrt N)$, so the
+number of steps is $t/\Delta t$. Each step costs a constant number of
+oracle calls (two per step, cf.\ Figure 6.4), and the error per step is
+$O(\Delta t^r)$; the cumulative error is $O(\Delta t^r \cdot \sqrt
+N/\Delta t) = O(\Delta t^{r-1}\sqrt N)$. For constant overall error we
+need $\Delta t^{r-1} = \Theta(1/\sqrt N)$, i.e.\ $\Delta t =
+\Theta(N^{-1/2(r-1)})$. Hence the number of oracle calls is
+\[
+\frac{t}{\Delta t} \cdot O(1)
+= \Theta\bigl(\sqrt N \cdot N^{1/2(r-1)}\bigr)
+= O\bigl(N^{(r-1+1)/2(r-1)}\bigr)
+= O\bigl(N^{r/2(r-1)}\bigr),
+\]
+whose exponent tends to $1/2$ as $r \to \infty$.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 6.9}
+Verify Equation (6.25). (Hint: see Exercise 4.15.)
+\end{ncexercise}
+
+\begin{solutionbox}
+Write the two Hamiltonians on the two-dimensional subspace as
+$|x\rangle\langle x| = (I + \hat z\cdot\vec\sigma)/2$ and
+$|\psi\rangle\langle\psi| = (I + \vec\psi\cdot\vec\sigma)/2$ with
+$\vec\psi = (2\alpha\beta, 0, \alpha^2-\beta^2)$. Using the identity of
+Exercise 4.15,
+$\exp(-i\vec n\cdot\vec\sigma\,\varphi/2) = \cos(\varphi/2)I - i
+\sin(\varphi/2)\vec n\cdot\vec\sigma$ for $|\vec n| = 1$, compute
+$\exp(-i\Delta t\,|\psi\rangle\langle\psi|) =
+e^{-i\Delta t/2}\bigl[\cos(\Delta t/2)I - i\sin(\Delta t/2)\,
+\vec\psi\cdot\vec\sigma\bigr]$ and similarly for the $\hat z$ term.
+Multiplying the two exponentials and collecting the $I$ and
+$\vec\sigma$ coefficients (using
+$\vec a\cdot\vec\sigma\,\vec b\cdot\vec\sigma =
+(\vec a\cdot\vec b)I + i(\vec a\times\vec b)\cdot\vec\sigma$) gives,
+up to the global phase $e^{-i\Delta t}$,
+\[
+U(\Delta t) = \Bigl(\cos^2\tfrac{\Delta t}{2} -
+\sin^2\tfrac{\Delta t}{2}\,\vec\psi\cdot\hat z\Bigr)I
+- 2i\sin\tfrac{\Delta t}{2}\Bigl(\cos\tfrac{\Delta t}{2}\,
+\tfrac{\vec\psi+\hat z}{2} + \sin\tfrac{\Delta t}{2}\,
+\tfrac{\vec\psi\times\hat z}{2}\Bigr)\cdot\vec\sigma,
+\]
+which is (6.25): an SU(2) rotation whose axis and angle are read off from
+the coefficients as in (6.26)--(6.27).
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 6.10}
+Show that by choosing $\Delta t$ appropriately we can obtain a quantum
+search algorithm which uses $O(\sqrt N)$ queries, and for which the final
+state is $|x\rangle$ exactly, that is, the algorithm works with
+probability 1, rather than with some smaller probability.
+\end{ncexercise}
+
+\begin{solutionbox}
+Each application of $U(\Delta t)$ rotates $|\psi\rangle\langle\psi|$ about
+the axis $\vec r$ by the angle $\theta$ with
+$\cos(\theta/2) = 1 - \frac2N\sin^2(\Delta t/2)$ (Equation (6.28)). The
+initial Bloch vector $\vec\psi$ and the target $\hat z$ both lie on the
+same circle of revolution about $\vec r$, separated by a fixed angle
+$\varphi = \arccos(\vec\psi\cdot\hat z) = \arccos(2/N-1)$. Choose an
+integer $k$ with $\varphi/k \le \theta_{\max}$, where
+$\theta_{\max} = 4/\sqrt N + O(N^{-3/2})$ is the rotation angle at
+$\Delta t = \pi$ (its maximum), and then choose $\Delta t$ so that
+$\sin^2(\Delta t/2) = \frac N2\bigl(1 - \cos(\varphi/2k)\bigr)$, which is
+possible since the right-hand side is $\le 1$ and $\cos(\theta/2)$ sweeps
+continuously from 1 to $1-2/N$ as $\Delta t$ goes from 0 to $\pi$. Then
+$\theta = \varphi/k$ exactly, and $k$ applications of $U(\Delta t)$ rotate
+$\vec\psi$ onto $\hat z$ exactly: the final state is $|x\rangle$ with
+probability 1. Since $\varphi \approx \pi$ and $\theta \le
+\theta_{\max}$, we have $k = \Theta(\sqrt N)$, with two oracle calls per
+step.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 6.11: (Multiple solution continuous quantum search)}
+Guess a Hamiltonian with which one may solve the continuous time search
+problem in the case where the search problem has $M$ solutions.
+\end{ncexercise}
+
+\begin{solutionbox}
+Take $H = \sum_{x}' |x\rangle\langle x| + |\psi\rangle\langle\psi|$, where
+$\sum_x'$ ranges over the $M$ solutions and $|\psi\rangle$ is the uniform
+superposition. By symmetry the dynamics is confined to the plane spanned
+by $|\alpha\rangle$ (non-solutions) and $|\beta\rangle$ (solutions): on
+this plane $H = M|\beta\rangle\langle\beta| + |\psi\rangle\langle\psi|$,
+and with $|\psi\rangle = \cos\frac{\theta}{2}|\alpha\rangle +
+\sin\frac{\theta}{2}|\beta\rangle$ the same two-dimensional analysis as in
+Section 6.2 applies, with $\alpha$ (the overlap of $|\psi\rangle$ with
+the marked subspace) replaced by $\sqrt{M/N}$. The state rotates from
+$|\psi\rangle$ to $|\beta\rangle$ in time
+$t = O\bigl(\pi\sqrt{N/M}/2\bigr)$: continuous-time search in
+$O(\sqrt{N/M})$ time.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 6.12: (Alternative Hamiltonian for quantum search)}
+Suppose
+\[
+H = |x\rangle\langle\psi| + |\psi\rangle\langle x|. \tag{6.29}
+\]
+(1) Show that it takes time $O(1)$ to rotate from the state $|\psi\rangle$
+to the state $|x\rangle$, given an evolution according to the Hamiltonian
+$H$.
+(2) Explain how a quantum simulation of the Hamiltonian $H$ may be
+performed, and determine the number of oracle calls your simulation
+technique requires to obtain the solution with high probability.
+\end{ncexercise}
+
+\begin{solutionbox}
+(1) Restrict attention to the plane spanned by $|x\rangle$ and
+$|y\rangle$, where $|\psi\rangle = \alpha|x\rangle + \beta|y\rangle$,
+$\alpha = 1/\sqrt N$, $\beta = \sqrt{1-\alpha^2}$. In the basis
+$\{|x\rangle,|y\rangle\}$,
+\[
+H = \begin{bmatrix}2\alpha & \beta\\ \beta & 0\end{bmatrix},
+\]
+whose eigenvalues are $\alpha \pm 1$: the eigenvalue gap is 2,
+independent of $N$. The normalized eigenvectors are the bisectors
+$|u\rangle \propto |x\rangle + |\psi\rangle$ (eigenvalue $1+\alpha$) and
+$|v\rangle \propto |\psi\rangle - |x\rangle$ (eigenvalue $\alpha-1$), and
+\[
+|\psi\rangle = \sqrt{\tfrac{1+\alpha}{2}}\,|u\rangle
++ \sqrt{\tfrac{1-\alpha}{2}}\,|v\rangle,\qquad
+|x\rangle = \sqrt{\tfrac{1+\alpha}{2}}\,|u\rangle
+- \sqrt{\tfrac{1-\alpha}{2}}\,|v\rangle.
+\]
+Since $\exp(-iHt)|u\rangle = e^{-i(1+\alpha)t}|u\rangle$ and
+$\exp(-iHt)|v\rangle = e^{i(1-\alpha)t}|v\rangle$, choosing $t = \pi/2$
+gives relative phase $e^{-i\pi} = -1$ between the two components, so
+$\exp(-iHt)|\psi\rangle = e^{-i\alpha t}|x\rangle$ up to a global phase:
+the evolution is deterministic and takes time $t = \pi/2 = O(1)$.
+(2) A simulation must approximate $\exp(-iH\Delta t)$ by products of
+exponentials of Hamiltonians we can implement:
+$\exp(-i\gamma|x\rangle\langle x|)$ (two oracle calls, Figure 6.4) and
+$\exp(-i\gamma|\psi\rangle\langle\psi|)$ (Hadamards plus a two-level
+phase, no oracle calls). The catch is the structure of $H$: on the plane,
+$\exp(-iHt) = e^{-i\alpha t}\,R_{\vec n_u}(2t)$ is a rotation about the
+axis $\vec n_u$ (the Bloch vector of $|u\rangle$), while the implementable
+building blocks are rotations about the axes $\vec n_x$ and $\vec
+n_\psi$. These two axes are nearly antiparallel:
+$\vec n_x\cdot\vec n_\psi = 2\alpha^2 - 1 \approx -1$, so their
+commutator has magnitude $|\vec n_x\times\vec n_\psi| \approx 2\alpha$:
+a single product of rotations about them tilts away from the
+$\vec n_x$--$\vec n_\psi$ axis only by $O(\alpha)$ per step. Synthesizing
+the required rotation about the nearly perpendicular axis $\vec n_u$ by
+angle $\pi$ therefore requires total Euler/product angles
+$\Theta(1/\alpha) = \Theta(\sqrt N)$, i.e.\ $\Theta(\sqrt N)$ oracle
+calls -- consistent with the optimality bound of Section 6.6: the
+constant-time Hamiltonian evolution cannot be converted into fewer than
+$\Omega(\sqrt N)$ oracle calls.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 6.13}
+Consider a classical algorithm for the counting problem which samples
+uniformly and independently $k$ times from the search space, and let
+$X_1, \dots, X_k$ be the results of the oracle calls, that is, $X_j = 1$ if
+the $j$th oracle call revealed a solution to the problem, and $X_j = 0$ if
+the $j$th oracle call did not reveal a solution to the problem. This
+algorithm returns the estimate $S \equiv N \times \sum_j X_j/k$ for the
+number of solutions to the search problem. Show that the standard
+deviation in $S$ is $\Delta S = \sqrt{M(N-M)/k}$. Prove that to obtain a
+probability at least $3/4$ of estimating $M$ correctly to within an
+accuracy $\sqrt M$ for all values of $M$ we must have $k = \Omega(N)$.
+\end{ncexercise}
+
+\begin{solutionbox}
+The $X_j$ are i.i.d.\ Bernoulli with success probability $M/N$, so
+$\mathrm{Var}(X_j) = (M/N)(1-M/N)$ and
+\[
+\mathrm{Var}(S) = N^2\,\mathrm{Var}\Bigl(\frac1k\sum_j X_j\Bigr)
+= \frac{N^2}{k}\cdot\frac{M(N-M)}{N^2}
+= \frac{M(N-M)}{k},
+\]
+hence $\Delta S = \sqrt{M(N-M)/k}$. For the estimate to be within
+$\sqrt M$ (say with constant probability, using Chebyshev) we need
+$\Delta S \le c\sqrt M$ for a constant $c$, i.e.\
+$\sqrt{M(N-M)/k} \le c\sqrt M$, i.e.\ $k \ge (N-M)/c^2$. For all $M$,
+including $M = o(N)$, this forces $k = \Omega(N)$: sampling cannot count
+with fewer than a linear number of oracle calls.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 6.14}
+Prove that any classical counting algorithm with a probability at least
+3/4 for estimating $M$ correctly to within an accuracy $c\sqrt M$ for some
+constant $c$ and for all values of $M$ must make $\Omega(N)$ oracle
+calls.
+\end{ncexercise}
+
+\begin{solutionbox}
+Reduce from the problem of distinguishing ``no solutions'' ($M=0$) from
+``exactly one solution'' ($M=1$): if the estimator achieves accuracy
+$c\sqrt M$ with $c < 1$, then for $M = 1$ it outputs a value $\ge 1-c >
+0$, while for $M = 0$ it outputs $0$ (up to the $1/4$ failure
+probability), so it distinguishes the two cases with probability
+$> 1 - \tfrac12$. Now consider any randomized classical algorithm making
+$k$ oracle calls that distinguishes $f \equiv 0$ from $f$ with a single
+marked item. Fix its random string; the deterministic algorithm then
+queries $k$ positions. If the marked item is chosen uniformly at random
+among the $N$ positions, it is missed with probability $\ge 1 - k/N$,
+and on all inputs where it is missed the algorithm's answers (and
+distribution over answers, after averaging over the random strings) are
+identical to those on the all-zero input, so it errs with probability at
+least $\tfrac12(1-k/N) < \tfrac12$ forces $k \ge N/2 - O(1)$. Hence
+$k = \Omega(N)$.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 6.15}
+Use the Cauchy--Schwarz inequality to show that for any normalized state
+vector $|\psi\rangle$ and set of $N$ orthonormal basis vectors
+$|x\rangle$,
+\[
+\sum_x \|\psi - x\|^2 \ge 2N - 2\sqrt N. \tag{6.53}
+\]
+\end{ncexercise}
+
+\begin{solutionbox}
+For each $x$, $\|\psi - x\|^2 = \|\psi\|^2 + \|x\|^2 - 2\operatorname{Re}
+\langle\psi|x\rangle = 2 - 2\operatorname{Re}\langle\psi|x\rangle$.
+Summing,
+\[
+\sum_x\|\psi-x\|^2 = 2N - 2\sum_x\operatorname{Re}\langle\psi|x\rangle
+\ge 2N - 2\Bigl|\sum_x \langle\psi|x\rangle\Bigr|
+= 2N - 2\bigl|\langle\psi|\textstyle\sum_x x\rangle\bigr|.
+\]
+By Cauchy--Schwarz,
+$\bigl|\langle\psi|\sum_x x\rangle\bigr| \le
+\|\psi\|\,\|\sum_x x\| = \sqrt N$, since
+$\|\sum_x x\|^2 = N$. Hence the sum is at least $2N - 2\sqrt N$.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 6.16}
+Suppose we merely require that the probability of an error being made is
+less than $1/2$ when averaged uniformly over the possible values for $x$,
+instead of for all values of $x$. Show that $O(\sqrt N)$ oracle calls are
+still required to solve the search problem.
+\end{ncexercise}
+
+\begin{solutionbox}
+Let $p_x$ be the probability that the algorithm outputs the correct
+$x$; the average-error assumption is $\frac1N\sum_x p_x \ge 1/2$, so
+$\sum_x p_x \ge N/2$. Since $\sum_{x:\,p_x < 1/4} p_x < N/4$, at least
+$N/4$ values of $x$ have $p_x \ge 1/4$; call these good. For each good
+$x$, $|\langle x|\psi_k^x\rangle| \ge 1/2$, so
+$\|\psi_k^x - x\|^2 = 2 - 2|\langle x|\psi_k^x\rangle| \le 1$. Redo the
+argument of (6.48)--(6.51) with $E_k = \sum_x\|\psi_k^x - x\|^2 \le
+\frac{N}{4}\cdot 1 + \frac{3N}{4}\cdot 2 = \frac{7N}{4}$ (bounding the bad
+$x$ trivially by 2), and $F_k = \sum_x\|x - \psi_k\|^2 \ge 2N - 2\sqrt N$
+(Exercise 6.15). Then
+\[
+D_k \ge (\sqrt{F_k} - \sqrt{E_k})^2
+\ge \bigl(\sqrt{2N-2\sqrt N} - \sqrt{7N/4}\bigr)^2
+= \Omega(N).
+\]
+Combined with $D_k \le 4k^2$, this gives $k = \Omega(\sqrt N)$: the
+averaged requirement does not weaken the lower bound.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 6.17: (Optimality for multiple solutions)}
+Suppose the search problem has $M$ solutions. Show that
+$\Omega(\sqrt{N/M})$ oracle applications are required to find a solution.
+\end{ncexercise}
+
+\begin{solutionbox}
+Reduction from unique search: given an instance of the single-solution
+problem on $N' = N/M$ items with oracle $O'$, construct an $N$-item
+problem whose solutions are the $M$ ``copies''
+$\{(x, j) : f'(x) = 1,\ j = 1,\dots,M\}$; its oracle uses one call to
+$O'$ (compute $f'(x)$ and ignore $j$). An algorithm finding one of $M$
+solutions in $k$ calls would find the unique solution of the $N/M$-item
+problem in $k$ calls, so by the single-solution lower bound
+$k = \Omega(\sqrt{N'}) = \Omega(\sqrt{N/M})$.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 6.18}
+Prove that the minimum degree polynomial representing a Boolean function
+$F(X)$ is unique.
+\end{ncexercise}
+
+\begin{solutionbox}
+Suppose $p \ne q$ both represent $F$ on $\{0,1\}^N$ with
+$\deg p, \deg q \le d$ minimal. Then $r = p - q$ is a nonzero
+multi-linear polynomial of degree $\le d$ that vanishes on all of
+$\{0,1\}^N$. Multi-linear polynomials are uniquely determined by their
+values on the hypercube: writing
+$r = X_0\,a(X_1,\dots,X_{N-1}) + b(X_1,\dots,X_{N-1})$, the vanishing of
+$r$ at all points with $X_0 = 0$ gives $b \equiv 0$ (by induction on $N$),
+and then $r = X_0 a$ vanishing at all points with $X_0 = 1$ gives
+$a \equiv 0$, so $r \equiv 0$, a contradiction. Equivalently: the
+$2^N$ multi-linear monomials $\prod_{k\in S}X_k$ are linearly independent
+as functions on $\{0,1\}^N$ (the evaluation matrix is invertible). Hence
+$p = q$: the minimum-degree representation is unique.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 6.19}
+Show that $P(X) = 1 - (1 - X_0)(1 - X_1) \ldots (1 - X_{N-1})$ represents
+OR.
+\end{ncexercise}
+
+\begin{solutionbox}
+Evaluate on $X \in \{0,1\}^N$. If all $X_k = 0$, every factor equals 1,
+so $P(X) = 1 - 1 = 0 = \mathrm{OR}(X)$. If some $X_j = 1$, the factor
+$(1 - X_j) = 0$, the product vanishes, and $P(X) = 1 =
+\mathrm{OR}(X)$. The polynomial has degree $N$, consistent with
+$\deg(\mathrm{OR}) = N$.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 6.20}
+Show that $Q_0(\mathrm{OR}) \ge N$ by constructing a polynomial which
+represents the OR function from the output of a quantum circuit which
+computes OR with zero error.
+\end{ncexercise}
+
+\begin{solutionbox}
+Let the circuit make $T$ queries; every amplitude of its final state is
+a multi-linear polynomial of degree $\le T$ in the $X_k$. Split the
+measurement outcomes into three classes: ``1'', ``0'', and ``inconclusive''
+($\bot$), and let $c_j(X)$ be the amplitudes of the ``0''-outcomes.
+Zero-error semantics imply: on inputs with
+$\mathrm{OR}(X) = 1$ the probability of outputting 0 is zero, so each
+$c_j(X) = 0$ for every $X$ with some $X_k = 1$. On the all-zero input,
+the algorithm must answer 0 or $\bot$, and it answers 0 with probability
+$\ge 1/2$, so $\sum_j |c_j(0)|^2 \ge 1/2$: some amplitude $c_j$ has
+$c_j(0) \ne 0$. Now symmetrize:
+$\bar c(M) = \mathbb E[c_j(X) \mid |X| = M]$ is a single-variate
+polynomial of degree $\le T$ with $\bar c(0) \ne 0$ and
+$\bar c(M) = 0$ for $M = 1, \dots, N$. The unique polynomial of degree
+$\le N$ through these $N+1$ points is
+$\bar c(0)\prod_{m=1}^{N}\frac{M-m}{-m}$, which has degree exactly $N$.
+Hence $T \ge N$: the amplitude polynomial $c_j$ itself (degree $\le T$)
+represents the OR structure and forces $Q_0(\mathrm{OR}) \ge N$.
+\end{solutionbox}
+
+\bigskip
+
+\newpage
+\clearpage
+\section{Chapter Problems}
+
+% ============================================================
+\begin{ncproblem}{Problem 6.1: (Finding the minimum)}
+Suppose $x_1, \ldots, x_N$ is a database of numbers held in memory, as in
+Section 6.5. Show that only $O(\log(N)\sqrt N)$ accesses to the memory
+are required on a quantum computer, in order to find the smallest element
+on the list, with probability at least one-half.
+\end{ncproblem}
+
+\begin{solutionbox}
+(Durr--Hoyer.) Maintain the index $m$ of the current minimum, initialized
+to a uniformly random index. Repeat: mark all positions holding values
+strictly smaller than $x_m$ (an oracle that compares the loaded value
+against the threshold $x_m$); run the quantum search algorithm over this
+marked set to find a new position $m'$ with $x_{m'} < x_m$; set $m = m'$.
+Each round costs $O(\sqrt{N/M})$ oracle accesses when $M$ elements beat
+the current threshold; by quantum counting (Section 6.3) $M$ need not be
+known in advance, at cost $O(\sqrt N)$. For the number of rounds: when the
+current holder is the $k$-th smallest element, the marked set has size
+$k - 1$, and the search returns a uniformly random element among them,
+so the expected number of rounds is $O(\log N)$ (the rank at least halves
+in expectation at each step, as with randomized quicksort-style
+selection). Total: $O(\sqrt N\log N)$ memory accesses, success
+probability $\ge 1/2$ (boostable by repetition).
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\clearpage
+\begin{ncproblem}{Problem 6.2: (Generalized quantum searching)}
+Let $|\psi\rangle$ be a quantum state, and define
+$U_{|\psi\rangle} \equiv I - 2|\psi\rangle\langle\psi|$. That is,
+$U_{|\psi\rangle}$ gives the state $|\psi\rangle$ a $-1$ phase, and leaves
+states orthogonal to $|\psi\rangle$ invariant.
+(1) Suppose we have a quantum circuit implementing a unitary operator $U$
+such that $U|0\rangle^{\otimes n} = |\psi\rangle$. Explain how to implement
+$U_{|\psi\rangle}$.
+(2) Let $|\psi_1\rangle = |1\rangle$, $|\psi_2\rangle = (|0\rangle -
+|1\rangle)/\sqrt2$, $|\psi_3\rangle = (|0\rangle - i|1\rangle)/\sqrt2$.
+Suppose an unknown oracle $O$ is selected from the set
+$U_{|\psi_1\rangle}, U_{|\psi_2\rangle}, U_{|\psi_3\rangle}$. Give a
+quantum algorithm which identifies the oracle with just one application of
+the oracle. (Hint: consider superdense coding.)
+(3) Research: More generally, given $k$ states
+$|\psi_1\rangle, \ldots, |\psi_k\rangle$, and an unknown oracle $O$
+selected from the set $U_{|\psi_1\rangle}, \ldots, U_{|\psi_k\rangle}$,
+how many oracle applications are required to identify the oracle, with
+high probability?
+\end{ncproblem}
+
+\begin{solutionbox}
+(1) $U_{|\psi\rangle} = U\,(I - 2|0\rangle\langle 0|)\,U^\dagger$:
+conjugating the reflection about $|0\rangle$ by $U$ transports it to a
+reflection about $U|0\rangle = |\psi\rangle$. The inner reflection
+$I - 2|0\rangle\langle 0|$ is the standard conditional phase shift
+implementable with $O(n)$ gates. (2) The three oracles are Pauli
+matrices in disguise: $U_{|\psi_1\rangle} = I - 2|1\rangle\langle 1| = Z$;
+$U_{|\psi_2\rangle}$ reflects about $|-\rangle$, i.e.\ $X$; and
+$U_{|\psi_3\rangle}$ reflects about $(|0\rangle - i|1\rangle)/\sqrt2$,
+which is $Y$ (check the eigenvalue equations $Z|1\rangle = -|1\rangle$,
+$X|-\rangle = -|-\rangle$, $Y|\psi_3\rangle = -|\psi_3\rangle$, with $+1$
+on the respective orthogonal states). Superdense-coding style: prepare
+the Bell state $|\Phi^+\rangle = (|00\rangle + |11\rangle)/\sqrt2$, apply
+the oracle to the first qubit, and measure in the Bell basis. The three
+oracles map $|\Phi^+\rangle$ to three mutually orthogonal states:
+$Z\otimes I$ gives $|\Phi^-\rangle$, $X\otimes I$ gives $|\Psi^+\rangle$,
+and $Y \otimes I$ gives $i|\Psi^-\rangle$ (up to phase). A Bell
+measurement therefore identifies the oracle with certainty using a single
+application. (3) Research: the question becomes one of channel/state
+discrimination among reflection operators about known states; the answer
+scales like $\Theta(k)$ applications in general (each query yields at
+most one ``bit'' of orientation), though for specially structured sets of
+states (like the Pauli example above, where the reflected states sit on
+a great circle of the Bloch sphere) a constant number of queries can
+suffice; a tight general bound is related to the dimension of the span
+of the $|\psi_j\rangle$ and is not known in closed form.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\clearpage
+\begin{ncproblem}{Problem 6.3: (Database retrieval)}
+Given a quantum oracle which returns $|k, y \oplus X_k\rangle$ given an $n$
+qubit query (and one scratchpad qubit) $|k, y\rangle$, show that with high
+probability, all $N = 2^n$ bits of $X$ can be obtained using only
+$N/2 + \sqrt N$ queries. This implies the general upper bound
+$Q_2(F) \le N/2 + \sqrt N$ for any $F$.
+\end{ncproblem}
+
+\begin{solutionbox}
+(van Dam's quantum oracle interrogation; sketch.) The key primitive: one
+query on the two-index superposition $(|a\rangle + |b\rangle)/\sqrt2$ with
+the scratchpad qubit in $|-\rangle$ applies the phases
+$(-1)^{X_a}, (-1)^{X_b}$, and a subsequent measurement in the
+$\{|+\rangle,|-\rangle\}$ basis reveals the parity $X_a \oplus X_b$ with
+certainty: one query, one linear constraint on $X$, deterministically.
+van Dam's interrogation scheme interleaves such parity queries on
+adaptively chosen pairs and superpositions with single-index (direct bit)
+queries, arranged so that each query's measurement outcome is
+equiprobable and information-theoretically maximized; after $N/2$
+queries the candidate set for $X$ has been reduced to $O(N)$ strings
+(each query eliminates half of the remaining candidates in expectation
+when outcomes are balanced), and a Grover search over the remaining
+candidates pinpoints $X$ with $O(\sqrt N)$ further queries. The total is
+$N/2 + O(\sqrt N)$ queries, succeeding with probability $1 - O(1)$.
+Since any Boolean function $F$ can then be evaluated classically from
+the retrieved string, $Q_2(F) \le N/2 + \sqrt N$ for all total $F$; the
+detailed schedule and its error analysis are in van Dam,
+\emph{Quantum oracle interrogation: getting all information for almost
+half the price}, Proc.\ EUROCRYPT 2000.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\clearpage
+\begin{ncproblem}{Problem 6.4: (Quantum searching and cryptography)}
+Quantum searching can, potentially, be used to speed up the search for
+cryptographic keys. The idea is to search through the space of all
+possible keys for decryption, in each case trying the key, and checking to
+see whether the decrypted message makes 'sense'. Explain why this idea
+doesn't work for the Vernam cipher (Section 12.6). When might it work for
+cryptosystems such as DES? (For a description of DES see, for example,
+[MvOV96] or [Sch96a].)
+\end{ncproblem}
+
+\begin{solutionbox}
+Vernam cipher (one-time pad): the key is exactly as long as the message
+and completely random. Every candidate key of the right length decrypts
+the ciphertext to some binary string, and all such strings are
+a priori equally likely to be ``the'' message: the oracle ``does the
+decrypted message make sense?'' fails, because there are exponentially
+many keys that produce sensible-looking plaintexts (and no way to
+recognize the true one). Searching the key space gives no advantage: the
+key space has size $2^{\mathrm{(message\ length)}}$, so even a quantum
+search costs the square root of an exponential, and correctness cannot
+be certified by trial decryption. For DES the situation is different:
+the key is short and fixed (56 bits), independent of the message length.
+Only the correct key decrypts to a sensible message; a trial-decryption
+oracle is well defined, and the key space $2^{56}$ can be searched with
+$O(2^{28})$ quantum trials by Grover's algorithm -- a quadratic
+speedup over exhaustive classical search. This works whenever the key
+space is polynomially bounded and a membership test (sensible plaintext)
+exists; it is why modern key lengths are chosen so that even
+$\sqrt{2^{\mathrm{keys}}}$ quantum trials are infeasible.
+\end{solutionbox}
+
+\bigskip
+
+\end{document}
