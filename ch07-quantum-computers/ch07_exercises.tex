@@ -468,30 +468,52 @@ $\chi L|\beta|^2$, proportional to the classical intensity of mode $b$.
 
 % ============================================================
 \begin{ncexercise}{Exercise 7.15}
-Plot the intracavity power buildup
+Plot (7.55), the intracavity power buildup
 \[
 \frac{P_{\mathrm{cav}}}{P_{\mathrm{in}}}
-= \frac{1-R_1}{|1 + e^{i\varphi}\sqrt{R_1R_2}|^2}
+= \frac{1-R_1}{|1 + e^{i\varphi}\sqrt{R_1R_2}|^2},
 \tag{7.55}
 \]
-as a function of field detuning $\varphi$, for $R_1 = R_2 = 0.9$.
+as a function of the field detuning $\varphi$, for $R_1 = R_2 = 0.9$.
 \end{ncexercise}
 
 \begin{solutionbox}
-$|1 + e^{i\varphi}\sqrt{R_1R_2}|^2 = 1 + R_1R_2 + 2\sqrt{R_1R_2}
-\cos\varphi$, so
+Since $|1 + e^{i\varphi}\sqrt{R_1R_2}|^2 = 1 + R_1R_2 +
+2\sqrt{R_1R_2}\cos\varphi$, with $R_1 = R_2 = 0.9$,
 \[
-\frac{P_{\mathrm{cav}}}{P_{\mathrm{in}}} = \frac{0.1}{1.81 + 1.8\cos\varphi}.
+\frac{P_{\mathrm{cav}}}{P_{\mathrm{in}}}
+= \frac{0.1}{1.81 + 1.8\cos\varphi}.
 \]
-The curve is a sharply peaked resonance: it is maximal at $\varphi = 0$
-(destructive interference of the reflected field), where
-$P_{\mathrm{cav}}/P_{\mathrm{in}} = 0.1/3.61 \approx 0.028$, and minimal
-at $\varphi = \pi$, where $0.1/0.01 = 10$: the intracavity field is ten
-times stronger than the input. The full width at half maximum is
-narrow, of order $\sqrt{(1-R_1R_2)}\approx 0.45$ radians: a high-$Q$
-Fabry--Perot cavity enhances the field strength in a narrow frequency
-band and small volume, which is why it is used to boost the atom--field
-coupling $g$.
+The denominator is smallest where $\cos\varphi = -1$, so the curve is a
+sharply peaked resonance centered at $\varphi = \pi$ (and at every odd
+multiple of $\pi$), where
+\[
+\frac{P_{\mathrm{cav}}}{P_{\mathrm{in}}} = \frac{0.1}{(1-0.9)^2} = 10:
+\]
+the intracavity power is ten times the input power, the buildup by
+which a high-$Q$ cavity enhances the atom--field coupling $g$. Away
+from resonance, at $\varphi = 0$ (and even multiples of $\pi$), the
+intracavity and front-surface reflected light interfere
+destructively with the incident field and
+\[
+\frac{P_{\mathrm{cav}}}{P_{\mathrm{in}}} = \frac{0.1}{(1+0.9)^2}
+= \frac{0.1}{3.61} \approx 0.028,
+\]
+the minimum of the curve. The maximum is thus at $\varphi = \pi$ and
+the minimum at $\varphi = 0$.
+
+For the line shape near resonance, write $\varphi = \pi \pm \epsilon$:
+$1.81 + 1.8\cos(\pi \pm \epsilon) = 1.81 - 1.8\cos\epsilon \approx
+0.01 + 0.9\epsilon^{2}$, so
+\[
+\frac{P_{\mathrm{cav}}}{P_{\mathrm{in}}} \approx
+\frac{10}{1 + 90\,\epsilon^{2}},
+\]
+a Lorentzian of half width at half maximum $\epsilon_{1/2} =
+1/\sqrt{90} \approx 0.105$ rad, i.e.\ a full width of about $0.21$ rad
+per free spectral range $2\pi$ (finesse $\approx 30$): the cavity
+selects a very narrow frequency band, which is the frequency
+selectivity used in cavity QED.
 \end{solutionbox}
 
 \bigskip
