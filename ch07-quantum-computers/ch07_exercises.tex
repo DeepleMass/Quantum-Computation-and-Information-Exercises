@@ -1606,37 +1606,66 @@ dipolar couplings in solids).
 \bigskip
 
 % ============================================================
-\begin{ncexercise}{Exercise 7.40: (Converting dipolar into Ising
-couplings)}
-The dipolar coupling (7.137) contains $XY$ type terms and can cause
-decoherence; the $J$ coupling (7.138) is purely Ising. For two spins
-with dipolar coupling in a solid, describe a pulse sequence which
-converts the effective coupling into an Ising $Z_1Z_2$ interaction.
+% ============================================================
+\begin{ncexercise}{Exercise 7.40: (Refocusing dipolar
+interactions)}
+Give a sequence of pulses which can be used to turn two spin
+dipolar coupling $H_{1,2}^{\mathrm{D}}$ into the much simpler
+form of (7.138).
 \end{ncexercise}
 
 \begin{solutionbox}
-Write the secular dipolar Hamiltonian as
-$H_D = d(\sigma_1\cdot\sigma_2 - 3(\sigma_1\cdot\hat n)(\sigma_2\cdot
-\hat n))$ and expand it in Pauli components,
-$H_D = \sum_{kl} h_{kl}\sigma_{1k}\sigma_{2l}$. A $\pi$ pulse applied to
-spin 1 about the $z$ axis, $R_{z1} = -iZ_1$, conjugates every term:
-$R_{z1}\sigma_{1x}\sigma_{2l}R_{z1}^\dagger = -\sigma_{1x}\sigma_{2l}$
-and similarly for $\sigma_{1y}$, while $\sigma_{1z}$ terms are
-invariant. Sandwiching the free evolution symmetrically around such a
-pulse (spin echo: evolve for $t/2$, apply $R_{z1}$, evolve for $t/2$)
-thus averages $H_D$ to
+Write the dipolar Hamiltonian (7.136) as
 \[
-\bar H = \frac12(H_D + Z_1H_DZ_1),
+H_{1,2}^{\mathrm{D}}
+= d\left[\vec\sigma_1\cdot\vec\sigma_2
+-3(\vec\sigma_1\cdot\hat n)(\vec\sigma_2\cdot\hat n)\right],
+\qquad
+d = \frac{\gamma_1\gamma_2\hbar}{4r^3},
 \]
-which retains exactly the $\sigma_{1z}$ components,
-$\bar H = \sigma_{1z}\sum_l h_{zl}\sigma_{2l}$: the terms which do not
-commute with $Z_1$ (the transverse coherences, source of the
-decohering $XY$ dynamics) are refocused away. Averaging over the
-remaining structure with further pulses on spin 2 (e.g.\ a second echo
-with $R_{z2}$, or choosing the pulse phases to cycle the tensor
-components) leaves an effective interaction of the form
-$d'\,Z_1Z_2$: the Ising form (7.138), which is diagonal, does not
-decohere the populations, and can be used as a two qubit gate.
+with $\hat n=(n_x,n_y,n_z)$ the unit vector joining the two
+nuclei, and expand it in Pauli components,
+$H_{1,2}^{\mathrm{D}}=\sum_{k,l}h_{kl}\,\sigma_{1k}\sigma_{2l}$.
+The coefficient of $Z_1Z_2$ is $h_{zz}=d(1-3n_z^2)$.
+
+A $180^\circ$ refocusing pulse about $\hat z$ on spin 1,
+$R_{z1}(\pi)\propto Z_1$, conjugates
+$\sigma_{1x,y}\mapsto-\sigma_{1x,y}$ while leaving
+$\sigma_{1z}$ invariant, and analogously for spin 2. Consider
+the following cycle of four equal free precession intervals of
+length $T/4$: apply $R_{z1}(\pi)$ at time $T/4$, $R_{z2}(\pi)$
+at $T/2$, and $R_{z1}(\pi)$ again at $3T/4$. Up to single spin
+phase factors from the pulses themselves, the propagator over
+the full cycle is $\exp(-i\bar H T/\hbar)$ with the average
+Hamiltonian
+\[
+\bar H = \frac14\sum_{\epsilon_1,\epsilon_2\in\{0,1\}}
+Z_1^{\epsilon_1}Z_2^{\epsilon_2}\,
+H_{1,2}^{\mathrm{D}}\,
+Z_2^{\epsilon_2}Z_1^{\epsilon_1}.
+\]
+A term $\sigma_{1k}\sigma_{2l}$ acquires a minus sign from
+conjugation with $Z_1$ whenever $k\in\{x,y\}$, so the sum over
+$\epsilon_1$ cancels it unless $k=z$; the sum over $\epsilon_2$
+likewise forces $l=z$. All that survives is the $Z_1Z_2$
+component,
+\[
+\bar H = d(1-3n_z^2)\,Z_1Z_2
+= \frac{\hbar}{4}\,J_{\mathrm{eff}}\,Z_1Z_2,
+\qquad
+J_{\mathrm{eff}} = \frac{\gamma_1\gamma_2}{r^3}\,(1-3n_z^2),
+\]
+which is exactly the Ising form of (7.138). The flip-flop and
+double-quantum transverse terms
+$\propto X_1X_2+Y_1Y_2$ and $\propto X_1X_2-Y_1Y_2$, which
+survive even the high field secular approximation and are
+responsible for undesired spin exchange dynamics, are refocused
+away, and the remaining coupling is diagonal and purely Ising.
+Note that the Zeeman terms $\omega_k Z_k$ are invariant under
+all four conjugations, so free precession is unaffected by the
+cycle; the $z$ phases contributed by the $\pi$ pulses
+themselves commute with $\bar H$ and can be absorbed into
+ordinary single qubit $R_z$ corrections.
 \end{solutionbox}
 
 \bigskip
