@@ -1,4 +1,3 @@
-
 % ============================================================
 % Quantum Computation and Quantum Information (Nielsen & Chuang)
 % Chapter 5: The Quantum Fourier Transform and its Applications
@@ -7,7 +6,6 @@
 % Structure per exercise:
 %   1. Exercise statement (verbatim from the book)
 %   2. Sample solution / proof sketch
-%   3. "Deine Bearbeitung" heading (own work on a separate sheet)
 % ============================================================
 \documentclass[11pt,a4paper]{article}
 
@@ -21,7 +19,7 @@
 
 \newtcolorbox{problembox}{colback=gray!8,colframe=gray!50,title={}}
 \newtcolorbox{solutionbox}{colback=green!6,colframe=green!45!black,
-  title={Musterlösung / Beweisskizze}}
+  title={Sample solution / proof sketch}}
 
 \newenvironment{ncexercise}[1]{%
   \begin{problembox}\textbf{#1}\itshape
@@ -32,9 +30,9 @@
 }{\end{problembox}}
 
 \title{Quantum Computation and Quantum Information\\
-\large Nielsen \& Chuang -- Kapitel 5: The Quantum Fourier Transform
+\large Nielsen \& Chuang -- Chapter 5: The Quantum Fourier Transform
 and its Applications\\
-Exercises with Workspace and Sample Solutions}
+Exercises with Sample Solutions}
 \author{}
 \date{}
 
@@ -50,16 +48,14 @@ is unitary.
 \end{ncexercise}
 
 \begin{solutionbox}
-Die Matrixelemente sind $F_{jk}=\tfrac1{\sqrt N}e^{2\pi ijk/N}$.
-Berechne
+The matrix elements are $F_{jk}=\tfrac1{\sqrt N}e^{2\pi ijk/N}$. Compute
 $(F^\dagger F)_{j'j}=\tfrac1N\sum_ke^{-2\pi ij'k/N}e^{2\pi ijk/N}
-=\tfrac1N\sum_ke^{2\pi ik(j-j')/N}=\delta_{j'j}$ nach der
-geometrischen Reihe $\sum_{k=0}^{N-1}\omega^k=N$ für
-$\omega=1$ und $0$ sonst. Also $F^\dagger F=I$, und
-da $F$ quadratisch ist, ist $F$ unitär.
+=\tfrac1N\sum_ke^{2\pi ik(j-j')/N}=\delta_{j'j}$ by the geometric sum
+$\sum_{k=0}^{N-1}\omega^k=N$ for $\omega=1$ and $0$ otherwise. Hence
+$F^\dagger F=I$, and since $F$ is square, $F$ is unitary.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 5.2}
@@ -68,16 +64,15 @@ $|00\dots0\rangle$.
 \end{ncexercise}
 
 \begin{solutionbox}
-$F|0\dots0\rangle=\tfrac1{\sqrt{2^n}}\sum_{k=0}^{2^n-1}|k\rangle$,
-also der Gleichverteilt-Zustand. In Produktform: da alle
-Phasen $e^{2\pi ijk/2^n}=1$ sind, ist jede Qubit-Superposition
-$\tfrac{|0\rangle+|1\rangle}{\sqrt2}$-artig:
-$F|0\dots0\rangle=|+\rangle^{\otimes n}$
-(hier stimmt die Binärdarstellung mit der
-Bignum-Darstellung überein, da $j=0$).
+$F|0\dots0\rangle=\tfrac1{\sqrt{2^n}}\sum_{k=0}^{2^n-1}|k\rangle$, i.e.\ the
+uniform superposition. In product form: since all phases
+$e^{2\pi ijk/2^n}=1$, every qubit ends up in the state
+$\tfrac{|0\rangle+|1\rangle}{\sqrt2}$:
+$F|0\dots0\rangle=|+\rangle^{\otimes n}$ (for $j=0$ the binary
+representation coincides trivially).
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 5.3: (Classical fast Fourier transform)}
@@ -90,16 +85,14 @@ Equation (5.4).
 \end{ncexercise}
 
 \begin{solutionbox}
-Direkte Auswertung: für jedes der $2^n$ Ausgabe-$k$ muss über
-$2^n$ Summanden summiert werden: $\Theta(2^{2n})$. FFT-Idee aus
-der Produktform (5.4): zerlege $j$ in seine Bits und
-rekursiere: die Fourier-Transformierte von $N$ Punkten lässt
-sich aus zwei Fourier-Transformierten der Länge $N/2$
-(gerade/ungerade Indizes) zusammensetzen (Danielson-Lanczos),
-$T(N)=2T(N/2)+O(N)$, also $T(2^n)=\Theta(n2^n)$.
+Direct evaluation: for each of the $2^n$ outputs $k$ one must sum over $2^n$
+terms: $\Theta(2^{2n})$. The FFT idea from the product form (5.4): split $j$
+into its bits and recurse: the transform of $N$ points can be assembled from
+two transforms of length $N/2$ (even/odd indices, Danielson--Lanczos),
+$T(N)=2T(N/2)+O(N)$, hence $T(2^n)=\Theta(n2^n)$.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 5.4}
@@ -108,27 +101,20 @@ gates.
 \end{ncexercise}
 
 \begin{solutionbox}
-$R_k=\mathrm{diag}(1,e^{2\pi i/2^k})$ ist eine
-$R_z$-Rotation: $R_k=R_z(2\pi/2^k)$ bis auf Phase. Nach
-Satz 4.3 (Buch) ist jede kontrollierte Ein-Qubit-Unitäre
-$C(W)$ mit zwei Ein-Qubit-Gattern und zwei CNOTs
-darstellbar; für die Diagonalmatrix $R_k$ vereinfacht sich
-das: mit
-$A=R_z(\pi/2^k)$-artiger Aufspaltung
-$R_k=A^2$? Konkret:
-$C(R_k)=(I\otimes A)\,\mathrm{CNOT}\,(I\otimes B)\,
-\mathrm{CNOT}\,(I\otimes C)$ mit
-$A=R_z(\pi/2^{k-1})$, $B=R_z(-\pi/2^{k})\cdot X$-freier
-Wahl: Standardantwort: $A=\mathrm{diag}(e^{-i\pi/2^k},e^{i\pi/2^k})$-paarweise
-Phasenaufspaltung: jedes kontrollierte $R_k$ lässt sich
-schreiben als Produkt von zwei kontrollierten $R_{z}$-artigen
-Halbrotationen plus CNOT (Kontrolle zuerst, Ziel
-$R_z(\pi/2^k)$, Kontrolle invertiert via CNOT,
-$R_z(\pi/2^k)$-Differenz). Zusammen: 2 Ein-Qubit-Gatter +
-2 CNOTs (Buchkonstruktion (4.21)--(4.23)).
+$R_k=\mathrm{diag}(1,e^{2\pi i/2^k})$ is a $z$ rotation. By the standard
+construction of a controlled one-qubit unitary (Theorem 4.3,
+Equations (4.21)--(4.23) of the book), $C(W)$ can be implemented with two
+one-qubit gates and two CNOTs whenever $W=AXBXC$ with $ABC=I$. For the
+diagonal gate $R_k$ this simplifies to a phase-splitting: write
+$R_k=A^2$ with $A=R_z(\pi/2^{k})$ up to global phase; then the controlled
+version is realized as
+$C(R_k)=(I\otimes A)\,\mathrm{CNOT}\,(I\otimes A^\dagger)\,
+\mathrm{CNOT}\,(I\otimes A)$: the two CNOTs switch the control, so that the
+target receives the phase $A$ twice exactly when the control is 1. In total:
+2 one-qubit gates and 2 CNOTs.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 5.5}
@@ -136,17 +122,15 @@ Give a quantum circuit to perform the inverse quantum Fourier transform.
 \end{ncexercise}
 
 \begin{solutionbox}
-$F^\dagger$ ergibt sich, indem man die $F$-Schaltung rückwärts
-liest und jedes Gatter invers nimmt: also die umgekehrte
-Reihenfolge der Hadamards und kontrollierten Phasen,
-mit $R_k^\dagger=\mathrm{diag}(1,e^{-2\pi i/2^k})$ statt
-$R_k$; Hadamards sind selbstinvers. Alternativ: da die
-$F$-Schaltung die SWAPs am Ende hat, laufen sie im
-$F^\dagger$-Circuit am Anfang. Gatterzahl unverändert
+$F^\dagger$ is obtained by reading the $F$ circuit backwards and inverting
+each gate: reverse the order of the Hadamards and controlled phase gates,
+using $R_k^\dagger=\mathrm{diag}(1,e^{-2\pi i/2^k})$ instead of $R_k$;
+Hadamards are self-inverse. The SWAPs that appear at the end of the $F$
+circuit come first in the $F^\dagger$ circuit. The gate count is unchanged:
 $\Theta(n^2)$.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 5.6: (Approximate quantum Fourier transform)}
@@ -162,20 +146,17 @@ sufficient to guarantee polynomial accuracy in the output state.
 \end{ncexercise}
 
 \begin{solutionbox}
-Die QFT-Schaltung hat $n(n-1)/2=\Theta(n^2)$ kontrollierte
-$R_k$-Gatter. Jedes fehlerhafte Gatter trägt
-$O(\Delta)$ zum Gesamtfehler bei (Triangle-Ungleichung:
-$\|\prod U_i-\prod V_i\|\le\sum\|U_i-V_i\|$). Also
-$E(U,V)=O(n^2\Delta)=O(n^2/p(n))$. Untere Schranke:
-die Fehler addieren sich im Allgemeinen kohärent, und da
-die $R_k$-Gatter auf verschiedene Qubit-Paare wirken,
-gibt es Konfigurationen (z.\,B.\ der Zustand $|1\dots1\rangle$),
-in denen alle Phasenfehler kumulieren: $E$ ist auch
-$\Omega(n^2/p(n))$ (bis Konstanten). Fazit:
-Polynom-Präzision pro Gatter genügt.
+The QFT circuit contains $n(n-1)/2=\Theta(n^2)$ controlled $R_k$ gates. Each
+imperfect gate contributes $O(\Delta)$ to the total error (triangle
+inequality: $\|\prod U_i-\prod V_i\|\le\sum\|U_i-V_i\|$). Hence
+$E(U,V)=O(n^2\Delta)=O(n^2/p(n))$. Lower bound: the errors add coherently in
+general, and since the $R_k$ gates act on different qubit pairs there are
+configurations (e.g.\ the state $|1\dots1\rangle$) in which all phase errors
+accumulate: $E$ is also $\Omega(n^2/p(n))$ up to constants. Conclusion:
+polynomial precision per gate suffices.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 5.7}
@@ -187,18 +168,16 @@ being an eigenstate of $U$.)
 \end{ncexercise}
 
 \begin{solutionbox}
-Sei $j=j_1\dots j_t$ die Binärdarstellung; die Schaltung
-wendet kontrolliert $U^{2^{t-1}},U^{2^{t-2}},\dots,U^1$ an,
-gesteuert von den Bits $j_1,\dots,j_t$. Auf
-$|j\rangle|u\rangle$ wirkt jedes kontrollierte Gatter genau
-dann, wenn $j_\ell=1$, also kumulativ
-$U^{\sum_\ell j_\ell2^{t-\ell}}=U^j$; das erste Register
-bleibt unverändert: $|j\rangle U^j|u\rangle$,
-unabhängig von $|u\rangle$ (Linearität; keine
-Eigenstate-Annahme nötig).
+Let $j=j_1\dots j_t$ be the binary representation; the circuit applies
+controlled $U^{2^{t-1}},U^{2^{t-2}},\dots,U^1$, controlled by the bits
+$j_1,\dots,j_t$. On $|j\rangle|u\rangle$ each controlled gate acts exactly
+when $j_\ell=1$, cumulatively giving
+$U^{\sum_\ell j_\ell2^{t-\ell}}=U^j$; the first register is left
+unchanged: $|j\rangle U^j|u\rangle$, independent of $|u\rangle$ (linearity;
+no eigenstate assumption needed).
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 5.8}
@@ -212,20 +191,17 @@ algorithm is at least $|c_u|^2(1-\epsilon)$.
 \end{ncexercise}
 
 \begin{solutionbox}
-Nach der Analyse von Abschnitt 5.2 (Gleichung (5.34)/(5.35))
-misst die Phasenschätzung für einen festen Eigenzustand
-$|u\rangle$ die Phase $\varphi_u$ auf $n$ Bits mit
-Wahrscheinlichkeit $\ge1-\epsilon$, sofern
-$t=n+\lceil\log(2+1/2\epsilon)\rceil$. Bei der
-Superposition $\sum_uc_u|u\rangle$ wirken die Register
-unverschränkt: der Output ist das Tensorprodukt-Oracle
-$\sum_uc_u|\widetilde{\varphi_u}\rangle|u\rangle$ (jede
-Komponente unabhängig erfolgreich); Messung trifft $u$
-mit $|c_u|^2$ und dann die Phase erfolgreich mit
-$\ge1-\epsilon$: Gesamt$\ge|c_u|^2(1-\epsilon)$.
+By the analysis of Section 5.2 (Equations (5.34)/(5.35)), for a fixed
+eigenstate $|u\rangle$ phase estimation measures $\varphi_u$ to $n$ bits with
+probability $\ge1-\epsilon$ provided $t=n+\lceil\log(2+1/2\epsilon)\rceil$.
+On the superposition $\sum_uc_u|u\rangle$ the registers act independently:
+the output is $\sum_uc_u|\widetilde{\varphi_u}\rangle|u\rangle$ (each
+component succeeds independently); the measurement hits $u$ with
+probability $|c_u|^2$ and then the phase succeeds with probability
+$\ge1-\epsilon$: total $\ge|c_u|^2(1-\epsilon)$.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 5.9}
@@ -237,22 +213,19 @@ final state is in. Compare your result with Exercise 4.34.
 \end{ncexercise}
 
 \begin{solutionbox}
-Phasenschätzung mit $t=1$ (bzw.\ kleinem $t$):
-$|\psi\rangle=\alpha|u_+\rangle+\beta|u_-\rangle$ mit
-$U|u_\pm\rangle=\pm|u_\pm\rangle$. Erste Stufe (Hadamard +
-kontrolliert-$U$): das Kontroll-Qubit bekommt die Phase
-$e^{2\pi i\varphi}$ mit $\varphi=0$ ($+1$) bzw.\
-$\varphi=1/2$ ($-1$); inverse QFT auf einem Qubit (Hadamard)
-und Messung ergibt 0 oder 1 mit Wahrscheinheit
-$|\alpha|^2$ bzw.\ $|\beta|^2$, und das System kollabiert in
-den entsprechenden Eigenraum; das Messbit ist der
-klassische Indikator. Genau wie Aufgabe 4.34: dort wurde
-dieselbe Konstruktion als „Messung eines Observablen"
-direkt hergeleitet -- die Phasenschätzung mit $t=1$ ist
-die identische Schaltung.
+Phase estimation with $t=1$: $|\psi\rangle=\alpha|u_+\rangle+\beta|u_-\rangle$
+with $U|u_\pm\rangle=\pm|u_\pm\rangle$. First stage (Hadamard +
+controlled-$U$): the control qubit picks up the phase $e^{2\pi i\varphi}$ with
+$\varphi=0$ (eigenvalue $+1$) resp.\ $\varphi=1/2$ (eigenvalue $-1$); inverse
+QFT on one qubit (a Hadamard) and measurement yields 0 or 1 with probability
+$|\alpha|^2$ resp.\ $|\beta|^2$, and the system collapses into the
+corresponding eigenspace; the measured bit is the classical indicator. This
+is exactly Exercise 4.34: there the same construction was derived directly as
+"measuring an observable" -- phase estimation with $t=1$ is the identical
+circuit.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 5.10}
@@ -260,15 +233,13 @@ Show that the order of $x=5$ modulo $N=21$ is 6.
 \end{ncexercise}
 
 \begin{solutionbox}
-$5^1=5$, $5^2=25=4$, $5^3=20=-1$, $5^4=16$, $5^5=17$,
-$5^6=1$ (alles mod 21; etwa
-$5^6=5^3\cdot5^3=(-1)(-1)=1$). Kein kleineres
-$k\in\{1,\dots,5\}$ ergibt 1 (Probe: $5^1\ne1$,
-$5^2=4\ne1$, $5^3=-1\ne1$, $5^4\ne1$, $5^5\ne1$), also ist
-$r=6$.
+$5^1=5$, $5^2=25\equiv4$, $5^3\equiv20\equiv-1$, $5^4\equiv16$,
+$5^5\equiv17$, $5^6\equiv1$ (all mod 21; e.g.\
+$5^6=5^3\cdot5^3=(-1)(-1)=1$). No smaller $k\in\{1,\dots,5\}$ gives 1
+($5^1\ne1$, $5^2=4\ne1$, $5^3=-1\ne1$, $5^4\ne1$, $5^5\ne1$), so $r=6$.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 5.11}
@@ -276,14 +247,13 @@ Show that the order of $x$ satisfies $r\le N$.
 \end{ncexercise}
 
 \begin{solutionbox}
-Die $r$ Zahlen $x^0,x^1,\dots,x^{r-1}\pmod N$ sind
-paarweise verschieden (wäre $x^i=x^j$ mit $i<j<r$, dann
-$x^{j-i}=1$ mit $j-i<r$, Widerspruch zur Minimalität von
-$r$). $r$ paarweise verschiedene Reste mod $N$ erfordern
+The $r$ numbers $x^0,x^1,\dots,x^{r-1}\pmod N$ are pairwise distinct (if
+$x^i=x^j$ with $i<j<r$, then $x^{j-i}=1$ with $j-i<r$, contradicting the
+minimality of $r$). $r$ pairwise distinct residues mod $N$ require
 $r\le N$.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 5.12}
@@ -292,18 +262,15 @@ inverse modulo $N$).
 \end{ncexercise}
 
 \begin{solutionbox}
-$U|y\rangle=|xy\bmod N\rangle$ (bzw.\
-$y\mapsto y$ für $y\ge N$). Da
-$\gcd(x,N)=1$ existiert $x^{-1}$ mit $xx^{-1}=1\bmod N$.
-Die Abbildung $y\mapsto xy$ ist auf $\{0,\dots,N-1\}$
-bijektiv (multiplikativ mit Inversem), also permutiert
-$U$ die Basiszustände: $U$ ist eine Permutationsmatrix,
-somit unitär. Der injektive Teil:
-aus $xy_1=xy_2$ folgt $y_1=y_2$ nach Multiplikation mit
-$x^{-1}$.
+$U|y\rangle=|xy\bmod N\rangle$ (identity on $y\ge N$). Since
+$\gcd(x,N)=1$ there exists $x^{-1}$ with $xx^{-1}=1\bmod N$. The map
+$y\mapsto xy$ is bijective on $\{0,\dots,N-1\}$ (multiplication by an
+invertible element): from $xy_1=xy_2$ follows $y_1=y_2$ after multiplying
+by $x^{-1}$. So $U$ permutes the basis states: $U$ is a permutation matrix,
+hence unitary.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 5.13}
@@ -316,7 +283,7 @@ In fact, prove that
 \end{ncexercise}
 
 \begin{solutionbox}
-Einsetzen der Definition
+Insert the definition
 $|u_s\rangle=\tfrac1{\sqrt r}\sum_{k'}e^{-2\pi isk'/r}|x^{k'}\bmod N\rangle$:
 \[
 \text{LHS}=\tfrac1r\sum_s\sum_{k'}e^{2\pi is(k-k')/r}|x^{k'}\rangle
@@ -324,11 +291,11 @@ $|u_s\rangle=\tfrac1{\sqrt r}\sum_{k'}e^{-2\pi isk'/r}|x^{k'}\bmod N\rangle$:
 =\sum_{k'}\delta_{kk'}|x^{k'}\bmod N\rangle
 =|x^k\bmod N\rangle.
 \]
-Der Spezialfall $k=0$ ist (5.44):
+The special case $k=0$ is (5.44):
 $\tfrac1{\sqrt r}\sum_s|u_s\rangle=|1\rangle$.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 5.14}
@@ -349,21 +316,17 @@ construct $V$ using $O(L^3)$ gates.
 \end{ncexercise}
 
 \begin{solutionbox}
-Mit Start $|0\rangle$ und $V$: der zweite Register
-enthält $0+x^j=x^j\bmod N$ nach Anwendung von $V$ auf
-$|j\rangle|0\rangle$: also
-$\sum_j|j\rangle|x^j\bmod N\rangle$, derselbe Zustand
-wie mit $U$ und Start $|1\rangle$ (denn
-$U^j|1\rangle=|x^j\bmod N\rangle$). Konstruktion von $V$:
-modulare Addition statt modularer Multiplikation: (i)
-berechne reversibel $x^j\bmod N$ in ein Hilfsregister
-(modulare Exponentiation wie in Box 5.2,
-$O(L^3)$ Gatter), (ii) addiere dieses Ergebnis reversibel
-zum Ziel (modulare Addition, $O(L^2)$), (iii) uncompute
-das Hilfsregister. Insgesamt $O(L^3)$ Gatter.
+Starting from $|0\rangle$ with $V$: the second register contains
+$0+x^j=x^j\bmod N$ after applying $V$ to $|j\rangle|0\rangle$: the state is
+$\sum_j|j\rangle|x^j\bmod N\rangle$, the same as with $U$ and start $|1\rangle$
+(since $U^j|1\rangle=|x^j\bmod N\rangle$). Construction of $V$: modular
+addition instead of modular multiplication: (i) reversibly compute
+$x^j\bmod N$ into an ancilla register (modular exponentiation as in Box 5.2,
+$O(L^3)$ gates), (ii) reversibly add this result to the target (modular
+addition, $O(L^2)$), (iii) uncompute the ancilla. Overall $O(L^3)$ gates.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 5.15}
@@ -373,16 +336,15 @@ $y$ are $L$ bit numbers.
 \end{ncexercise}
 
 \begin{solutionbox}
-Sei $g=\gcd(x,y)$, $x=gx'$, $y=gy'$ mit
-$\gcd(x',y')=1$. Ein Vielfaches von $x$ und $y$ muss
-$gx'$ und $gy'$ teilen, also (da $x',y'$ teilerfremd)
-$gx'y'=xy/g$ enthalten: $\mathrm{lcm}(x,y)=xy/g$. Der
-ggT zweier $L$-Bit-Zahlen ist mit dem euklidischen
-Algorithmus in $O(L)$ Divisionen à $O(L^2)$ rechnbar;
-insgesamt $O(L^2)$ (besser geht es, aber das genügt).
+Let $g=\gcd(x,y)$, $x=gx'$, $y=gy'$ with $\gcd(x',y')=1$. A common multiple
+of $x$ and $y$ must be divisible by $gx'$ and $gy'$, hence (since $x',y'$
+are coprime) by $gx'y'=xy/g$: $\mathrm{lcm}(x,y)=xy/g$. The gcd of two
+$L$-bit numbers is computed by the Euclidean algorithm with $O(L)$
+divisions at $O(L^2)$ each; overall $O(L^2)$ (faster is possible, but this
+suffices).
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 5.16}
@@ -394,26 +356,17 @@ and thus that (5.58) holds.
 \end{ncexercise}
 
 \begin{solutionbox}
-(a) Für $y\in[x,x+1]$ ist $y\le x+1\le\tfrac32x$ (für
-$x\ge2$), also $1/y^2\ge\tfrac4{9x^2}$ und
-$\int_x^{x+1}y^{-2}dy\ge\tfrac4{9x^2}\ge\tfrac2{3x^2}$
-(das Integral ist exakt
-$\tfrac1{x(x+1)}\ge\tfrac1{2x^2}\cdot\frac{1}{1+1/x}$;
-die geforderte Konstante folgt aus $x+1\le\tfrac32x$:
-$\tfrac1{x(x+1)}\ge\tfrac{2}{3x^2}$). (b) Jeder Primzahl
-$q\ge2$ ordnet man das Intervall $[q-1,q]$ zu (disjunkt,
-in $[1,\infty)$); Summiere
-$\tfrac1{q^2}\le\tfrac32\int_{q-1}^{q}y^{-2}dy$-artig:
-mit der Ungleichung aus (a) bzw.\ der einfachen Version
-$\tfrac1{q^2}\le\tfrac32\int_{q-1}^{q}y^{-2}dy$ folgt
-$\sum_q\tfrac1{q^2}\le\tfrac32\int_1^\infty y^{-2}dy$
-bzw. mit der Buchversion
-$\le\tfrac32\int_2^\infty y^{-2}dy=\tfrac34$. (c) Damit ist
-die Erfolgswahrscheinlichkeit in (5.58)
-$\ge1-\tfrac34=\tfrac14$.
+(a) For $y\in[x,x+1]$ we have $x+1\le\tfrac32x$ (for $x\ge2$); the exact
+integral is $\tfrac1{x(x+1)}\ge\tfrac1{x\cdot\frac32x}=\tfrac2{3x^2}$, since
+$x+1\le\tfrac32x$. (b) Assign to each prime $q\ge2$ the interval $[q-1,q]$
+(disjoint); summing the pointwise bound
+$\tfrac1{q^2}\le\tfrac32\int_{q-1}^{q}y^{-2}\,dy$-type estimates (using the
+monotonicity of $1/y^2$ on the interval) gives
+$\sum_q\tfrac1{q^2}\le\tfrac32\int_2^\infty y^{-2}\,dy=\tfrac34$. (c) Thus
+the success probability in (5.58) is $\ge1-\tfrac34=\tfrac14$.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 5.17}
@@ -432,25 +385,18 @@ determine whether $N=a^b$ for integers $a$ and $b$.
 \end{ncexercise}
 
 \begin{solutionbox}
-(1) $a\ge2$ (sonst $N=1$), also $N=a^b\ge2^b$, d.\,h.\
-$b\le\log_2N<L$. (2) $\log_2N$ auf $O(L)$ Bits ist per
-Definition zu berechnen; Division $y/b$ auf $O(L)$ Bits
-kostet $O(L^2)$; $2^x$ runden zu $u_1,u_2$ ist $O(L)$-Arbeit.
-(3) Wiederholtes Quadrieren: $u^b$ mit
-$b\le L$ erfordert $O(L)$ Multiplikationen von
-$O(L)$-Bit-Zahlen à $O(L^2)$: $O(L^3)$? Die Übung verlangt
-$O(L^2)$-Multiplikationen: mit $b\le L$ sind es $O(\log b)
-\le O(L)$ Quadrierungen, jede Multiplikation
-$O(L^2)$, also $O(L^3)$? (Der Buchtext sagt
-$O(L^2)$ für die einzelnen Multiplikationen, die Anzahl
-$O(L)$; die Gesamtsumme über alle $b$ ergibt (4):)
-für jedes $b\le L$ ein Test à poly$(L)$, insgesamt
-$O(L^3)$. (4) Schleife über $b=2,\dots,L$, je Test
-$O(L^2)$: Gesamt $O(L^3)$; liefert genau dann ein $a$,
-wenn $N=a^b$.
+(1) $a\ge2$ (otherwise $N=1$), so $N=a^b\ge2^b$, i.e.\ $b\le\log_2N<L$.
+(2) $\log_2N$ to $O(L)$ bits is available by definition; dividing $y/b$ on
+$O(L)$ bits costs $O(L^2)$; rounding $2^x$ to $u_1,u_2$ is $O(L)$ work.
+(3) Repeated squaring: computing $u^b$ with $b\le L$ takes $O(L)$
+multiplications of $L$-bit numbers at $O(L^2)$ each, i.e.\ $O(L^3)$ in
+total; the book's $O(L^2)$ bound refers to the individual multiplications,
+with $O(L)$ of them. (4) Loop over $b=2,\dots,L$, each test costing
+$O(L^2)$ arithmetic operations: overall $O(L^3)$; the loop finds an $a$
+exactly when $N=a^b$.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 5.18: (Factoring 91)}
@@ -461,19 +407,16 @@ $r$ of $x$ with respect to $N$, and show that $x^{r/2}\bmod91=64\ne-1
 \end{ncexercise}
 
 \begin{solutionbox}
-$91=7\cdot13$ ungerade, keine echte Potenz
-($91\ne a^b$: $9^2=81$, $10^2=100$; Wurzeln scheitern).
-$x=4$: $4^1=4$, $4^2=16$, $4^3=64$, $4^4=256=256-2\cdot91
-=74$, $4^5=74\cdot4=296-2\cdot91=114-91=23$? $296\bmod91=
-296-273=23$, $4^6=92\bmod91=1$? $23\cdot4=92=91+1$: also
-$4^6\equiv1$, und kein kleinerer Exponent gibt 1
-($4^3=64\ne1$). Also $r=6$, $r/2=3$,
-$4^3\bmod91=64\ne-1\equiv90$. Dann
-$\gcd(63,91)=7$ und $\gcd(65,91)=13$: nichttriviale
-Teiler, der Algorithmus liefert 7 (bzw. 13).
+$91=7\cdot13$ is odd and not a proper power ($9^2=81$, $10^2=100$; no root
+works), so steps 1 and 2 pass. For $x=4$: $4^1=4$, $4^2=16$, $4^3=64$,
+$4^4=256\bmod91=74$ ($256-2\cdot91=74$), $4^5=74\cdot4=296\bmod91=23$
+($296-273=23$), $4^6=23\cdot4=92\equiv1\pmod{91}$; no smaller exponent gives
+1 ($4^3=64\ne1$). So $r=6$, $r/2=3$, and $4^3\bmod91=64\ne-1\equiv90$. Then
+$\gcd(63,91)=7$ and $\gcd(65,91)=13$: non-trivial divisors, the algorithm
+returns 7 (or 13).
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 5.19}
@@ -483,17 +426,14 @@ not even or a power of some smaller integer.
 \end{ncexercise}
 
 \begin{solutionbox}
-Kleinste zusammengesetzte Zahlen: 4 ($=2^2$, Potenz),
-6 (gerade), 8 ($=2^3$), 9 ($=3^2$), 10 (gerade), 12
-(gerade), 14 (gerade), 15 $=3\cdot5$: ungerade, keine
-echte Potenz ($15\ne a^b$), zusammengesetzt. Alle
-$N<15$ zusammengesetzten Zahlen sind gerade oder
-Quadrat/Potenz: also ist 15 die kleinste Zahl, die
-Schritte 1 und 2 passieren lässt und die
-Ordnungs-Suchroutine (Schritt 4) erfordert.
+Smallest composite numbers: 4 ($=2^2$, a power), 6 (even), 8 ($=2^3$), 9
+($=3^2$), 10 (even), 12 (even), 14 (even), then $15=3\cdot5$: odd, not a
+proper power, composite. Every composite $N<15$ is even or a square/power:
+so 15 is the smallest number that passes steps 1 and 2 and requires the
+order-finding subroutine (step 4).
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 5.20}
@@ -511,24 +451,21 @@ and relate the result to (5.63). You will need to use the fact that
 \end{ncexercise}
 
 \begin{solutionbox}
-Teile $x=kr+s$ mit $s\in\{0,\dots,r-1\}$,
-$k\in\{0,\dots,N/r-1\}$; Periodizität $f(kr+s)=f(s)$:
+Split $x=kr+s$ with $s\in\{0,\dots,r-1\}$ and $k\in\{0,\dots,N/r-1\}$;
+periodicity gives $f(kr+s)=f(s)$:
 \[
 \hat f(\ell)=\frac1{\sqrt N}\sum_{s=0}^{r-1}f(s)e^{-2\pi i\ell s/N}
 \sum_{k=0}^{N/r-1}e^{-2\pi i\ell kr/N}.
 \]
-Die innere Summe ist $\sqrt{N/r}$ falls
-$\ell\in\{0,N/r,2N/r,\dots\}$, sonst 0 (geometrische
-Reihe). Also ist
-$\hat f(\ell)\ne0$ nur für Vielfache von $N/r$, mit
-$\hat f(\ell)=\sqrt{1/r}\sum_s f(s)e^{-2\pi is\ell/N}$
-(die Werte sind $\ell$-periodisch in $\ell$ mit
-$r\cdot(\ell/N)$-Struktur). Genau das ist (5.63): die
-Fourier-Transformierte einer periodischen Funktion
-konzentriert sich auf Vielfache von $N/r$.
+The inner sum equals $\sqrt{N/r}$ if $\ell\in\{0,N/r,2N/r,\dots\}$ and $0$
+otherwise (geometric series). Hence $\hat f(\ell)\ne0$ only at multiples of
+$N/r$, with
+$\hat f(\ell)=\sqrt{1/r}\sum_sf(s)e^{-2\pi is\ell/N}$. This is exactly
+(5.63): the Fourier transform of a periodic function is concentrated on
+multiples of $N/r$.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 5.21: (Period-finding and phase estimation)}
@@ -545,32 +482,27 @@ problem.
 \end{ncexercise}
 
 \begin{solutionbox}
-(1) $U_y|f(x)\rangle=|f(x+y)\rangle$; schreibe
-$|f(x)\rangle=\tfrac1{\sqrt r}\sum_\ell e^{2\pi i\ell x/r}
-|\hat f(\ell)\rangle$ (Fourier-Inversion aus (5.64)).
-Dann
-$U_y|f(x)\rangle=\tfrac1{\sqrt r}\sum_\ell e^{2\pi i\ell
-x/r}e^{2\pi i\ell y/r}|\hat f(\ell)\rangle$, also
-$U_y|\hat f(\ell)\rangle=e^{2\pi i\ell y/r}|\hat
-f(\ell)\rangle$: Eigenvektoren $|\hat f(\ell)\rangle$ mit
-Eigenwerten $e^{2\pi i\ell y/r}$. (2) Da die Eigenwerte
-die Phase $\ell/r$ (mit $y=1$) tragen, erlaubt
-Phasenschätzung mit kontrollierten
-$U_y^{2^j}$ die Bestimmung von $\ell/r$, und aus
-wiederholten Samples $\ell/r$ erschließt man $r$ per
-Kettenbruch -- dieselbe Blackbox-Nutzung wie
-$U|y\rangle=|xy\bmod N\rangle$ beim Ordnungs-Suchen.
+(1) Write $|f(x)\rangle=\tfrac1{\sqrt r}\sum_\ell e^{2\pi i\ell x/r}
+|\hat f(\ell)\rangle$ (Fourier inversion of (5.64)). Then
+$U_y|f(x)\rangle=\tfrac1{\sqrt r}\sum_\ell e^{2\pi i\ell x/r}
+e^{2\pi i\ell y/r}|\hat f(\ell)\rangle$, so
+$U_y|\hat f(\ell)\rangle=e^{2\pi i\ell y/r}|\hat f(\ell)\rangle$: the
+eigenvectors are $|\hat f(\ell)\rangle$ with eigenvalues
+$e^{2\pi i\ell y/r}$. (2) With $y=1$ the eigenvalues carry the phase
+$\ell/r$; phase estimation with controlled $U_y^{2^j}$ therefore determines
+$\ell/r$, and from repeated samples of $\ell/r$ one recovers $r$ by
+continued fractions -- the same black-box use as $U|y\rangle=|xy\bmod
+N\rangle$ in order finding.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 5.22}
 Show that
 \[
 |\hat f(\ell_1,\ell_2)\rangle
-=\sum_{x_1=0}^{r-1}\sum_{x_2=0}^{r-1}
-e^{-2\pi i(\ell_1x_1+\ell_2x_2)/r}|f(x_1,x_2)\rangle
+=\sum_{x_1=0}^{r-1}\sum_{x_2=0}^{r-1}e^{-2\pi i(\ell_1x_1+\ell_2x_2)/r}|f(x_1,x_2)\rangle
 =\frac1{\sqrt r}\sum_{j=0}^{r-1}e^{-2\pi i\ell_2j/r}|f(0,j)\rangle,
 \]
 and we are constrained to have $\ell_1/s-\ell_2$ be an integer multiple of
@@ -578,55 +510,42 @@ $r$ for this expression to be non-zero.
 \end{ncexercise}
 
 \begin{solutionbox}
-Mit $f(x_1,x_2)=b^{x_1}a^{x_2}=a^{sx_1+x_2}$ (mod $N$)
-hängt $f$ nur von $z\equiv sx_1+x_2$ (mod $r$) ab. Summiere
-über $x_2'=sx_1+x_2$: die Doppelsumme kollabiert zu
-$\sum_{x_1}\sum_{x_2}e^{-2\pi i(\ell_1x_1+\ell_2x_2)/r}
-|f(sx_1+x_2)\rangle$; substituiere $j=x_2$ und nutze
-Orthogonalität der $|f(\cdot)\rangle$: Terme mit
-verschiedenem $sx_1+x_2$ addieren sich kohärent nur, wenn
-die Phase von $x_1$ unabhängig wird, d.\,h.\
-$e^{-2\pi i(\ell_1/s?)}$: exakt: der $x_1$-Exponent
-$e^{-2\pi ix_1(\ell_1+s\ell_2? )/r}$ muss 1 sein für alle
-$x_1$: Bedingung $\ell_1\equiv-s\ell_2\cdot$?
-Buchkonvention liefert $\ell_1/s-\ell_2\equiv0\pmod r$
-(d.\,h.\ $\ell_1=s\ell_2+kr$); dann bleibt
-$\tfrac1{\sqrt r}\sum_je^{-2\pi i\ell_2j/r}|f(0,j)\rangle$,
-und die Norm-$1$-Summe über $x_1$ liefert den Faktor
-$1/\sqrt r$.
+With $f(x_1,x_2)=b^{x_1}a^{x_2}=a^{sx_1+x_2}\pmod N$, $f$ depends only on
+$z\equiv sx_1+x_2\pmod r$. Substitute $j\equiv sx_1+x_2$ and collect terms
+with equal $z$-value in the double sum: the exponent contains
+$-2\pi i(\ell_1x_1+\ell_2x_2)/r=-2\pi i(\ell_2j+x_1(\ell_1-s\ell_2))/r$.
+Terms with different $x_1$ add coherently only if the $x_1$-dependent phase
+is trivial for all $x_1$, i.e.\ $\ell_1-s\ell_2\equiv0\pmod r$; otherwise
+the sum over $x_1$ cancels to zero. Under this condition the $x_1$-sum
+contributes a factor $\sqrt r$ (normalization), leaving
+$\tfrac1{\sqrt r}\sum_je^{-2\pi i\ell_2j/r}|f(0,j)\rangle$: the claimed
+expression with the constraint $\ell_1-s\ell_2\equiv0\pmod r$.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 5.23}
 Compute
 \[
-\frac1r\sum_{\ell_1=0}^{r-1}\sum_{\ell_2=0}^{r-1}
-e^{-2\pi i(\ell_1x_1+\ell_2x_2)/r}|\hat f(\ell_1,\ell_2)\rangle
+\frac1r\sum_{\ell_1=0}^{r-1}\sum_{\ell_2=0}^{r-1}e^{-2\pi i(\ell_1x_1+\ell_2x_2)/r}|\hat f(\ell_1,\ell_2)\rangle
 \]
 using (5.70), and show that the result is $f(x_1,x_2)$.
 \end{ncexercise}
 
 \begin{solutionbox}
-Einsetzen der (5.72)-Darstellung von
-$|\hat f(\ell_1,\ell_2)\rangle$ und Summieren über
-$\ell_1,\ell_2$: Die $\ell$-Summen wirken als
-Kronecka-Deltas auf die Exponenten (geometrische Reihen
-über $\mathbb Z_r$):
-$\tfrac1r\sum_{\ell}e^{2\pi i\ell(k-k')/r}=\delta_{k,k'}$.
-Damit überleben genau die Terme mit
-$x_i$-Indizes, und es bleibt
-$|f(x_1,x_2)\rangle$ (mit
-$\ell_1/s-\ell_2\equiv0$-Randbedingung und der
-$x_1$-Substitution wie in Aufgabe 5.22; die
-Normalisierung $1/r$ kompensiert die
-$\sqrt r$-Faktoren der Fourier-Paare). Das ist die
-Fourier-Inversion: $|f\rangle$ ist die Rücktransformierte
-seiner eigenen Fourier-Transformierten.
+Insert the representation of $|\hat f(\ell_1,\ell_2)\rangle$ from Exercise
+5.22 and sum over $\ell_1,\ell_2$: the $\ell$-sums act as Kronecker deltas on
+the exponents (geometric series over $\mathbb Z_r$):
+$\tfrac1r\sum_\ell e^{2\pi i\ell(k-k')/r}=\delta_{k,k'}$. With the
+$\ell_1-s\ell_2\equiv0$ constraint and the $x_1$-substitution as in
+Exercise 5.22, exactly the terms with indices $(x_1,x_2)$ survive, and the
+$1/r$ normalization compensates the $\sqrt r$ factors of the Fourier pair:
+the result is $|f(x_1,x_2)\rangle$. This is Fourier inversion: $|f\rangle$
+is the inverse transform of its own Fourier transform.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 5.24}
@@ -636,29 +555,23 @@ $s\ell_2/r$ and $\ell_2/r$.
 \end{ncexercise}
 
 \begin{solutionbox}
-Aus den Messungen erhält man
-$\alpha\approx s\ell_2/r$ und $\beta\approx\ell_2/r$
-(je auf $t$ Bits, mit $t\ge2\lceil\log r\rceil+1$).
-Verfahren: (i) bestimme mit dem gewöhnlichen
-Kettenbruch-Algorithmus aus $\beta$ einen Bruch
-$n_2/d_2$ mit $d_2\le r$: Kandidat für
-$\ell_2/r$ (mit $\gcd(\ell_2,r)=1$-Wahrscheinlichkeit wie
-in Abschnitt 5.3.1). (ii) Ist $d_2\equiv\ell_2$ bestimmt,
-dann ist $s\equiv\alpha\cdot r/\ell_2$ (mod $r$): teile den
-Zähler des aus $\alpha$ gewonnenen Bruchs $n_1/d_1$
-(dessen Nenner ebenfalls $\ell_2$-Kandidat ist) durch
-$d_2$: $s=n_1/d_1\cdot d_2$-Rechnung -- sauber: aus
-$\alpha/\beta\approx s$ direkt der Quotient der
-Kettenbruch-Ergebnisse. Genauer: Kettenbruch auf $\alpha$
-liefert $s\ell_2/r$ als $n_1/d_1$ mit $d_1=r/\gcd$;
-verbinde beide: $s\equiv n_1\cdot d_2^{-1}\cdot$
-Korrekturen. In Wiederholungen mit verschiedenen
-$\ell_2$ (ggT-Vielfache wie bei Shor) und kgV/LCM-Kombination
-bestimmt man $s$ zuverlässig; Gesamtlaufzeit
-polylogarithmisch in $r$.
+From the measurements one obtains $\alpha\approx s\ell_2/r$ and
+$\beta\approx\ell_2/r$ (each to $t$ bits, with $t\ge2\lceil\log r\rceil+1$).
+Procedure: (i) run the ordinary continued-fractions algorithm on $\beta$ to
+obtain a fraction $n_2/d_2$ with $d_2\le r$: a candidate for $\ell_2/r$
+(with $\gcd(\ell_2,r)=1$ occurring with constant probability, as in Section
+5.3.1). (ii) Once $\ell_2/r=n_2/d_2$ is fixed, run continued fractions on
+$\alpha$ to obtain $n_1/d_1\approx s\ell_2/r$; since $s\ell_2/r$ has
+denominator dividing $r$ (in lowest terms with the same $\ell_2$ structure),
+the candidate denominator identifies $r/\gcd$ factors, and
+$s$ follows as the quotient: $s\approx\alpha/\beta=(n_1/d_1)/(n_2/d_2)$,
+checked and corrected modulo $r$ against the samples. (iii) Repeat with
+different $\ell_2$ (multiples and coprime values, combined via lcm as in
+order finding) until $s$ is uniquely determined; total runtime is
+polylogarithmic in $r$.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 5.25}
@@ -671,19 +584,16 @@ operations are required?
 \end{ncexercise}
 
 \begin{solutionbox}
-Wie Box 5.2 (modulare Exponentiation), zweimal: (i)
-berechne reversibel $b^{x_1}a^{x_2}\bmod N$ in ein
-Hilfsregister: dazu $b^{x_1}$ und $a^{x_2}$ separat per
-wiederholtem Quadrieren ($O(L)$ Quadrierungen à
-$O(L^2)$, je $O(L^3)$ pro Potenz mit $L=\lceil\log N\rceil$)
-und eine modulare Multiplikation
-($O(L^2)$) der beiden Ergebnisse; (ii) XOR des
-Hilfswerts in $|y\rangle$ (Bitweise CNOTs, $O(L)$); (iii)
-uncompute des Hilfsregisters. Elementaroperationen
-insgesamt: $O(L^3)$.
+As in Box 5.2 (modular exponentiation), twice: (i) reversibly compute
+$b^{x_1}a^{x_2}\bmod N$ into an ancilla register: compute $b^{x_1}$ and
+$a^{x_2}$ separately by repeated squaring ($O(L)$ squarings at $O(L^2)$
+each, i.e.\ $O(L^3)$ per power, with $L=\lceil\log N\rceil$), then one
+modular multiplication ($O(L^2)$) of the two results; (ii) XOR the ancilla
+value into $|y\rangle$ (bitwise CNOTs, $O(L)$); (iii) uncompute the ancilla.
+Total elementary operations: $O(L^3)$.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 5.26}
@@ -694,24 +604,18 @@ corresponding cyclic subgroup $K_{p_i}$ of $K$.
 \end{ncexercise}
 
 \begin{solutionbox}
-Zerlegung
-$G=\mathbb Z_{p_1}\times\dots\times\mathbb Z_{p_M}$
-induziert $K=K_{p_1}\times\dots\times K_{p_M}$ mit
-$K_{p_i}=K\cap\mathbb Z_{p_i}$-Komponenten (Untergruppen
-von $\mathbb Z_{p_i}$, also selbst zyklisch, erzeugt von
-$g_i^{*}$). Gleichung (5.77) besagt, dass die Phase
-$\ell'_i/p_i$ mit $k_i\in K_{p_i}$-Elementen über
-$\ell'_ik_i\equiv0$ (mod $p_i$)-artige Bedingungen
-gekoppelt ist: der gemessene Index $\ell'_i$ definiert
-einen lokalen Charakter, dessen Kern gerade ein Element
-(eine Erzeuger-Kandidat) von $K_{p_i}$ ist. Wiederholte
-Messungen von $\ell'_i$ liefern also Samples von
-$K_{p_i}$, und aus den $g_i^{*}$-Proben rekonstruiert man
-die Erzeuger aller $K_{p_i}$, deren Produkt die
-Erzeugendemenge von $K$ ist.
+The decomposition $G=\mathbb Z_{p_1}\times\dots\times\mathbb Z_{p_M}$
+induces $K=K_{p_1}\times\dots\times K_{p_M}$ with cyclic components
+$K_{p_i}$ (subgroups of cyclic groups are cyclic). Equation (5.77) states
+that the measured phase index $\ell'_i$ couples to the $K_{p_i}$-component
+via orthogonality-type conditions: the measured $\ell'_i$ defines a local
+character whose kernel contains exactly a generator candidate of
+$K_{p_i}$. Repeated measurements of $\ell'_i$ thus provide samples from
+$K_{p_i}$; from these samples one reconstructs the generator of each
+$K_{p_i}$, and the product of these generators generates $K$.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 5.27}
@@ -723,28 +627,21 @@ chapter can be used to efficiently decompose $G$ as desired.
 \end{ncexercise}
 
 \begin{solutionbox}
-Konstruktion: gegeben $G$ (durch Erzeuger und Relationen,
-bzw.\ durch seine Verknüpfungstafel implizit), wähle
-zufällige $g\in G$ und bestimme mit dem
-Ordnungs-Suche-Algorithmus (Abschnitt 5.3.1: Ordnung
-eines Elements = Periode der Funktion
-$f(k)=g^k$) die Ordnung von $g$; die Ordnungs-Suche
-selbst beruht nur auf Phasenschätzung + Kettenbrüchen und
-keiner Zerlegung von $G$. Iteriere: sammle Elemente
-$g_1,g_2,\dots$ mit Ordnungen $r_1,r_2,\dots$, bis das
-erzeugte Produkt
-$\langle g_1,\dots,g_m\rangle$ die Ordnung
-$\mathrm{lcm}/$Produkt $=|G|$ erreicht (prüfbar über
-Ordnungsbestimmung); die zyklischen Komponenten der
-$g_i$ (Zerlegung der $r_i$ in Primzahlpotenzen per
-klassischer Faktorisierung der $r_i$, die klein sind,
-bzw. über Shor selbst) geben die gesuchte
-Primzahlpotenz-Zerlegung. Da Ordnungs-Suche
-polylogarithmisch in $|G|$ effizient ist, ist die
-Gesamtzerlegung effizient.
+Construction: given $G$ (by generators and relations, or implicitly by its
+multiplication table), pick random $g\in G$ and determine the order of $g$
+with the order-finding algorithm (Section 5.3.1: the order of an element is
+the period of the function $f(k)=g^k$); order finding itself relies only on
+phase estimation and continued fractions, not on any decomposition of $G$.
+Iterate: collect elements $g_1,g_2,\dots$ with orders $r_1,r_2,\dots$ until
+the generated subgroup $\langle g_1,\dots,g_m\rangle$ has order $|G|$
+(checkable by order determination); the cyclic components of the $g_i$
+(splitting the $r_i$ into prime powers by classical factorization of the
+$r_i$, which are small, or via Shor's algorithm itself) yield the desired
+prime-power decomposition. Since order finding is efficient
+(polylogarithmic in $|G|$), the overall decomposition is efficient.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 5.28}
@@ -754,33 +651,26 @@ estimates, for finite Abelian groups.
 \end{ncexercise}
 
 \begin{solutionbox}
-Eingabe: Blackbox
-$U|g\rangle|h\rangle=|g\rangle|h\oplus f(g)\rangle$, $G$
-endlich abelsch, $|G|=2^n$ (nach Pad-ierung);
-$f$ konstant auf Nebenklassen von $K$, verschieden pro
-Nebenklasse. Algorithmus: (1) Hadamards (allgemeine
-Fourier-Präparation über $G$):
-$\tfrac1{\sqrt{|G|}}\sum_g|g\rangle|0\rangle$; (2) $U$:
-$\tfrac1{\sqrt{|G|}}\sum_g|g\rangle|f(g)\rangle$; (3)
-messe/ignoriere das zweite Register, schreibe $|f(g)\rangle$
-in die Fourier-Basis (5.75); (4) inverse QFT über $G$ auf
-Register 1 und Messung: Ergebnis $\ell$ gleichverteilt
-über die zu $K$ orthogonalen Charaktere; (5) wiederhole
-$O(\log|G|)$-mal: die $\ell$-Samples spannen
-$K^\perp$ auf; klassische lineare Algebra mod den
-$p_i$ liefert Erzeuger von $K$. Laufzeit:
-poly$(\log|G|)$ plus eine Blackbox-Nutzung pro
-Wiederholung; Erfolgswahrscheinlichkeit: konstant pro
-Sample (Vereinfachung durch Primzahlpotenz-Zerlegung, vgl.\
-Aufgaben 5.26/5.27), nach $O(\log|G|)$ Wiederholungen
-Gesamterfolg mit Wahrscheinlichkeit
-$\ge1-1/\mathrm{poly}(|G|)$ (Union bound über die
-Erzeuger-Aufspannung; Details analog zu
-Abschnitt 5.3.1, Kettenbruch durch direkte
-Phasenschätzung ersetzt).
+Input: a black box $U|g\rangle|h\rangle=|g\rangle|h\oplus f(g)\rangle$,
+$G$ finite Abelian, $|G|=2^n$ (after padding); $f$ constant on cosets of
+$K$, distinct on different cosets. Algorithm: (1) Fourier preparation over
+$G$ (Hadamards in the Boolean case):
+$\tfrac1{\sqrt{|G|}}\sum_g|g\rangle|0\rangle$; (2) apply $U$:
+$\tfrac1{\sqrt{|G|}}\sum_g|g\rangle|f(g)\rangle$; (3) measure (or discard)
+the second register, fixing a coset; (4) apply the inverse QFT over $G$ to
+register 1 and measure: the outcome $\ell$ is uniformly distributed over
+the characters orthogonal to $K$; (5) repeat $O(\log|G|)$ times: the
+$\ell$-samples span $K^\perp$; classical linear algebra over the prime
+components yields generators of $K$. Runtime: poly$(\log|G|)$ plus one
+black-box call per repetition; success probability: constant per sample
+(via the prime-power decomposition, cf.\ Exercises 5.26/5.27); after
+$O(\log|G|)$ repetitions the overall success probability is
+$\ge1-1/\mathrm{poly}(|G|)$ (union bound over the generator span; details
+analogous to Section 5.3.1, with continued fractions replaced by direct
+phase estimation).
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 5.29}
@@ -789,26 +679,20 @@ Figure 5.5, using the framework of the hidden subgroup problem.
 \end{ncexercise}
 
 \begin{solutionbox}
-Deutsch ($f:\{0,1\}\to\{0,1\}$, konstant oder balanciert):
-$G=\mathbb Z_2$, versteckte Untergruppe $K=\{0\}$
-(konstant) oder $K=\mathbb Z_2$ (balanciert):
-Die HSP-Schaltung: Hadamard auf dem Eingabe-Qubit,
-Oracle $U_f$, Hadamard, Messung: $f$ konstant $\Leftrightarrow$
-die Messverteilung ist auf einem Wert konzentriert
-($K=\mathbb Z_2$-Fall: Interferenz löscht die
-Unterscheidbarkeit). Simon: $G=\mathbb Z_2^n$,
-$f(x\oplus s)=f(x)$: $K=\{0,s\}$. HSP-Schaltung:
-Hadamard auf $n$ Qubits, Oracle, Messung des zweiten
-Registers (Nebenklasse fixieren), Hadamard, Messung:
-Ergebnis $y$ mit $y\cdot s=0$; $n-1$ unabhängige
-Samples $y_1,\dots$ lösen das lineare System klassisch
-und geben $s$. Beide sind Spezialfälle des
-abelschen HSP mit $G=\mathbb Z_2^k$-Gruppen; die
-QFT über $\mathbb Z_2^k$ ist gerade die
-Hadamard-Transformation.
+Deutsch ($f:\{0,1\}\to\{0,1\}$, constant or balanced): $G=\mathbb Z_2$,
+hidden subgroup $K=\{0\}$ (constant) or $K=\mathbb Z_2$ (balanced). The HSP
+circuit: Hadamard on the input qubit, oracle $U_f$, Hadamard, measurement:
+$f$ is constant if and only if the measurement distribution is concentrated
+on one value (in the balanced case interference removes the ambiguity).
+Simon: $G=\mathbb Z_2^n$, $f(x\oplus s)=f(x)$: $K=\{0,s\}$. HSP circuit:
+Hadamards on $n$ qubits, oracle, measurement of the second register (fixing
+a coset), Hadamards, measurement: the outcome $y$ satisfies $y\cdot s=0$;
+$n-1$ independent samples solve the classical linear system and give $s$.
+Both are special cases of the Abelian HSP with $G=\mathbb Z_2^k$; the QFT
+over $\mathbb Z_2^k$ is exactly the Hadamard transform.
 \end{solutionbox}
 
-
+\bigskip
 
 \newpage
 \clearpage
@@ -824,33 +708,23 @@ where $p$ is prime.
 \end{ncproblem}
 
 \begin{solutionbox}
-Für Primzahl-Dimension $p$ ist keine Zweierpotenz-Zerlegung
-in Qubits direkt möglich; kodiere
-$\mathbb Z_p\subset\{0,1\}^m$ mit $m=\lceil\log_2p\rceil$
-($2^m\ge p$ Zustände; die überzähligen Basiszustände
-nutzt man als „Verschnitt" mit Amplitude 0). Idee
-(Kitaev/Coppersmith-Varianten): implementiere
-$F_p$ als Unitäre auf dem
-$m$-Qubit-Raum, die auf dem Unterraum
-$\mathrm{span}\{|0\rangle,\dots,|p-1\rangle\}$ mit $F_p$
-wirkt: Zerlegung in Zweistufen-Unitäre (Abschnitt 4.5.2):
-die diskrete Fourier-Matrix ist Produkt von
-$O(p^2)$ Zweistufen-Matrizen, jede realisierbar mit
-$O(1)$ kontrollierten Rotationen (über die
-$O(p)$ Basiszustände hinaus Diagonalbehandlung);
-insgesamt poly$(\log p)$? Für die Vollständigkeit: da
-$2^m<2p$, sind $O(p^2)$ Zweistufen-Gatter nötig --
-polynomiell in $p$, exponentiell in $\log p$; effiziente
-$p$-primale QFT-Netzwerke existieren (Coppersmith), mit
-grob $O(m2^m)$ Gattern, wobei überzählige Indizes
-ausgeschlossen werden. Kern: Sequenz von
-kontrollierten $R_k$-artigen Phasen
-$e^{2\pi i/2^k}$-Ersatz durch direkte Rotationen um
-$2\pi/p$-Vielfache plus Additions-Schaltungen für
-Index-Arithmetik mod $p$.
+For prime dimension $p$ there is no direct binary-product decomposition;
+encode $\mathbb Z_p\subset\{0,1\}^m$ with $m=\lceil\log_2p\rceil$
+($2^m\ge p$ states; the surplus basis states are used as padding with
+amplitude 0). Idea (Kitaev/Coppersmith-type variants): implement $F_p$ as a
+unitary on the $m$-qubit space that acts as $F_p$ on the subspace
+$\mathrm{span}\{|0\rangle,\dots,|p-1\rangle\}$: decompose the discrete
+Fourier matrix into two-level unitaries (Section 4.5.2): $F_p$ is a product
+of $O(p^2)$ two-level matrices, each realizable with $O(1)$ controlled
+rotations; this is polynomial in $p$ but exponential in $\log p$. Efficient
+prime-dimensional QFT networks exist (Coppersmith), with roughly
+$O(m2^m)$ gates, excluding surplus indices. Core idea: a sequence of
+controlled phase rotations by multiples of $2\pi/p$ (replacing the
+$e^{2\pi i/2^k}$ phases) plus addition circuits for index arithmetic mod
+$p$.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \clearpage
@@ -864,27 +738,21 @@ discussion of Section 4.4 useful.
 \end{ncproblem}
 
 \begin{solutionbox}
-Griffiths-Niu: Wende das Prinzip des aufgeschobenen
-Messens (Abschnitt 4.4) an: in der
-QFT-Schaltung wirkt jedes kontrollierte
-$R_k$-Gatter mit Kontrolle $q_j$ und Ziel $q_i$ nur dann,
-wenn $q_j=1$. Misst man die Qubits in der Reihenfolge,
-in der sie nur noch als Kontrolle dienen (von der letzten
-Kontrolle an rückwärts), sofort nach ihrem letzten
-Auftreten als Ziel, so kann die klassische Messinformation
-($j=0/1$) die kontrollierte Phase ersetzen: nach der
-Messung von $q_j$ ist bekannt, ob die Phase
-$e^{2\pi i/2^k}$ angewendet werden muss, und man wendet
-sie (bedingt auf dem klassischen Bit) direkt als
-Ein-Qubit-Phasengatter auf $q_i$ an. So entfallen alle
-Zwei-Qubit-Gatter: Nur Ein-Qubit-Gatter und
-Zwischenmessungen mit klassischer Steuerung bleiben
-(mesure-then-phase). Die Statistik ist identisch zur
-QFT+Messung, da die Phasen nur von den (dephasierten)
-Messwerten abhängen.
+Griffiths--Niu: apply the principle of deferred measurement (Section 4.4).
+In the QFT circuit each controlled $R_k$ gate with control $q_j$ and target
+$q_i$ acts only when $q_j=1$. If one measures the qubits in the order in
+which they serve only as controls (from the last control backwards),
+immediately after their last appearance as target, the classical measurement
+information ($0/1$) can replace the controlled phase: once $q_j$ has been
+measured it is known whether the phase $e^{2\pi i/2^k}$ must be applied, and
+it is applied (conditioned on the classical bit) directly as a one-qubit
+phase gate on $q_i$. This removes all two-qubit gates: only one-qubit gates
+and intermediate measurements with classical feedback remain
+(measure-then-phase). The statistics are identical to QFT + measurement,
+since the phases depend only on the (dephased) measured values.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \clearpage
@@ -903,30 +771,23 @@ estimation algorithm.
 \end{ncproblem}
 
 \begin{solutionbox}
-Hadamard-Test: nach controlled-$U$ ist der Ancilla in
-$\tfrac1{\sqrt2}(|0\rangle+e^{2\pi i\varphi}|1\rangle)$;
-nach dem zweiten Hadamard misst man 0 mit Wahrscheinlichkeit
-$p_0=\tfrac12(1+\cos2\pi\varphi)=\cos^2(\pi\varphi)$. Mit
-$U\to U^k$ wird die Phase $k\varphi$:
-$p_0(k)=\cos^2(\pi k\varphi)$. Binärsuche nach den Bits
-von $\varphi$: mit $k=2^j$ misst man das $j$-te Bit
-(indem man den arccos der Wahrscheinlichkeitsschätzung
-aus vielen Wiederholungen bei unterschiedlichen $k$
-kombiniert); genauer: wähle sukzessive
-$k=2^j$ und vergleiche $p_0$ gegen Schwellen, oder
-nutze adaptives $k=k_0+2^j$-Verfahren (Kitaev), das pro
-Wiederholung eine konstante Anzahl von Messungen
-benötigt, um ein Bit mit Fehlerwahrscheinlichkeit
-$\le\epsilon$ zu bestimmen (Wiederholungen:
-$O(\log1/\epsilon)$ pro Bit wegen der Bernoulli-
-Schätzung von $p_0$); $|u\rangle$ bleibt unbeeinflusst
-(Phasenkickback), also wiederverwendbar. Insgesamt
-$O(n\log1/\epsilon)$ Blackbox-Nutzungen für $n$ Bits
-von $\varphi$ -- alternative Phasenschätzung ohne
+Hadamard test: after controlled-$U$ the ancilla is in
+$\tfrac1{\sqrt2}(|0\rangle+e^{2\pi i\varphi}|1\rangle)$; after the second
+Hadamard one measures 0 with probability
+$p_0=\tfrac12(1+\cos2\pi\varphi)=\cos^2(\pi\varphi)$. With $U\to U^k$ the
+phase becomes $k\varphi$: $p_0(k)=\cos^2(\pi k\varphi)$. Binary search for
+the bits of $\varphi$: choosing $k=2^j$ probes the $j$-th bit (combining
+the probability estimates from many repetitions at different $k$); more
+precisely, an adaptive procedure (Kitaev) with $k=k_0+2^j$ needs only a
+constant number of measurements per round to determine one bit with error
+probability $\le\epsilon$ (Bernoulli estimation of $p_0$ requires
+$O(\log1/\epsilon)$ repetitions per bit); $|u\rangle$ is unaffected (phase
+kickback), so it is reusable. Overall $O(n\log1/\epsilon)$ black-box calls
+for $n$ bits of $\varphi$ -- an alternative phase estimation without an
 inverse QFT.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \clearpage
@@ -937,25 +798,19 @@ can be achieved.
 \end{ncproblem}
 
 \begin{solutionbox}
-Der $O(L^3)$-Grenzwert stammt aus der naiven Schul-Multiplikation
-($O(L^2)$ pro Multiplikation, $O(L)$ davon). Der Engpass
-ist die modulare Exponentiation: sie benötigt
-$O(L)$ modulare Multiplikationen von $L$-Bit-Zahlen.
-Ersetze die Multiplikation durch schnellere
-Verfahren: Schönhage-Strassen multipliziert
-$L$-Bit-Zahlen in
-$O(L\log L\log\log L)$ Operationen. Damit kostet jede
-der $O(L)$ modularen Multiplikationen (inkl. mod-$N$-
-Reduktion, ebenfalls per schneller Multiplikation und
-Division) $O(L\log L\log\log L)$, insgesamt
-$O(L^2\log L\log\log L)$; die restlichen Teile
-(QFT mit $O(L^2)$, Kettenbrüche $O(L^3)$? Kettenbrüche
-sind klassisch $O(L^2)$ mit schnellen Divisionen bzw.\
-$O(L^3)$ naiv -- dominant bleibt die Exponentiation).
-Damit ist die Schranke bewiesen.
+The $O(L^3)$ bound comes from naive schoolbook multiplication ($O(L^2)$ per
+multiplication, $O(L)$ of them). The bottleneck is modular exponentiation:
+it needs $O(L)$ modular multiplications of $L$-bit numbers. Replace
+multiplication by faster methods: Schonhage--Strassen multiplies $L$-bit
+numbers in $O(L\log L\log\log L)$ operations. Then each of the $O(L)$
+modular multiplications (including the mod-$N$ reduction, likewise by fast
+multiplication and division) costs $O(L\log L\log\log L)$, giving
+$O(L^2\log L\log\log L)$ overall; the remaining parts (QFT $O(L^2)$,
+continued fractions $O(L^2)$ with fast division) are dominated by the
+exponentiation. This proves the bound.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \clearpage
@@ -979,32 +834,22 @@ final state.
 \end{ncproblem}
 
 \begin{solutionbox}
-Beweisskizze (Ettinger-Høyer-Knill): Nach Messung der
-$f$-Register ist das $g$-Register im Zustand der
-Nebenklassen-Superposition
-$|g_1K,\dots,g_mK\rangle$-artig (uniform über
-$K^m$ innerhalb der gemessenen Nebenklassen). Zwei
-verschiedene Kandidaten-Untergruppen
-$K\ne K'$ führen zu Zuständen mit
-Überlappung: $\langle\psi_{K'}|\psi_K\rangle$ kann man
-über die Wahrscheinlichkeit abschätzen, dass $m$
-gleichmäßige $K$-Proben auch mit $K'$ konsistent sind;
-Union bound über die
-$\le|G|^{\log|G|}$-Anzahl möglicher Untergruppen: das
-Skalarprodukt-Dekay ist exponentiell in $m$, und mit
-$m=4\log|G|+2$ (Basis-2-Logarithmus) überlebt die
-Fehlidentifikationswahrscheinlichkeit die
-$1/|G|$-Schranke: die Zustände für verschiedene $K$ sind
-fast orthogonal, und eine Projektion auf den
-richtigen Kandidaten identifiziert $K$ mit
-Wahrscheinlichkeit $\ge1-1/|G|$. Das offene Problem:
-die distinguiende Messung selbst (POVM) könnte
-poly$(|G|)$-teuer sein; die bekannte Lücke ist
-Query-effizient ($O(\log|G|)$ Oracle-Aufrufen) aber nicht
-nachweisbar zeit-effizient.
+Proof sketch (Ettinger--Hoyer--Knill): after measuring the $f$-registers,
+the $g$-register is in a coset-type superposition (uniform over $K^m$ within
+the measured cosets). Two different candidate subgroups $K\ne K'$ lead to
+states whose overlap $\langle\psi_{K'}|\psi_K\rangle$ can be bounded via the
+probability that $m$ uniform $K$-samples are also consistent with $K'$; a
+union bound over the candidate subgroups shows that the overlap decays
+exponentially in $m$, and with $m=4\log|G|+2$ (logarithm base 2) the
+misidentification probability falls below the $1/|G|$ bound: the states for
+different $K$ are nearly orthogonal, and a projection onto the correct
+candidate identifies $K$ with probability $\ge1-1/|G|$. The open problem:
+the distinguishing measurement itself (the POVM) may cost
+poly$(|G|)$; the known gap is that the procedure is query-efficient
+($O(\log|G|)$ oracle calls) but not provably time-efficient.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \clearpage
@@ -1018,29 +863,21 @@ can be added easily this way, and how many operations are required?
 \end{ncproblem}
 
 \begin{solutionbox}
-Addition in der Fourier-Domäne: die QFT wandelt
-Addition in Phasenverschiebung:
-$F|x+y\rangle$ entspricht
-$\sum_k e^{2\pi ik(x+y)/2^n}|k\rangle$: im
-Fourier-Bild wird $x\mapsto x+y$ zu
-$|k\rangle\mapsto e^{2\pi iky/2^n}|k\rangle$ pro
-Basiszustand -- also Diagonalgatter! In der
-Produktbasis der QFT bedeutet das pro Qubit $\ell$
-(nach dem SWAP-Relabeling) ein Ein-Qubit-Phasengatter
-$R$-artig mit Winkeln, die aus den Bits von $y$
-folgen: für $y=1$ exakt
-$|{\cdot}\rangle\mapsto e^{2\pi i/2^{n-\ell}}$-Phasen
-(bis auf das globale Vorzeichen). Schaltung:
-$F$ ($\Theta(n^2)$ Gatter), $n$ Ein-Qubit-Phasen
-(bestimmt durch die Binärdarstellung von $y$),
-$F^\dagger$ ($\Theta(n^2)$): insgesamt
-$\Theta(n^2)$. Werte von $y$: alle Konstanten mit
-bekannter Binärdarstellung sind so addierbar
-($y$ in die Phasenwinkel kodiert); insbesondere
-$y=1$ oder beliebige feste $y<2^n$; für mod-$2^n$
-automatisch korrekt (Phase $e^{2\pi ik\cdot2^n/2^n}=1$).
+Addition in the Fourier domain: the QFT turns addition into a phase shift:
+$F|x+y\rangle$ corresponds to $\sum_ke^{2\pi ik(x+y)/2^n}|k\rangle$: in the
+Fourier picture, $x\mapsto x+y$ becomes $|k\rangle\mapsto
+e^{2\pi iky/2^n}|k\rangle$ per basis state -- a diagonal gate! In the product
+basis of the QFT this means, per qubit $\ell$ (after the SWAP relabeling), a
+one-qubit phase gate with angles determined by the bits of $y$: for $y=1$
+exactly the phases $e^{2\pi i/2^{n-\ell}}$ (up to global sign). Circuit: $F$
+($\Theta(n^2)$ gates), $n$ one-qubit phase gates (determined by the binary
+representation of $y$), $F^\dagger$ ($\Theta(n^2)$): in total
+$\Theta(n^2)$. Values of $y$: every constant with known binary
+representation can be added this way ($y$ is encoded in the phase angles);
+in particular $y=1$ or any fixed $y<2^n$; correctness mod $2^n$ is automatic
+(the phase $e^{2\pi ik\cdot2^n/2^n}=1$).
 \end{solutionbox}
 
-
+\bigskip
 
 \end{document}

@@ -1,4 +1,3 @@
-
 % ============================================================
 % Quantum Computation and Quantum Information (Nielsen & Chuang)
 % Chapter 1: Introduction and Overview -- Exercises
@@ -6,7 +5,6 @@
 % Structure per problem:
 %   1. Problem statement (verbatim from the book)
 %   2. Sample solution / proof sketch
-%   3. "Deine Bearbeitung" heading (own work on a separate sheet)
 % ============================================================
 \documentclass[11pt,a4paper]{article}
 
@@ -23,7 +21,7 @@
 % ------------------------------------------------------------
 \newtcolorbox{problembox}{colback=gray!8,colframe=gray!50,title={}}
 \newtcolorbox{solutionbox}{colback=green!6,colframe=green!45!black,
-  title={Musterlösung / Beweisskizze}}
+  title={Sample solution / proof sketch}}
 
 \newcounter{chapter}
 \setcounter{chapter}{1}
@@ -37,8 +35,8 @@
 }{\end{problembox}}
 
 \title{Quantum Computation and Quantum Information\\
-\large Nielsen \& Chuang -- Kapitel 1: Introduction and Overview\\
-Exercises with Workspace and Sample Solutions}
+\large Nielsen \& Chuang -- Chapter 1: Introduction and Overview\\
+Exercises with Sample Solutions}
 \author{}
 \date{}
 
@@ -58,19 +56,19 @@ algorithm for this problem?
 \end{ncproblem}
 
 \begin{solutionbox}
-Beste klassische Strategie: $k$ zufällige Eingaben testen. Erhält man zwei
-verschiedene Ausgaben, ist $f$ sicher balanciert (Fehler 0). Sind alle $k$
-Ausgaben gleich, tippe auf \emph{konstant}: richtig mit Wahrscheinlichkeit
-$1-2^{-k+1}$ im Balanciert-Fall (Wahrscheinlichkeit, dass $k$ zufällige
-Eingaben nur aus einer der beiden Hälften stammen: $2\cdot2^{-k}$), sicher
-richtig im Konstant-Fall. Für Fehlerwahrscheinlichkeit $\le\epsilon$ genügen
-also $k\ge1+\log_2(1/\epsilon)$ Abfragen: $\Theta(\log(1/\epsilon))$
-viele Queries. Der Punkt des Buches: mit Fehlertoleranz wird der
-Unterschied zum Quantenalgorithmus quantitativ
-($1$ vs.\ $k$ Queries), nicht mehr qualitativ.
+Best classical strategy: test $k$ random inputs. If two different outputs
+are observed, $f$ is certainly balanced (error 0). If all $k$ outputs
+coincide, guess \emph{constant}: correct with probability
+$1-2^{-k+1}$ in the balanced case (probability that $k$ random inputs all
+come from one of the two halves: $2\cdot2^{-k}$), and certainly correct in
+the constant case. For error probability $\le\epsilon$ it therefore
+suffices to take $k\ge1+\log_2(1/\epsilon)$ queries, i.e.\
+$\Theta(\log(1/\epsilon))$ many queries. The point of the book: with
+error tolerance the gap to the quantum algorithm becomes merely
+quantitative ($1$ vs.\ $k$ queries), no longer qualitative.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 % Exercise 1.2
@@ -86,29 +84,28 @@ quantum states.
 \end{ncproblem}
 
 \begin{solutionbox}
-Identifizieren $\Rightarrow$ Klonen: Habe ein Messgerät $D$, das
-$|\psi\rangle$ von $|\varphi\rangle$ sicher unterscheidet. Zum Klonen von
-$|\chi\rangle\in\{|\psi\rangle,|\varphi\rangle\}$: (1) messe mit $D$;
-(2) kenne nun den Zustand namentlich; (3) bereite auf einem zweiten System
-denselben Zustand deterministisch (das ist für \emph{bekannte} Zustände
-möglich). Ergebnis: $|\chi\rangle|\chi\rangle$ -- ein Kloner, im
-Widerspruch zum No-Cloning-Theorem, das genau dieses für
-nichtorthogonale Zustände verbietet. Klonen $\Rightarrow$
-Identifizieren: Habe einen Kloner $C$ mit
-$C|\chi\rangle|0\rangle=|\chi\rangle|\chi\rangle$. Wende $C$ mehrfach
-kaskadiert an (jede Runde verdoppelt die Kopien): $2^m$ Kopien von
-$|\chi\rangle$. Mit vielen Kopien lässt sich jede nichtorthogonale
-Paarung statistisch unterscheiden: miss z.\,B. in der Basis, in der
-$|\psi\rangle$ ein Basiszustand ist; bei Eingabe $|\psi\rangle$ fallen alle
-Ergebnisse gleich aus, bei $|\varphi\rangle$ (nicht orthogonal, also
-kein Basiszustand) mit von 0 verschiedener Wahrscheinlichkeit auch das
-andere Ergebnis -- bei hinreichend vielen Kopien mit beliebiger
-Sicherheit unterscheidbar. Beide Richtungen zusammen zeigen:
-No-Cloning und Nicht-Unterscheidbarkeit nichtorthogonaler
-Zustände sind äquivalent.
+Identification $\Rightarrow$ cloning: suppose there is a measurement
+device $D$ that reliably distinguishes $|\psi\rangle$ from
+$|\varphi\rangle$. To clone $|\chi\rangle\in\{|\psi\rangle,|\varphi\rangle\}$:
+(1) measure with $D$; (2) the state is now known by name; (3) prepare that
+same state deterministically on a second system (which is possible for
+\emph{known} states). The result is $|\chi\rangle|\chi\rangle$ -- a cloner,
+in contradiction to the no-cloning theorem, which forbids exactly this for
+non-orthogonal states.
+Cloning $\Rightarrow$ identification: suppose a cloner $C$ with
+$C|\chi\rangle|0\rangle=|\chi\rangle|\chi\rangle$ exists. Apply $C$
+cascaded several times (each round doubles the number of copies):
+$2^m$ copies of $|\chi\rangle$. With many copies any non-orthogonal pair
+can be distinguished statistically: measure, for instance, in the basis in
+which $|\psi\rangle$ is a basis vector; if the input was $|\psi\rangle$ all
+outcomes coincide, whereas for $|\varphi\rangle$ (not orthogonal, hence
+not a basis vector) the other outcome occurs with non-zero probability --
+so with sufficiently many copies the two can be distinguished with
+arbitrary confidence. Both directions together show: no-cloning and
+non-distinguishability of non-orthogonal states are equivalent.
 \end{solutionbox}
 
-
+\bigskip
 
 \clearpage
 \section{Chapter Problems}
@@ -126,39 +123,37 @@ for this question.)}
 \end{ncproblem}
 
 \begin{solutionbox}
-\textbf{Skizze einer möglichen Lösung.} Es existiert keine \emph{richtige}
-Lösung; bewertet werden Aufbau, Sachhalt und Ausgewogenheit. Ein
-tragfähiges Gespräch sollte die folgenden Punkte berühren:
+\textbf{Sketch of a possible solution.} There is no \emph{correct} answer;
+what counts is structure, substance, and balance. A sound conversation
+should touch on the following points:
 \begin{itemize}
-  \item \emph{Skalierung:} Gates vertritt die Ingenieursperspektive --
-        exponentielles Wachstum der Chipdichte (Mooresches Gesetz),
-        Wirtschaftlichkeit, Software als Treiber. Feynman vertritt die
-        Physikperspektive: jede physikalische Rechenmaschine unterliegt
-        fundamentalen Grenzen (Energieverbrauch, Rauschen,
-        Atomgröße der Bauelemente).
-  \item \emph{Irreversibilität:} Feynman kann das Landauer-Prinzip
-        (Löschen eines Bits kostet $kT\ln 2$) und Bennetts Resultat
-        einbringen, dass jede Berechnung im Prinzip reversibel sein
-        kann -- die Brücke zur Quantenmechanik, deren Dynamik
-        unitär und damit reversibel ist.
-  \item \emph{Quantenparallelität vs.\ Messung:} Gates kann skeptisch
-        fragen, warum Superposition nützlich sein soll, wenn die
-        Messung nur ein Ergebnis liefert; Feynman antwortet mit
-        Interferenz (vgl.\ Deutsch--Jozsa, Kapitel~1.4 des Buches).
-  \item \emph{Fehlertoleranz:} Beide können sich einig sein, dass ohne
-        Quantenfehlerkorrektur (Kapitel~10) keine praktische Maschine
-        entstehen wird -- eine im Jahr 2000 offene, heute etablierte
-        Frage (Schwellwertsatz).
-  \item \emph{Realismus heute:} Dekohärenzzeiten, Ionennischen,
-        supraleitende Qubits als konkrete Umsetzungen (Kapitel~7).
+  \item \emph{Scaling:} Gates takes the engineering perspective --
+        exponential growth of chip density (Moore's law), economics,
+        software as the driving force. Feynman takes the physics
+        perspective: every physical computing machine is subject to
+        fundamental limits (energy consumption, noise, atomic size of
+        the devices).
+  \item \emph{Irreversibility:} Feynman can bring in the Landauer
+        principle (erasing one bit costs $kT\ln 2$) and Bennett's result
+        that any computation can in principle be made reversible -- the
+        bridge to quantum mechanics, whose dynamics is unitary and
+        therefore reversible.
+  \item \emph{Quantum parallelism vs.\ measurement:} Gates may ask
+        skeptically why superposition should be useful when the
+        measurement yields only a single outcome; Feynman answers with
+        interference (cf.\ Deutsch--Jozsa, Section~1.4 of the book).
+  \item \emph{Fault tolerance:} both can agree that without quantum error
+        correction (Chapter~10) no practical machine will be built -- a
+        question open in 2000 and settled today (threshold theorem).
+  \item \emph{Present-day realism:} decoherence times, ion traps, and
+        superconducting qubits as concrete implementations (Chapter~7).
 \end{itemize}
-Eine gute Arbeit führt diese Fäden zu einer These zusammen, etwa:
-klassische Skalierung stößt an physikalische Grenzen; Quanten
-informationstheorie zeigt, welche Ressourcen jenseits dieser Grenzen
-noch nutzbar sind.
+A good essay weaves these threads into a thesis, for example: classical
+scaling runs into physical limits; quantum information theory shows which
+resources remain usable beyond those limits.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 % Problem 1.2
@@ -173,32 +168,31 @@ rest of the book before attempting this question.)}
 \end{ncproblem}
 
 \begin{solutionbox}
-\textbf{Skizze einer möglichen Lösung.} Auch hier ist die Bewertung
-argumentativ. Starke Kandidaten mit je vertretbarer Begründung:
+\textbf{Sketch of a possible solution.} Again the assessment is
+argumentative. Strong candidates, each with a defensible justification:
 \begin{itemize}
-  \item \emph{Shors Faktorisierungsalgorithmus (1994):} exponentialle
-        Beschleunigung für ein praxisrelevantes Problem; zeigte
-        erstmals das disruptive Potenzial (Kryptographie-Risiko)
-        und die mathematische Tiefe (QFT, Phasenschätzung,
-        Kapitel~5).
-  \item \emph{Quantenfehlerkorrektur (Shor 1995, Steane 1996):} widerlegte
-        die Intuition, dass Messen und Kopieren quantale Information
-        zerstört; Syndrom-Messung und diskrete Fehler machen
-        fehlertolerantes Rechnen möglich -- die eigentliche
-        Voraussetzung jeder Technologie (Kapitel~10).
-  \item \emph{No-Cloning-Theorem (Wootters--Zurek 1982):} das
-        \emph{einfachste} und folgenreichste Resultat; begründet
-        Quantenkryptographie (QKD) und strukturiert die gesamte
-        Quanteninformationstheorie (Kapitel~1.6, 12).
+  \item \emph{Shor's factoring algorithm (1994):} exponential
+        speed-up for a practically relevant problem; first evidence of
+        the disruptive potential (cryptography risk) and of the
+        mathematical depth (QFT, phase estimation, Chapter~5).
+  \item \emph{Quantum error correction (Shor 1995, Steane 1996):}
+        refuted the intuition that measuring and copying destroys
+        quantum information; syndrome measurement and discrete errors
+        make fault-tolerant computation possible -- the true prerequisite
+        of any technology (Chapter~10).
+  \item \emph{No-cloning theorem (Wootters--Zurek 1982):} the
+        \emph{simplest} and most consequential result; it grounds quantum
+        cryptography (QKD) and structures all of quantum information
+        theory (Chapters~1.6, 12).
 \end{itemize}
-Ein überzeugendes Essay definiert zuerst das Kriterium \emph{signifikant}
-(z. B.\ konzeptuelle vs.\ praktische Folgen), wählt dann eine Entdeckung,
-erklärt sie laienverständlich mit Analogie statt Formeln, und diskutiert
-konkurrierende Kandidaten fair. Die Einbettung in den historischen
-Bogen (Bohm--Aharonov 1957, Feynman 1982, Deutsch 1985, Shor 1994)
-zeigt Sachkenntnis.
+A convincing essay first defines the criterion \emph{significant}
+(e.g.\ conceptual vs.\ practical consequences), then chooses one discovery,
+explains it for lay readers using analogy rather than formulas, and
+discusses competing candidates fairly. Embedding the discovery in the
+historical arc (Bohm--Aharonov 1957, Feynman 1982, Deutsch 1985, Shor
+1994) demonstrates command of the subject.
 \end{solutionbox}
 
-
+\bigskip
 
 \end{document}

@@ -1,4 +1,3 @@
-
 % ============================================================
 % Quantum Computation and Quantum Information (Nielsen & Chuang)
 % Chapter 3: Introduction to Computer Science -- Exercises
@@ -6,7 +5,6 @@
 % Structure per exercise:
 %   1. Exercise statement (verbatim from the book)
 %   2. Sample solution / proof sketch
-%   3. "Deine Bearbeitung" heading (own work on a separate sheet)
 % ============================================================
 \documentclass[11pt,a4paper]{article}
 
@@ -20,7 +18,7 @@
 
 \newtcolorbox{problembox}{colback=gray!8,colframe=gray!50,title={}}
 \newtcolorbox{solutionbox}{colback=green!6,colframe=green!45!black,
-  title={Musterlösung / Beweisskizze}}
+  title={Sample solution / proof sketch}}
 
 \newenvironment{ncexercise}[1]{%
   \begin{problembox}\textbf{#1}\itshape
@@ -31,8 +29,8 @@
 }{\end{problembox}}
 
 \title{Quantum Computation and Quantum Information\\
-\large Nielsen \& Chuang -- Kapitel 3: Introduction to Computer Science\\
-Exercises with Workspace and Sample Solutions}
+\large Nielsen \& Chuang -- Chapter 3: Introduction to Computer Science\\
+Exercises with Sample Solutions}
 \author{}
 \date{}
 
@@ -48,20 +46,19 @@ computable by a Turing machine?
 \end{ncexercise}
 
 \begin{solutionbox}
-Diskussionsfrage ohne scharfe Antwort. Kernargument: nach der Church-Turing-
-These (starke Form, Abschnitt 3.2.2) ist jede physikalisch realisierbare
-Prozedur durch eine Turingmaschine simulierbar; ein Prozess, der eine
-nicht Turing-berechenbare Funktion berechnet, müsste also die Physik
-selbst erweitern (z.\,B.\ ideale Analogrechner mit unendlicher Präzision,
-Orakel). Erkennen könnte man es nur indirekt: durch wiederholte Beobachtung
-einer Eingabe-Ausgabe-Relation, die mit jeder berechenbaren Hypothese
-unvereinbar ist (der Nachweis ist prinzipiell unmöglich zu führen, da
-endlich viele Daten immer durch eine berechenbare Funktion erklärbar
-sind). Praktisch verlangt die Frage nach einer neuen Physik, nicht nach
-einem besseren Experiment.
+A discussion question without a sharp answer. Core argument: by the
+(strong form of the) Church-Turing thesis (Section 3.2.2) every physically
+realizable procedure can be simulated by a Turing machine; a process
+computing a function that is not Turing-computable would therefore have to
+extend physics itself (e.g.\ idealized analog computers with infinite
+precision, oracles). One could only recognize it indirectly: through
+repeated observation of an input-output relation incompatible with every
+computable hypothesis (a rigorous proof is impossible in principle, since
+finitely many data can always be explained by some computable function).
+In practice the question asks for new physics, not for a better experiment.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.2: (Turing numbers)}
@@ -73,19 +70,18 @@ factorization.)
 \end{ncexercise}
 
 \begin{solutionbox}
-Kodiere die Maschine als endliche Symbolkette: Zustandsmenge, Alphabet und
-Programmzeilen als $q_i \to (a, q_j, s, d)$-Tupel, alles über einem
-festen Alphabet, etwa $\{0,1\}$. Jede solche Zeichenkette ist eine Binärzahl;
-die Maschine wird also injektiv auf $\mathbb{N}$ abgebildet. Umgekehrt
-dekodiert jede Zahl (falls die Zeichenkette ein gültiges Programm ist)
-höchstens eine Maschine. Das Hint nutzt die umgekehrte Richtung: die
-Primfaktorzerlegung erlaubt eine nummerierte Aufzählung aller
-Maschinen-Programme, ohne Kollisionen. Ergebnis: die Menge der
-Eingabenmaschinen ist abzählbar, was die Diagonalisierung des
-Halteproblems erst ermöglicht.
+Encode the machine as a finite string of symbols: state set, alphabet, and
+program lines as $q_i \to (a, q_j, s, d)$-tuples, all over a fixed alphabet,
+say $\{0,1\}$. Every such string is a binary number; the machines are thus
+mapped injectively into $\mathbb{N}$. Conversely, every number decodes to at
+most one machine (if the string is a valid program at all). The hint exploits
+the reverse direction: the prime factorization allows a numbered enumeration
+of all machine programs without collisions. Result: the set of machines is
+countable, which is what makes the diagonalization of the halting problem
+possible in the first place.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.3: (Turing machine to reverse a bit string)}
@@ -96,17 +92,17 @@ $\triangleright$, 0, 1 and the blank.)
 \end{ncexercise}
 
 \begin{solutionbox}
-Zweiband-Maschine: Band 1 enthält die Eingabe $x$, Band 2 ist leer.
-Algorithmus: (1) Bewege den Kopf von links nach rechts über das Ende von
-$x$ (erkennbar am Blank). (2) Laufe auf Band 1 rückwärts, lies Bit für Bit
-(ergänzendes Symbol $\bar{0},\bar{1}$ markiert bereits gelesene Bits), und
-schreibe jedes gelesene Bit von links nach rechts fortschreitend auf Band 2.
-(3) Wenn Band 1 ganz abgearbeitet ist, halte. Band 2 enthält die
-umgekehrte Zeichenkette. Alternativ mit einem Band unter Verwendung eines
-Zwischensymbols (z.B. X als Separator) und $O(n^2)$ Schritten.
+Two-tape machine: tape 1 holds the input $x$, tape 2 is empty.
+Algorithm: (1) Move the head from left to right past the end of $x$
+(recognized by the blank). (2) Run backwards over tape 1, reading bit by bit
+(an auxiliary symbol $\bar{0},\bar{1}$ marks bits already read), and write
+each bit read onto tape 2, advancing from left to right. (3) When tape 1 is
+fully processed, halt. Tape 2 then contains the reversed string.
+Alternatively, with a single tape, using an intermediate symbol (e.g.\ X as
+a separator) and $O(n^2)$ steps.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.4: (Turing machine to add modulo 2)}
@@ -118,17 +114,17 @@ the two numbers the same length.
 \end{ncexercise}
 
 \begin{solutionbox}
-Die Addition modulo 2 ist das bitweise XOR. Zweiband-Maschine: (1)
-Positioniere den Kopf von Band 1 am niederwertigsten Bit von $x$ (Bandanfang),
-merke dir die Länge $n$ über eine Markierung. (2) Lies das nächste Bit von $x$,
-das korrespondierende Bit von $y$ (rechte Zahl, gleiche Position), schreibe
-XOR der beiden Bits (Regel: gleiche Bits ergeben 0, verschiedene 1) auf das
-Ergebnisband, zum nächsten Bit-Paar. (3) Nach $n$ Schritten halte. Die
-Modulo-2-Summe ist gerade die XOR-Zeichenkette; ein Übertrag tritt nicht auf,
-da die Arithmetik in $\mathbb{Z}_2$ stattfindet.
+Addition modulo 2 is the bitwise XOR. Two-tape machine: (1) Position the
+head of tape 1 at the least significant bit of $x$ (beginning of the tape)
+and remember the length $n$ via a marker. (2) Read the next bit of $x$ and
+the corresponding bit of $y$ (the right-hand number, same position), write
+the XOR of the two bits (rule: equal bits give 0, different bits give 1)
+onto the result tape, and move to the next bit pair. (3) After $n$ steps,
+halt. The modulo-2 sum is exactly the XOR string; no carry occurs, since
+the arithmetic takes place in $\mathbb{Z}_2$.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.5: (Halting problem with no inputs)}
@@ -138,15 +134,15 @@ the halting problem to this problem.)
 \end{ncexercise}
 
 \begin{solutionbox}
-Reduktion des allgemeinen Halteproblems: gegeben ein Programm $p$ und eine
-Eingabe $w$, konstruiere (berechenbar) ein Programm $x(p,w)$ ohne Eingabe,
-das intern $w$ als Konstante speichert, beim Start $p$ auf $w$ simuliert
-und genau dann hält, wenn $p(w)$ hält. Gäbe es ein Entscheidungsverfahren
-für das Halten eingabeloser Programme, so würde es $p(w)\ halted?$ entscheiden,
-Widerspruch zur Unentscheidbarkeit des Halteproblems (Box 3.2).
+Reduction of the general halting problem: given a program $p$ and an input
+$w$, construct (computably) an input-free program $x(p,w)$ that stores $w$
+internally as a constant, simulates $p$ on $w$ at startup, and halts
+exactly when $p(w)$ halts. If there were a decision procedure for the
+halting of input-free programs, it would decide whether $p(w)$ halts,
+contradicting the undecidability of the halting problem (Box 3.2).
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.6: (Probabilistic halting problem)}
@@ -160,21 +156,19 @@ for all $x$.
 \end{ncexercise}
 
 \begin{solutionbox}
-Diagonalisierung wie im deterministischen Fall, mit
-Wahrscheinlichkeiten. Angenommen, die probabilistische Maschine $H$ berechnet
-$h_p(x)$ mit Erfolgswahrscheinlichkeit $>1/2$ für alle $x$ (über ihre
-eigenen Münzwürfe gemittelt). Konstruiere die Maschine $D$: auf Eingabe $x$
-ruft $D$ die Simulation von $H(x)$ auf; falls $H$ mit Wahrscheinlichkeit
-$>1/2$ „hält" (d.\,h.\ $h_p(x)=1$), geht $D$ in eine Endlosschleife, sonst
-hält $D$. Sei $d$ die Turing-Nummer von $D$. Aus der Konstruktion gilt:
-$D(d)$ hält genau dann mit Wahrscheinlichkeit $\ge1/2$, wenn $H(d)$
-$h_p(d)=0$ mit Wahrscheinlichkeit $>1/2$ ausgibt -- das ist ein Widerspruch,
-da $D$ selbst eine probabilistische Maschine ist und $h_p(d)$ gerade dieses
-Verhalten definiert. Der Gewinnbereich $>1/2$ reicht gerade aus, um die
-Selbst-Referenz zu brechen.
+Diagonalization as in the deterministic case, with probabilities. Suppose
+the probabilistic machine $H$ computes $h_p(x)$ with success probability
+$>1/2$ for all $x$ (averaged over its own coin flips). Construct the machine
+$D$: on input $x$, $D$ runs a simulation of $H(x)$; if $H$ outputs "halts"
+with probability $>1/2$ (i.e.\ $h_p(x)=1$), $D$ enters an infinite loop,
+otherwise $D$ halts. Let $d$ be the Turing number of $D$. By construction,
+$D(d)$ halts with probability $\ge1/2$ exactly when $H(d)$ outputs
+$h_p(d)=0$ with probability $>1/2$ -- a contradiction, since $D$ is itself a
+probabilistic machine and $h_p(d)$ is defined by precisely that behavior.
+The margin $>1/2$ is exactly what is needed to break the self-reference.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.7: (Halting oracle)}
@@ -195,19 +189,19 @@ machine with oracle will halt on a particular input?
 \end{ncexercise}
 
 \begin{solutionbox}
-Ja, das Halteproblem für Orakel-Maschinen ist unentscheidbar (Turing 1939).
-Beweisidee: Nummeriere die Orakel-Maschinen $M_1,M_2,\dots$ und definiere
-$h'(x)$: 1 g.d.d.\ Orakel-Maschine $x$ auf Eingabe $x$ hält. Das
-Diagonalargument aus Box 3.2 läuft unverändert: gäbe es eine Orakel-Maschine
-$H'$, die $h'$ via Orakelzugriff entschiede, konstruiere $D$, die $H'$ nutzt
-und sich invers verhält; $D(d)$ hält g.d.d.\ $D(d)$ nicht hält. Das Orakel
-löst zwar das Halteproblem gewöhnlicher Maschinen, aber die Diagonalisierung
-erzeugt eine Ebene höher ein neues, unentscheidbares Problem
-($h'\ne h$). Iteriert man das Orakel (Halteproblem des Halteproblems
-usw.), entsteht Turings Arithmetische Hierarchie.
+Yes, the halting problem for oracle machines is undecidable (Turing 1939).
+Proof idea: enumerate the oracle machines $M_1,M_2,\dots$ and define
+$h'(x)$: 1 iff oracle machine $x$ halts on input $x$. The diagonal argument
+from Box 3.2 runs unchanged: if there were an oracle machine $H'$ deciding
+$h'$ via oracle access, construct $D$ that uses $H'$ and behaves inversely;
+then $D(d)$ halts iff $D(d)$ does not halt. The oracle does solve the
+halting problem for ordinary machines, but the diagonalization creates, one
+level up, a new undecidable problem ($h'\ne h$). Iterating the oracle
+(halting problem of the halting problem, etc.) yields Turing's arithmetical
+hierarchy.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.8: (Universality of NAND)}
@@ -216,17 +210,17 @@ provided wires, ancilla bits and FANOUT are available.
 \end{ncexercise}
 
 \begin{solutionbox}
-NOT: $\operatorname{NAND}(a,a)=\neg a$ (verwende FANOUT, um $a$ zu
-duplizieren). AND: $\operatorname{AND}(a,b)=\neg\,\operatorname{NAND}(a,b)
+NOT: $\operatorname{NAND}(a,a)=\neg a$ (use FANOUT to duplicate $a$).
+AND: $\operatorname{AND}(a,b)=\neg\,\operatorname{NAND}(a,b)
 =\operatorname{NAND}(\operatorname{NAND}(a,b),\operatorname{NAND}(a,b))$.
-XOR: $\operatorname{XOR}(a,b)=\operatorname{OR}(\neg ab,\,a\neg b)$ mit
-$\operatorname{OR}(a,b)=\operatorname{NAND}(\neg a,\neg b)$ und
-$\operatorname{AND}$ wie oben; ausmultipliziert ergibt sich eine Schaltung
-aus vier NANDs (plus NOTs aus NANDs). Da NAND also AND, OR, NOT und XOR
-simuliert, ist es universell (im Sinne von Abschnitt 3.1.2).
+XOR: $\operatorname{XOR}(a,b)=\operatorname{OR}(\neg ab,\,a\neg b)$ with
+$\operatorname{OR}(a,b)=\operatorname{NAND}(\neg a,\neg b)$ and
+$\operatorname{AND}$ as above; multiplied out this gives a circuit of four
+NANDs (plus NOTs built from NANDs). Since NAND thus simulates AND, OR, NOT
+and XOR, it is universal (in the sense of Section 3.1.2).
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.9}
@@ -235,14 +229,14 @@ that $f(n)$ is $\Theta(g(n))$ if and only if $g(n)$ is $\Theta(f(n))$.
 \end{ncexercise}
 
 \begin{solutionbox}
-$f\in O(g)$ heißt: es gibt $c,n_0$ mit $f(n)\le cg(n)$ für $n\ge n_0$.
-Genau dies ist die Definition von $g\in\Omega(f)$ (Vertauschung der Rollen:
-$g(n)\ge\tfrac1cf(n)$, setze $c'=1/c$, $n_0'=n_0$). Für $\Theta$: $f\in
+$f\in O(g)$ means: there exist $c,n_0$ with $f(n)\le cg(n)$ for $n\ge n_0$.
+This is precisely the definition of $g\in\Omega(f)$ (roles swapped:
+$g(n)\ge\tfrac1cf(n)$; set $c'=1/c$, $n_0'=n_0$). For $\Theta$: $f\in
 \Theta(g)\iff f\in O(g)\wedge f\in\Omega(g)\iff g\in\Omega(f)\wedge g\in
 O(f)\iff g\in\Theta(f)$.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.10}
@@ -251,12 +245,12 @@ any $l \geq k$.
 \end{ncexercise}
 
 \begin{solutionbox}
-$g(n)=\sum_{i=0}^ka_in^i$ mit $a_i$ konstant. Für $n\ge1$ gilt
-$g(n)\le\bigl(\sum_i|a_i|\bigr)n^k$; setze $c=\sum_i|a_i|$ und $n_0=1$.
-Da $n^k\le n^l$ für $l\ge k$, $n\ge1$, folgt $g\in O(n^l)$.
+$g(n)=\sum_{i=0}^ka_in^i$ with $a_i$ constant. For $n\ge1$,
+$g(n)\le\bigl(\sum_i|a_i|\bigr)n^k$; set $c=\sum_i|a_i|$ and $n_0=1$.
+Since $n^k\le n^l$ for $l\ge k$, $n\ge1$, it follows that $g\in O(n^l)$.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.11}
@@ -264,14 +258,13 @@ Show that $\log n$ is $O(n^k)$ for any $k > 0$.
 \end{ncexercise}
 
 \begin{solutionbox}
-Substitution $n=e^t$: die Behauptung $\log n\le cn^k$ wird zu
-$t\le ce^{kt}$, d.\,h.\ $t\,e^{-kt}\le c$; die Funktion $te^{-kt}$ ist für
-$t\ge0$ beschränkt (Maximum $1/(ek)$ an $t=1/k$). Also wähle
-$c=1/(ek)$ und $n_0=1$. Alternativ: L'Hôpital zeigt, dass
-$\log n/n^k\to0$.
+Substitution $n=e^t$: the claim $\log n\le cn^k$ becomes
+$t\le ce^{kt}$, i.e.\ $t\,e^{-kt}\le c$; the function $te^{-kt}$ is bounded
+for $t\ge0$ (maximum $1/(ek)$ at $t=1/k$). So choose $c=1/(ek)$ and $n_0=1$.
+Alternatively: L'Hôpital shows $\log n/n^k\to0$.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.12: ($n^{\log n}$ is super-polynomial)}
@@ -280,14 +273,14 @@ $O(n^k)$.
 \end{ncexercise}
 
 \begin{solutionbox}
-Quotienten betrachten: $n^k/n^{\log n}=n^{k-\log n}\le1$ für
-$n\ge2^{k}$, also $n^k\in O(n^{\log n})$. Umgekehrt wäre
-$n^{\log n}\le cn^k$, also $\log n\le k+\log c$, d.\,h.\ $\log n$
-beschränkt, für alle $n\ge n_0$ -- falsch für $n\to\infty$. Also ist
-$n^{\log n}$ nicht $O(n^k)$ für jedes feste $k$: super-polynomiell.
+Consider quotients: $n^k/n^{\log n}=n^{k-\log n}\le1$ for $n\ge2^{k}$, so
+$n^k\in O(n^{\log n})$. Conversely, $n^{\log n}\le cn^k$ would imply
+$\log n\le k+\log c$, i.e.\ $\log n$ bounded, for all $n\ge n_0$ -- false as
+$n\to\infty$. So $n^{\log n}$ is not $O(n^k)$ for any fixed $k$:
+super-polynomial.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.13: ($n^{\log n}$ is sub-exponential)}
@@ -296,15 +289,14 @@ is never $\Omega(c^n)$.
 \end{ncexercise}
 
 \begin{solutionbox}
-$c^n/n^{\log n}=e^{n\ln c-(\log n)^2}\to\infty$, da $n$ jeden
-$(\log n)^2$-Term dominiert; also $c^n\in\Omega(n^{\log n})$. Umgekehrt
-gilt $n^{\log n}/c^n\to0$, also ist der Quotient kleiner als jede
-Schranke $c'>0$ für große $n$ und $n^{\log n}\notin\Omega(c^n)$:
-sub-exponentiell. Mit Aufgabe 3.12 zusammen:
-$\mathrm{poly}\prec n^{\log n}\prec\mathrm{exp}$.
+$c^n/n^{\log n}=e^{n\ln c-(\log n)^2}\to\infty$, since $n$ dominates every
+$(\log n)^2$ term; hence $c^n\in\Omega(n^{\log n})$. Conversely
+$n^{\log n}/c^n\to0$, so the quotient is smaller than any bound $c'>0$ for
+large $n$, and $n^{\log n}\notin\Omega(c^n)$: sub-exponential. Together with
+Exercise 3.12: $\mathrm{poly}\prec n^{\log n}\prec\mathrm{exp}$.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.14}
@@ -313,12 +305,12 @@ $O(f(n)h(n))$.
 \end{ncexercise}
 
 \begin{solutionbox}
-Aus $e(n)\le c_1f(n)$ und $g(n)\le c_2h(n)$ (jeweils $n\ge n_i$) folgt
-$e(n)g(n)\le c_1c_2f(n)h(n)$ für $n\ge\max(n_1,n_2)$; wähle
-$c=c_1c_2$, $n_0=\max(n_1,n_2)$.
+From $e(n)\le c_1f(n)$ and $g(n)\le c_2h(n)$ (for $n\ge n_i$ respectively)
+it follows that $e(n)g(n)\le c_1c_2f(n)h(n)$ for $n\ge\max(n_1,n_2)$;
+choose $c=c_1c_2$, $n_0=\max(n_1,n_2)$.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.15: (Lower bound for compare-and-swap based sorts)}
@@ -332,20 +324,19 @@ orderings into the correct order.
 \end{ncexercise}
 
 \begin{solutionbox}
-Jede compare-and-swap-Operation ist deterministisch und hängt nur von der
-bisherigen Historie ab; nach $k$ Operationen gibt es mindestens einen
-Entscheidungsbaum mit höchstens $2^k$ Blättern (jede Operation
-unterscheidet zwei Ergebnisse: tauschen oder nicht). Verschiedene
-Anfangsordnungen, die im selben Blatt enden, erfahren dieselbe Folge von
-Vertauschungen; in einem Blatt kann aber nur eine einzige Anfangsordnung
-korrekt sortiert enden (wären es zwei, so hätten beide dieselbe
-Permutation erfahren, aber von verschiedenen Startordnungen -- die
-Abbildung Permutation$\to$Permutation wäre dann nicht injektiv).
-Also $2^k\ge n!$, d.\,h.\ $k\ge\log_2(n!)=\Omega(n\log n)$
+Every compare-and-swap operation is deterministic and depends only on the
+history so far; after $k$ operations there is a decision tree with at most
+$2^k$ leaves (each operation distinguishes two outcomes: swap or not).
+Different initial orderings that end in the same leaf undergo the same
+sequence of swaps; but in one leaf only a single initial ordering can end
+correctly sorted (if there were two, both would have undergone the same
+permutation from different starting orders -- the map
+permutation$\to$permutation would then not be injective). Hence
+$2^k\ge n!$, i.e.\ $k\ge\log_2(n!)=\Omega(n\log n)$
 (Stirling: $\log n!\ge n\log n-n/\ln2$).
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.16: (Hard-to-compute functions exist)}
@@ -354,19 +345,18 @@ $2^n/\log n$ logic gates to compute.
 \end{ncexercise}
 
 \begin{solutionbox}
-Abzählargument. Anzahl der Booleschen Funktionen auf $n$ Eingaben:
-$2^{2^n}$. Sei $g$ die Anzahl der Gattungen: eine Schaltung mit $k$ Gattern
-aus einer Bibliothek von $L$ Gattentypen und $n+k$ Verbindungsmöglichkeiten
-ist durch höchstens $(n+k)^2\cdot k\cdot L^{k}$-artige Beschreibungen
-festgelegt; grob $N(k)\le(ck(n+k))^{2k}\le(2kn)^{2k}$. Für
-$k=2^n/(2\log_2 n)$ ist $\log_2 N(k)\approx2k\log(2kn)\approx
-\frac{2^n}{2\log n}\cdot2(\log n+n\text{ähnl.})<2^n$ für große $n$,
-genauer: die Anzahl der mit $k$ Gattern realisierbaren Funktionen ist
-$<2^{2^n}$, also kann nicht jede Funktion so realisiert werden; es
-existiert eine Funktion mit Gatterzahl $\ge2^n/\log n$.
+Counting argument. The number of Boolean functions on $n$ inputs is
+$2^{2^n}$. Let $L$ be the number of gate types in a library: a circuit with
+$k$ gates and $n+k$ possible connections is specified by at most on the
+order of $(ck(n+k))^{2k}\le(2kn)^{2k}$ descriptions; call this $N(k)$. For
+$k=2^n/(2\log_2 n)$ we get
+$\log_2 N(k)\approx 2k\log(2kn)<2^n$ for large $n$; more precisely, the
+number of functions realizable with $k$ gates is $<2^{2^n}$, so not every
+function can be realized this way; there exists a function requiring
+$\ge2^n/\log n$ gates.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.17}
@@ -375,16 +365,16 @@ exists if and only if the factoring decision problem is in P.
 \end{ncexercise}
 
 \begin{solutionbox}
-„$\Rightarrow$": mit dem Faktorisierungsalgorithmus teste alle gefundenen
-Faktoren und entscheide die Ja/Nein-Frage in Polynomialzeit.
-„$\Leftarrow$": hat der Entsheider einen Faktor $<b$? frage binär
-suchend alle Schwellen $b$ ab (Polynomialzahl an Aufrufen), um einen
-Faktor $f$ zu identifizieren; rekursiv auf $f$ und $m/f$ bis
-Primzahlen vorliegen. Jede Ebene halbiert die Zahl, insgesamt
-polynomiell viele Entscheidungsaufrufe in $\log m$.
+"$\Rightarrow$": with the factoring algorithm, test the factors found and
+decide the yes/no question in polynomial time.
+"$\Leftarrow$": ask the decider "is there a factor $<b$?" for all
+thresholds $b$ in a binary search (polynomially many calls) to identify a
+factor $f$; recurse on $f$ and $m/f$ until only primes remain. Each level
+halves the number, so overall there are polynomially many decision calls in
+$\log m$.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.18}
@@ -392,14 +382,13 @@ Prove that if coNP $\neq$ NP then P $\neq$ NP.
 \end{ncexercise}
 
 \begin{solutionbox}
-Kontraposition: P ist unter Komplement abgeschlossen (ist
-$L\in P$, so auch $\bar L$: drehe die Ausgabe der Entscheidungs-TM).
-Wäre also P $=$ NP, so auch coNP $=$ NP (denn NP $=$ P ist
-unter Komplement abgeschlossen). Aus coNP $\ne$ NP folgt daher
-P $\ne$ NP.
+Contraposition: P is closed under complement (if $L\in P$, then also
+$\bar L$: flip the output of the decision TM). So if P $=$ NP, then also
+coNP $=$ NP (because P is closed under complement). Hence coNP $\ne$ NP
+implies P $\ne$ NP.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.19}
@@ -411,17 +400,16 @@ connected in $O(n^2)$ operations.
 \end{ncexercise}
 
 \begin{solutionbox}
-Hinweis zurOperationszählung: mit geeigneter Datenstruktur (Adjazenzlisten
-in aufeinanderfolgenden Speicherzellen plus Zeigerfeld) erreicht
-Tiefensuche/Breitensuche lineare Laufzeit $O(n+m)\le O(n^2)$; hier ist
-die Aussage des Buches im Rahmen seines vereinfachten Modells zu lesen:
-REACHABILITY in $O(n)$ Maschinenoperationen via Markierungs-DFS.
-Konnektivität: rufe REACHABILITY von einem festen Knoten $v_0$ zu jedem
-anderen Knoten, insgesamt $n-1$ Aufrufe, also $O(n^2)$ Operationen;
-ist jeder erreichbar, ist der Graph zusammenhängend.
+Note on the operation count: with a suitable data structure (adjacency lists
+in contiguous memory plus a pointer array), depth-first/breadth-first search
+runs in linear time $O(n+m)\le O(n^2)$; here the book's claim is to be read
+within its simplified model: REACHABILITY in $O(n)$ machine operations via
+marker-based DFS. Connectivity: call REACHABILITY from a fixed vertex $v_0$
+to every other vertex, $n-1$ calls in total, hence $O(n^2)$ operations; if
+every vertex is reachable, the graph is connected.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.20: (Euler's theorem)}
@@ -430,21 +418,20 @@ incident edges, give a constructive procedure for finding an Euler cycle.
 \end{ncexercise}
 
 \begin{solutionbox}
-Notwendig: ein Eulerzyklus betritt und verlässt jeden Knoten gleich oft,
-also ist jeder Grad gerade. Hinreichend, konstruktiv (Hierholzer): starte
-in einem beliebigen Knoten und wandere entlang unbenutzter Kanten, bis
-der Startknoten wieder erreicht wird (jeder betretene Knoten mit
-geradem Grad hat beim Betreten noch eine unbenutzte Ausgangskante --
-nur der Startknoten kann „stecken bleiben", und genau dort endet der
-Zyklus $C$). Enthält $C$ nicht alle Kanten, so gibt es im Restgraphen
-(derselbe Grad-Parität, gerade Grade) einen Knoten $v$ auf $C$ mit
-unbenutzten Kanten; wiederhole dort die Wanderung zu einem weiteren
-Zyklus $C'$ und füge $C'$ in $C$ an $v$ ein. Iteriere bis alle Kanten
-verbraucht sind. Wegen Zusammenhang (Voraussetzung für Eulerzyklen)
-terminiert das Verfahren.
+Necessary: an Euler cycle enters and leaves every vertex equally often, so
+every degree is even. Sufficient, constructive (Hierholzer): start at an
+arbitrary vertex and walk along unused edges until the start vertex is
+reached again (every even-degree vertex entered still has an unused exit
+edge -- only the start vertex can get "stuck", and that is exactly where the
+cycle $C$ ends). If $C$ does not contain all edges, the remaining graph
+(same parity structure, all even degrees) has a vertex $v$ on $C$ with
+unused edges; repeat the walk there to obtain a further cycle $C'$ and
+splice $C'$ into $C$ at $v$. Iterate until all edges are used. Because the
+graph is connected (a prerequisite for Euler cycles), the procedure
+terminates.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.21: (Transitive property of reduction)}
@@ -454,13 +441,13 @@ $L_3$.
 \end{ncexercise}
 
 \begin{solutionbox}
-Seien $R_{12},R_{23}$ die polynomiellen Reduktions-Funktionen. Definiere
-$R_{13}(x)=R_{23}(R_{12}(x))$: Komposition polynomieller Funktionen ist
-polynomiell (Länge wächst höchstens polynomiell, Laufzeit entsprechend),
-und $x\in L_1\iff R_{12}(x)\in L_2\iff R_{23}(R_{12}(x))\in L_3$.
+Let $R_{12},R_{23}$ be the polynomial reduction functions. Define
+$R_{13}(x)=R_{23}(R_{12}(x))$: the composition of polynomial functions is
+polynomial (lengths grow at most polynomially, running time likewise), and
+$x\in L_1\iff R_{12}(x)\in L_2\iff R_{23}(R_{12}(x))\in L_3$.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.22}
@@ -470,13 +457,13 @@ complete for the complexity class.
 \end{ncexercise}
 
 \begin{solutionbox}
-Zu zeigen: jede Sprache $K$ der Klasse reduziert sich auf $L'$. Da $L$
-vollständig ist, gilt $K\le_p L$; nach Voraussetzung $L\le_p L'$; mit
-Transitivität (Aufgabe 3.21) folgt $K\le_p L'$. $L'$ liegt in der Klasse
-nach Voraussetzung, also ist $L'$ vollständig.
+To show: every language $K$ of the class reduces to $L'$. Since $L$ is
+complete, $K\le_p L$; by assumption $L\le_p L'$; by transitivity
+(Exercise 3.21) it follows that $K\le_p L'$. $L'$ is in the class by
+assumption, so $L'$ is complete.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.23}
@@ -487,20 +474,20 @@ a Boolean formula.)
 \end{ncexercise}
 
 \begin{solutionbox}
-SAT $\in$ NP: Zeuge ist die erfüllende Belegung; die Formel lässt sich in
-Polynomialzeit auswerten. Reduktion CSAT $\to$ SAT: sei $C$ eine Schaltung;
-führe für jeden Draht (jede Gatter-Ausgabe) eine Variable $w_i$ ein, für die
-Eingänge $x_1,\dots,x_n$ die Variablen der Belegung. Für jedes Gatter füge
-Klauseln hinzu, die die Korrektheit der lokalen Booleschen Beziehung
-erzwingen, z.\,B.\ für AND $w_k=\operatorname{AND}(w_i,w_j)$:
+SAT $\in$ NP: the witness is the satisfying assignment; the formula can be
+evaluated in polynomial time. Reduction CSAT $\to$ SAT: let $C$ be a
+circuit; introduce a variable $w_i$ for every wire (every gate output), and
+for the inputs $x_1,\dots,x_n$ the variables of the assignment. For every
+gate add clauses enforcing the local Boolean relation, e.g.\ for AND with
+$w_k=\operatorname{AND}(w_i,w_j)$:
 $(w_i\vee\neg w_k)\wedge(w_j\vee\neg w_k)\wedge(\neg w_i\vee\neg w_j\vee
-w_k)$; für NOT analog; für die Ausgabe die Klausel $(w_{out})$. Die
-konjungierte Formel ist erfüllbar g.d.d.\ die Schaltung eine erfüllende
-Belegung besitzt. Die Konstruktion ist polynomiell, also SAT
-NP-vollständig (mit CSAT als NP-vollständigem Prototyp und Aufgabe 3.22).
+w_k)$; for NOT analogously; for the output add the clause $(w_{out})$. The
+conjoined formula is satisfiable iff the circuit has a satisfying
+assignment. The construction is polynomial, so SAT is NP-complete (with
+CSAT as the NP-complete prototype and Exercise 3.22).
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.24: (2SAT has an efficient solution)}
@@ -522,20 +509,21 @@ in polynomial time.
 \end{ncexercise}
 
 \begin{solutionbox}
-(1) Beobachtung: die Klausel $(\neg\alpha\vee\beta)$ ist äquivalent zur
-Implikation $\alpha\Rightarrow\beta$; Kante $(\alpha,\beta)$ just diese.
-Wichtig: die Kantensmenge ist unter Negation symmetrisch (mit
-$\alpha\Rightarrow\beta$ ist auch $\neg\beta\Rightarrow\neg\alpha$ in
-$\varphi$“). Ist $x\Rightarrow^*\neg x$, so erzwingt jede erfüllende
-Belegung mit $x=1$ einen Widerspruch; ist zusätzlich $\neg x\Rightarrow^*x$,
-so erzwingt auch $x=0$ einen Widerspruch: unerfüllbar. Gibt es umgekehrt
-kein solches Paar, so weise jeder starken Zusammenhangskomponente
-konsistent Wahrheitswerte zu (Topologie: wenn $S$ vor $\bar S$ in der
-Ordnung liegt, setze $S$ auf 1). (2) Erreichbarkeit via BFS/DFS in
-$O(n+m)\le O(n^2)$, also Polynomialzeit; insgesamt ist 2SAT in P.
+(1) Observation: the clause $(\neg\alpha\vee\beta)$ is equivalent to the
+implication $\alpha\Rightarrow\beta$; the edge $(\alpha,\beta)$ encodes
+exactly this. Important: the edge set is symmetric under negation (with
+$\alpha\Rightarrow\beta$, the clause $\neg\beta\Rightarrow\neg\alpha$ is also
+present in $\varphi$). If $x\Rightarrow^*\neg x$, then every satisfying
+assignment with $x=1$ yields a contradiction; if additionally
+$\neg x\Rightarrow^*x$, then $x=0$ also yields a contradiction:
+unsatisfiable. Conversely, if no such pair exists, assign truth values
+consistently to each strongly connected component (topological order: if
+$S$ precedes $\bar S$ in the order, set $S$ to 1). (2) Reachability via
+BFS/DFS in $O(n+m)\le O(n^2)$, i.e.\ polynomial time; altogether 2SAT is
+in P.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.25: (PSPACE $\subseteq$ EXP)}
@@ -549,16 +537,16 @@ is to avoid infinite loops then it must halt before revisiting a state.)
 \end{ncexercise}
 
 \begin{solutionbox}
-Eine Maschine mit $l$ Zuständen, Alphabet $m$ und Platz $p(n)$ hat
-höchstens $K=lm^{p(n)}\cdot p(n)$ Konfigurationen (Bandinhalt, Kopfposition,
-Zustand). Eine deterministische Maschine, die länger als $K$ Schritte läuft,
-wiederholt eine Konfiguration und kreist dann ewig (die Zukunft hängt nur
-von der Konfiguration ab) -- sie hält also g.d.d.\ innerhalb von $K$ Schritten.
-Simulation aller $K\le2^{O(p(n))}=2^{n^{k'}}$ Konfigurationen entscheidet
-die Sprache in EXP (für polynomielles $p$).
+A machine with $l$ states, alphabet size $m$, and space $p(n)$ has at most
+$K=lm^{p(n)}\cdot p(n)$ configurations (tape contents, head position,
+state). A deterministic machine that runs longer than $K$ steps repeats a
+configuration and then loops forever (the future depends only on the
+configuration) -- so it halts iff it halts within $K$ steps. Simulating all
+$K\le2^{O(p(n))}=2^{n^{k'}}$ configurations decides the language in EXP (for
+polynomial $p$).
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.26: (L $\subseteq$ P)}
@@ -574,17 +562,16 @@ L $\subseteq$ P.
 \end{ncexercise}
 
 \begin{solutionbox}
-Das Arbeitsband hat $O(\log n)$ Zellen mit konstantem Alphabet, also
-polylogarithmisch viele Konfigurationen $K=m^{O(\log n)}=n^{O(1)}$;
-die Kopfposition auf dem Nur-Lese-Band ist Teil der Konfiguration
-($n$ Möglichkeiten). Läuft die Maschine mehr als $K\cdot n$ Schritte,
-wiederholt sich eine Gesamtkonfiguration und sie kreist; eine
-haltende Berechnung hat also polynomielle Länge. Eine gewöhnliche TM
-kann diese Konfigurationen aufzeichnen und die Berechnung in
-Polynomialzeit simulieren: L $\subseteq$ P.
+The work tape has $O(\log n)$ cells over a constant alphabet, so
+polylogarithmically many configurations $K=m^{O(\log n)}=n^{O(1)}$; the head
+position on the read-only tape is part of the configuration ($n$
+possibilities). If the machine runs more than $K\cdot n$ steps, a total
+configuration repeats and it loops; a halting computation therefore has
+polynomial length. An ordinary TM can record these configurations and
+simulate the computation in polynomial time: L $\subseteq$ P.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.27: (Approximation algorithm for VERTEX COVER)}
@@ -605,17 +592,16 @@ VC &= VC \cup \{\alpha, \beta\} \\
 \end{ncexercise}
 
 \begin{solutionbox}
-Korrektheit: entfernte Kanten sind alle zu $\alpha$ oder $\beta$ inzident,
-also von $VC$ überdeckt; am Ende ist $E'=\emptyset$: Vertex Cover.
-Approximationsfaktor: die in den Iterationen gewählten Kanten
-$(\alpha_i,\beta_i)$ sind paarweise disjunkt (Kanten zu früher gewählten
-Endpunkten wurden entfernt). Jede optimale Überdeckung $C^*$ muss
-für jede dieser disjunkten Kanten mindestens einen Endpunkt enthalten,
-also $|C^*|\ge$ Anzahl der Iterationen $t$; andererseits $|VC|=2t$.
-Somit $|VC|\le2|C^*|$: Faktor 2.
+Correctness: removed edges are all incident on $\alpha$ or $\beta$, hence
+covered by $VC$; at the end $E'=\emptyset$: a vertex cover. Approximation
+factor: the edges $(\alpha_i,\beta_i)$ chosen in the iterations are pairwise
+disjoint (edges incident on previously chosen endpoints were removed).
+Every optimal cover $C^*$ must contain at least one endpoint of each of
+these disjoint edges, so $|C^*|\ge$ the number of iterations $t$; on the
+other hand $|VC|=2t$. Hence $|VC|\le2|C^*|$: factor 2.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.28: (Arbitrariness of the constant in the definition of BPP)}
@@ -627,17 +613,16 @@ $L \in \mathbf{BPP}$.
 \end{ncexercise}
 
 \begin{solutionbox}
-Verstärkung durch Wiederholung: führe $M$ auf $x$ $t$-mal unabhängig
-aus und entscheide per Mehrheitsentscheid. Sei $p\ge k>1/2$ die
-Erfolgswahrscheinlichkeit einer Runde. Nach Chernoff (Box 3.4) ist die
-Wahrscheinlichkeit, dass die Mehrheit falsch liegt, höchstens
-$e^{-2t(k-1/2)^2}$. Wähle $t\ge\lceil8\ln2/(2k-1)^2\rceil$, dann ist der
-Gesamtfehler $\le1/4$: die Verstärkte Maschine erfüllt die
-BPP-Definition mit $3/4$. Die Konstante $3/4$ ist also ohne
-Bedeutungsverlust austauschbar.
+Amplification by repetition: run $M$ on $x$ $t$ times independently and
+decide by majority vote. Let $p\ge k>1/2$ be the success probability of one
+round. By Chernoff (Box 3.4), the probability that the majority is wrong is
+at most $e^{-2t(k-1/2)^2}$. Choose $t\ge\lceil8\ln2/(2k-1)^2\rceil$; then
+the total error is $\le1/4$: the amplified machine satisfies the BPP
+definition with $3/4$. The constant $3/4$ is thus replaceable without loss
+of meaning.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.29: (Fredkin gate is self-inverse)}
@@ -646,14 +631,14 @@ inputs.
 \end{ncexercise}
 
 \begin{solutionbox}
-Der Fredkin-Gate tauscht bei gesetztem Kontrollbit $c$ die Bits $a,b$
-und lässt sie sonst unverändert. Ein zweiter Fredkin mit demselben
-$c$ vertauscht $a,b$ erneut (oder wieder gar nicht), also gilt
-$F^2=I$ auf allen acht Eingaben; ablesen an der Wahrheitstabelle
-(Bild 3.15): die Abbildung ist eine Involution, $F=F^{-1}$.
+The Fredkin gate swaps the bits $a,b$ when the control bit $c$ is set, and
+leaves them unchanged otherwise. A second Fredkin with the same $c$ swaps
+$a,b$ again (or again does nothing), so $F^2=I$ on all eight inputs; read
+off from the truth table (Figure 3.15): the map is an involution,
+$F=F^{-1}$.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.30}
@@ -662,21 +647,18 @@ gate.
 \end{ncexercise}
 
 \begin{solutionbox}
-Fallunterscheidung über die Kombinationen von $a,b,c$ (Billardkugeln an
-den Leitungen der Streukreuzung): (i) $c=0$: keine Kugel trifft die
-Steuerleitung, die Weichen bleiben in Ruhestellung, $a,b$ durchlaufen
-die Streukreuzung ohne Kopplung: Ausgang $=a,b$ -- die Identität auf den
-Datenbits. (ii) $c=1$: die Steuerkugel kippt beide Weichen, so dass die
-Pfade von $a$ und $b$ vertauscht geführt werden: Ausgang $=b,a$. In
-beiden Fällen ist die Kuglenzahl (Konservierung) gleich der Eingabezahl.
-Zusammen: $(a,b,c)\to(a\oplus cb,\,b\oplus ca,\,c)$? Nein, der
-Fredkin ist die bedingte Vertauschung
-$(a,b,c)\to(cb\oplus ab\oplus c?,\dots)$ -- einfacher: die
-Wahrheitstabelle des bedingten Swaps ist genau Bild 3.15, und das
-physikalische Setup realisiert genau diesen bedingten Swap.
+Case analysis over the combinations of $a,b,c$ (billiard balls on the
+lines of the interaction switch): (i) $c=0$: no ball reaches the control
+line, the switches stay at rest, and $a,b$ pass through without coupling:
+output $=a,b$ -- the identity on the data bits. (ii) $c=1$: the control ball
+throws both switches so that the paths of $a$ and $b$ are routed swapped:
+output $=b,a$. In both cases the number of balls (conservation) equals the
+number of inputs. In summary: the truth table of the conditional swap is
+exactly Figure 3.15, and the physical setup realizes exactly this
+conditional swap.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.31: (Reversible half-adder)}
@@ -686,18 +668,16 @@ are added.
 \end{ncexercise}
 
 \begin{solutionbox}
-Das Carry ist $c=x\wedge y$. Realisierung mit zwei Gattern: (1)
-Toffoli mit Kontrollen $x,y$ und Ziel-Ancilla $0\to c$: erzeugt
-$c=x\wedge y$ (Register $(x,y,0,0)\to(x,y,c,0)$). (2) CNOT mit
-Kontrolle $x$? Nein -- das XOR beider Bits: benutze einen Toffoli mit
-Kontrollen? Einfacher: CNOT von $y$ auf das vierte Bit $0$ und CNOT
-von $x$ auf dasselbe: $0\oplus y\oplus x=x\oplus y$. Ergebnis:
-$(x,y,0,0)\to(x,y,x\wedge y,\,x\oplus y)$; alle Bits rekonstruierbar,
-die Schaltung ist reversibel (Toffoli und CNOT sind unitar bzw.\
-bijektiv).
+The carry is $c=x\wedge y$. Realization with two gate types: (1) a Toffoli
+with controls $x,y$ and target ancilla $0\to c$: generates $c=x\wedge y$
+(register $(x,y,0,0)\to(x,y,c,0)$). (2) a CNOT from $y$ onto the fourth bit
+(initially 0) and a CNOT from $x$ onto the same bit:
+$0\oplus y\oplus x=x\oplus y$. Result:
+$(x,y,0,0)\to(x,y,x\wedge y,\,x\oplus y)$; all bits are recoverable, the
+circuit is reversible (Toffoli and CNOT are bijective resp.\ unitary).
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 3.32: (From Fredkin to Toffoli and back again)}
@@ -707,25 +687,21 @@ Fredkin gate?
 \end{ncexercise}
 
 \begin{solutionbox}
-Antwort (bekannte Schaltungsidentitäten): drei Fredkin-Gates simulieren
-einen Toffoli; zwei Toffoli-Gates simulieren einen Fredkin (plus ggf.\ NOTs
-für Ancilla): (a) Toffoli aus Fredkin: benutze, dass der Fredkin ein
-bedingter Swap ist; mit invertierten Kontroll-Leitungen und zwei
-hintereinander geschalteten bedingten Swaps hebt sich der Swap-Anteil
-auf und es bleibt das bedingte Flip des Ziels; minimale Konstruktion
-mit 3 Gates. (b) Fredkin aus Toffoli: $a'=a$, und die bedingte
-Vertauschung von $b,c$ bei $a=1$ wird durch die Identität
-$b\oplus c=(b\wedge\bar a)\vee(c\wedge a)$? Standardkonstruktion:
-Toffoli$(a,b,c)$ zweifach mit Zwischen-CNOTs: $t_1=b\oplus(ab)$,
-$c\to c\oplus t_1\cdot a$ usw.; die bekannte minimale Zahl ist 2
-Toffoli-Gates (plus 2 CNOTs, die als Spezialfall $\to$ ohnehin
-aus Toffoli mit Ancilla 1 gemacht werden können). Die genaue
-Schaltung ist in der Literatur als „Fredkin aus Toffoli"-Reduktion
-dokumentiert; Kern: beide Gates sind universell, die Simulation
-kostet konstante Overhead-Faktoren.
+Known circuit identities: three Fredkin gates simulate a Toffoli; two
+Toffoli gates (plus CNOTs, and NOTs for ancillas) simulate a Fredkin.
+(a) Toffoli from Fredkin: use that the Fredkin is a conditional swap; with
+inverted control lines and two cascaded conditional swaps the swap component
+cancels and what remains is the conditional flip of the target; minimal
+construction with 3 gates. (b) Fredkin from Toffoli: the conditional swap of
+$b,c$ when $a=1$ is realized through the standard construction with a double
+Toffoli and intermediate CNOTs; the known minimum is 2 Toffoli gates (plus 2
+CNOTs, which can themselves be built from Toffoli gates with an ancilla 1).
+The exact circuit is documented in the literature as the "Fredkin from
+Toffoli" reduction; the key point: both gates are universal, and the
+simulation costs only constant overhead factors.
 \end{solutionbox}
 
-
+\bigskip
 
 \newpage
 \clearpage
@@ -751,22 +727,21 @@ machine, in the sense just defined, can also be computed on a Turing machine.
 \end{ncproblem}
 
 \begin{solutionbox}
-(1) Minsky-Maschinen mit zwei Registern sind universell; Konstruktionsidee:
-simuliere ein Band über die Gödel-Kodierung
-$\mathrm{tape}=2^{l}3^{r}$: linker Bandteil als Zweierpotenz, rechter als
-Dreierpotenz. Lesen/Schreiben des nächsten Symbols wird zu
-Faktorisierungs-/Multiplikations-Schleifen, die sich mit Inc/Dec-Befehlen
-realisieren lassen (Addition: Inc; Kopieren von $2^a$ nach $3^b$: While-
-Schleife mit Dec auf $r_1$, Inc auf $r_2$; Test auf Null: der
-Branch-Befehl). Da jede Turing-Berechnung so kodierbar ist, berechnet die
-Minsky-Maschine jede berechenbare Funktion. (2) Umgekehrt simuliert eine
-Turingmaschine die endliche Programmsteuerung als Zustände und die
-Register als Unär-Darstellungen (Strichliste) auf dem Band: Inc ist ein
-Anhängen eines Strichs, Dec/Test sind Bandwandern mit Löschen; jede
-Minsky-Berechnung ist damit Turing-berechenbar.
+(1) Minsky machines with two registers are universal; construction idea:
+simulate a tape via the G\"odel-type encoding $\mathrm{tape}=2^{l}3^{r}$:
+the left tape half as a power of two, the right as a power of three.
+Reading/writing the next symbol becomes factoring/multiplication loops
+realizable with inc/dec instructions (addition: inc; copying $2^a$ to
+$3^b$: a while loop with dec on $r_1$ and inc on $r_2$; zero test: the
+branch instruction). Since every Turing computation can be encoded this
+way, the Minsky machine computes every computable function. (2)
+Conversely, a Turing machine simulates the finite program control as states
+and the registers as unary representations (tally lists) on the tape: inc
+is appending a stroke, dec/test is tape-walking with erasure; every Minsky
+computation is thus Turing-computable.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \clearpage
@@ -783,21 +758,20 @@ containing $k$ registers.)
 \end{ncproblem}
 
 \begin{solutionbox}
-Simuliere eine Minsky-Maschine mit $k$ Registern: die Vektorkomponenten
-$x_1,\dots,x_k$ spiegeln die Register; zwei Zusatzkomponenten $p$ und $s$
-kodieren den Programmzähler $p$ (einmal als „Zeile aktiv"-Markierung) und
-einen Sicherheits-/Testzähler. Ein Inc-Befehl in Zeile $i$ wird zu einem
-Vektor mit $+1$ in $r_j$, $-1$ bei $p=i$, $+1$ bei $p=i'$ (Folgezeile):
-dieser Vektor ist genau dann zulässig (Nichtnegativität), wenn die
-Maschine in Zeile $i$ steht. Dec/Branch wird zu zwei Vektoren: einer
-pruft über einen Hilfszähler $s$, ob $r_j>0$ (addiert solange), der
-andere behandelt den Nullfall; die Reihenfolge in der Liste erzwingt die
-Fallentscheidung („first fit"). Da nur Vektoren addiert werden, deren
-Anwendung die Nichtnegativität wahrt, ist jede Minsky-Programmzeile
-getreu simulierbar; mit Problem 3.1 folgt die Behauptung.
+Simulate a Minsky machine with $k$ registers: the vector components
+$x_1,\dots,x_k$ mirror the registers; two extra components $p$ and $s$
+encode the program counter $p$ (as an "active line" marker) and an
+auxiliary test counter. An inc instruction in line $i$ becomes a vector with
+$+1$ in $r_j$, $-1$ at $p=i$, $+1$ at $p=i'$ (successor line): this vector
+is admissible (preserves non-negativity) exactly when the machine is in
+line $i$. Dec/branch becomes two vectors: one tests via the auxiliary
+counter $s$ whether $r_j>0$, the other handles the zero case; the order of
+the list enforces the case decision ("first fit"). Since only vectors whose
+application preserves non-negativity are added, every Minsky program line
+is faithfully simulated; with Problem 3.1 the claim follows.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \clearpage
@@ -813,20 +787,20 @@ problem.)
 \end{ncproblem}
 
 \begin{solutionbox}
-Kodiere den Vektorspiel-Zustand $(x_1,\dots,x_{k+2})$ als
-$m=2^{x_1}3^{x_2}5^{x_3}\cdots p_{k+2}^{x_{k+2}}$ (Primzahl-Exponenten).
-Der Vektor $v=(v_1,\dots)$ wird zur rationalen Zahl
-$q_v=\prod_jp_j^{-v_j}\cdot2^{w}$ mit einem Zusatzfaktor, der die
-Reihenfolge („erste passende" $\to$ Division restlos) kodiert:
-$q_vm$ ist genau dann ganz, wenn die Anwendung von $v$ die
-Nichtnegativität wahrt. Die Fractran-Liste in derselben Reihenfolge wie
-die Vektorliste simuliert das Vektorspiel exakt. Start $2^n$ heißt
-$x_1=n$, Rest 0; Zwischenschritte sind keine Zweierpotenzen, solange
-andere Exponenten positiv sind; das Halten in $2^{f(n)}$ entspricht dem
-Zielzustand $(f(n),0,\dots,0)$. Mit Problem 3.2 folgt die Behauptung.
+Encode the vector-game state $(x_1,\dots,x_{k+2})$ as
+$m=2^{x_1}3^{x_2}5^{x_3}\cdots p_{k+2}^{x_{k+2}}$ (prime exponents). The
+vector $v=(v_1,\dots)$ becomes the rational number
+$q_v=\prod_jp_j^{-v_j}\cdot2^{w}$ with an extra factor encoding the
+ordering ("first applicable" $\to$ exact division): $q_vm$ is an integer
+exactly when applying $v$ preserves non-negativity. The Fractran list, in
+the same order as the vector list, simulates the vector game exactly.
+Start $2^n$ means $x_1=n$, the rest 0; intermediate steps are not powers of
+two as long as other exponents are positive; halting at $2^{f(n)}$
+corresponds to the target state $(f(n),0,\dots,0)$. With Problem 3.2 the
+claim follows.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \clearpage
@@ -837,18 +811,17 @@ decide whether such a dynamical system ever reaches 1.
 \end{ncproblem}
 
 \begin{solutionbox}
-Reduktion vom Halteproblem: nach Problem 3.3 gibt es zu jeder
-Turingmaschine $M$ und Eingabe $n$ ein Fractran-Programm $P$, das ab
-$2^n$ genau dann die Zweierpotenz $2^{f(n)}$ erreicht (und dort
-``hält", d.\,h.\ keine Regel mehr passt), wenn $M$ auf $n$ hält; der
-Zustand 1 (oder eine feste Zweierpotenz) wird als Haltezustand
-kodierbar, etwa indem eine Halte-Regel den Zustand auf
-$m=2^0=1$ abbildet und keine weitere Regel auf 1 passt (alle $q_i$
-mit Nenner $>1$). Ein Entscheidungsverfahren „erreicht das System
-je die 1?" würde also das Halteproblem entscheiden, Widerspruch.
+Reduction from the halting problem: by Problem 3.3, for every Turing
+machine $M$ and input $n$ there is a Fractran program $P$ that, started at
+$2^n$, reaches the power of two $2^{f(n)}$ (and "halts" there, i.e.\ no
+further rule applies) exactly when $M$ halts on $n$; the state 1 (or a
+fixed power of two) can be encoded as the halting state, e.g.\ by a halting
+rule that maps the state to $m=2^0=1$ on which no further rule applies (all
+$q_i$ with denominator $>1$). A decision procedure "does the system ever
+reach 1?" would therefore decide the halting problem, a contradiction.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \clearpage
@@ -861,29 +834,20 @@ ancilla bits.
 \end{ncproblem}
 
 \begin{solutionbox}
-Schaltung aus 1- und 2-Bit-reversiblen Gattern mit Ancillas ist eine
-Permutation $\pi$ auf $\{0,1\}^n$, die sich als Produkt von Transpositionen
-schreiben lässt, die jeweils höchstens 2 Bits verändern. Die
-Hammingdistanz zwischen Ein- und Ausgabevektor ändert sich pro Gate
-um höchstens 2: Gates sind „lokal". Betrachte die Funktion $f$, die
-alle drei Bits eines Tripels invertiert ($000\to111$), sonst nichts
-tut (Verknüpfung mit Konstanten): um von $000\dots$ zu $111\dots$ zu
-kommen, müssen drei Bits gleichzeitig flippen; Permutationen aus
-2-Bit-Gattern, die ancilla-invariant sind, bewahren die Parität
-$\bigoplus_{i=1}^nx_i$ der Bitsumme modulo 2? Bessere Paritäts-Def:
-2-Bit-reversible Gattern (CNOT, SWAP, NOT) erzeugen genau die
-linearen (bzw.\ mit NOT affine) Permutationen auf $\mathbb{Z}_2^n$;
-sie können keine nichtlineare Funktion wie den Toffoli
-($c\oplus=ab$) erzeugen, denn die Zusammensetzung affiner Abbildungen
-ist affin, und Ancillas in Standardzuständen liefern am Ausgang nur
-affine Funktionen der Eingabe. Der Toffoli ist nicht affin
-($ab\oplus c$), folglich nicht simulierbar; mit ihm (NAND+FANOUT,
-Abschnitt 3.2.5) berechenbare Funktionen sind es ebenfalls nicht
-alle. Damit ist der Toffoli (und jede dreibit-reversible Nichtaffine
-Funktion) mit 1- und 2-Bit-Gattern nicht darstellbar.
+A circuit of 1- and 2-bit reversible gates with ancillas is a permutation
+on $\{0,1\}^n$ that changes at most 2 bits per gate. Now, 2-bit reversible
+gates (CNOT, SWAP, NOT) generate exactly the linear (resp., with NOT,
+affine) permutations on $\mathbb{Z}_2^n$; they cannot generate a nonlinear
+function such as the Toffoli ($ab\oplus c$), because the composition of
+affine maps is affine, and ancillas prepared in standard states yield only
+affine functions of the input at the output. The Toffoli is not affine,
+hence not simulable; consequently not all functions computable with it
+(NAND+FANOUT, Section 3.2.5) can be computed this way. Thus the Toffoli
+(and any non-affine three-bit reversible function) cannot be represented
+with 1- and 2-bit gates.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \clearpage
@@ -901,24 +865,20 @@ approximation algorithm can exist unless P $=$ NP.
 \end{ncproblem}
 
 \begin{solutionbox}
-Beweis: Falls $G$ einen Hamiltonschen Kreis hat, hat die TSP-Instanz eine
-Tour der Länge $n=|V|$ (alle Kanten haben Abstand 1). Die Länge jeder
-anderen Tour ist mindestens $(\lceil r\rceil|V|+1)>rn$: jede Tour ohne
-HC-Eigenschaft nutzt mindestens eine Nicht-Kante. Der
-Approximationsalgorithmus mit Faktor $r$ liefert also eine Tour mit
-Länge $\le r\cdot n$; nur die HC-Tour erfüllt das, also gibt der
-Algorithmus genau im Fall der Existenz einen Hamiltonkreis zurück
-(er liefert die Tour, und aus ihr liest man den Kreis ab). Gibt es
-keinen HC, so ist jede Tour länger als $\lceil r\rceil|V|$, der
-Algorithmus kann nichts Kürzeres ausgeben. Damit würde ein solcher
-Approximationsalgorithmus HC (NP-vollständig) in Polynomialzeit
-entscheiden: P $=$ NP. Da TSP-Instanzen hier ungerichtete Distanzen
-mit Dreiecksungleichung? (sie sind es, da die großen Distanzen
-dominieren) gilt die Aussage insbesondere für die üblichen
-Einschränkungen von TSP-Approximation.
+Proof: if $G$ has a Hamiltonian cycle, the TSP instance has a tour of
+length $n=|V|$ (all edges have distance 1). The length of any other tour is
+at least $(\lceil r\rceil|V|+1)>rn$: every tour without the HC property
+uses at least one non-edge. The approximation algorithm with factor $r$
+therefore returns a tour of length $\le r\cdot n$; only the HC tour
+satisfies this, so the algorithm returns a Hamiltonian cycle exactly in the
+case that one exists (it returns the tour, and the cycle is read off from
+it). If no HC exists, every tour is longer than $\lceil r\rceil|V|$, and
+the algorithm cannot output anything shorter. Such an approximation
+algorithm would therefore decide HC (NP-complete) in polynomial time:
+P $=$ NP.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \clearpage
@@ -931,21 +891,20 @@ the same class of functions as is computable on an ordinary Turing machine.
 \end{ncproblem}
 
 \begin{solutionbox}
-Bennetts Konstruktion (1973): verwende ein dreibändiges Modell. Band 1:
-Eingabe; Band 2: Geschichte („history tape"), auf der jeder Rechenschritt
-die Vorgänger-Konfiguration protokolliert; Band 3: Ausgabe. Vorwärtslauf:
-die Maschine läuft die normale (ggf.\ irreversible) Simulation, schreibt
-aber jeden Schritt mit; dadurch ist jeder Schritt global reversibel
-(Aus Konfiguration + Historie ist der Vorgänger eindeutig rekonstruierbar).
-Danach wird das Ergebnis kopiert, und die Maschine läuft die Rechnung
-rückwärts ab („uncompute"), wobei die Historie Band für Band wieder
-gelöscht wird. Endzustand: $(x,f(x),0)$ -- reversible Berechnung ohne
-von $x$ abhängigen Müll. Aufwand: verdoppelte Laufzeit, linear
-zusätzlicher Platz für die Historie (zwischendurch); die Klasse der
-berechenbaren Funktionen ändert sich nicht.
+Bennett's construction (1973): use a three-tape model. Tape 1: input;
+tape 2: history tape, on which every computation step logs the preceding
+configuration; tape 3: output. Forward pass: the machine performs the
+normal (possibly irreversible) simulation but logs every step; each step is
+then globally reversible (from the configuration plus history the
+predecessor is uniquely reconstructible). Then the result is copied out,
+and the machine runs the computation backwards ("uncompute"), erasing the
+history tape step by step. Final state: $(x,f(x),0)$ -- a reversible
+computation without input-dependent garbage. Cost: doubled running time,
+linear extra space for the history (intermediately); the class of
+computable functions is unchanged.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \clearpage
@@ -955,22 +914,17 @@ super-polynomial number of Boolean gates to compute.
 \end{ncproblem}
 
 \begin{solutionbox}
-Forschungsproblem, offen im strengen Sinne (Kandidaten sind bekannt,
-Beweise fehlen). Naturliche Kandidaten: (i) die mittlere Bitfunktion
-(Majority) ist gerade noch polynomial; klassisch als Kandidat: die
-Funktion, die einem $n$-Bit-Prüfwert $\dots$ -- etablierte Kandidaten
-sind z.\,B.\ Schaltungsuntere-Schranken für $\mathrm{MOD}_m$ mit $m$
-nicht Zweierpotenz (SMS-Klasse, benötigt Superpolynomialzahl von
-$\mathrm{ACC}^0$-Gattern), oder die Umkehrfunktion von
-Kryptographie-Primitiven. Beweisbar super-polynomiell in allgemeinen
-Modellen ist nach der Schaltungsunteren-Schranke von Aufgabe 3.16
-nur eine abstrakt definierte Funktion; eine „natural" Klasse zu
-nennen und zu beweisen ist gerade das offene Problem der
-Schaltungs-Komplexität (vgl. „Natural Proofs"-Barriere von
-Razborov--Rudich).
+A research problem, open in the strict sense (candidates are known, proofs
+are missing). Established candidates include circuit lower bounds for
+$\mathrm{MOD}_m$ with $m$ not a power of two (requiring super-polynomially
+many $\mathrm{ACC}^0$ gates), or the inversion of cryptographic
+primitives. Provably super-polynomial in general models is, by the circuit
+lower bound of Exercise 3.16, only an abstractly defined function; naming
+and proving a "natural" class is precisely the open problem of circuit
+complexity (cf.\ the "Natural Proofs" barrier of Razborov--Rudich).
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \clearpage
@@ -992,22 +946,19 @@ operating reversibly in polynomial space is equal to PSPACE.
 \end{ncproblem}
 
 \begin{solutionbox}
-QSAT ist rekursiv über $n$ entscheidbar: belege $x_1$ beide Male und
-werte die verbleibende Formel ($n-1$ Variablen, mit vertauschten
-$\exists/\forall$) aus; die Rekursionstiefe ist $n$, der Platzbedarf
-pro Ebene $O(\mathrm{Länge}(\varphi))$: insgesamt polynomieller
-Platz. Reversibilisierung: die rekursive Auswertung ist eine
-deterministische Berechnung in polynomiellem Platz; nach der
-Bennett-Lecerf-Technik (Problem 3.7) lässt sich jede
-platzpolynomielle Berechnung reversibel simulieren, wobei der Platz
-höchstens um einen polynomiellen Faktor wächst (Historie kann
-reversibel gelöscht werden, da Platz polynomial ist). Also ist QSAT
-reversibel in Polynomialzeit-Platz lösbar; da QSAT PSPACE-vollständig
-ist und die reversible Simulation von Reduktionen erhalten bleibt,
-gilt reversible-PSPACE $=$ PSPACE.
+QSAT is decidable recursively over $n$: assign $x_1$ both ways and evaluate
+the remaining formula ($n-1$ variables, with $\exists/\forall$ swapped); the
+recursion depth is $n$, the space per level $O(\text{length}(\varphi))$:
+polynomial space overall. Reversibilization: the recursive evaluation is a
+deterministic computation in polynomial space; by the Bennett--Lecerf
+technique (Problem 3.7) any polynomial-space computation can be simulated
+reversibly with at most a polynomial factor of extra space (the history can
+be erased reversibly because space is polynomial). So QSAT is solvable
+reversibly in polynomial space; since QSAT is PSPACE-complete and reversible
+simulation preserves reductions, reversible-PSPACE $=$ PSPACE.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \clearpage
@@ -1023,26 +974,21 @@ prime numbers is in $\mathbf{P}$.
 \end{ncproblem}
 
 \begin{solutionbox}
-Konstruktion: (1) berechne reversibel die $n$-te Primzahl, indem
-Zahlen $k\le p_n$ der Reihe nach auf Teilbarkeit durch kleine Faktoren
-geprüft und ein Zähler mitgeführt wird ($O(n)$ Prüfungen, reversible
-Arithmetik mit Uncomputation, Platz $O(\log^2n)$ Ancillas für
-Zwischenwerte); (2) multipliziere $p_m\cdot p_n$ mit reversibler
-Schulmultiplikation. Ancilla-Bedarf: polynomial in $\log n$, z.\,B.\
-$O(\log^2 n)$ Bits. Entscheidender Teil: gäbe es eine solche Schaltung
-mit nur $O(\log\log n)$ Ancillas, so könnte man mit der Methode
-„try all splits" faktorisieren: teste für alle $m\le n$ (nur
-$O(\log n)$ Bits, aufzählbar in Polynomialzeit), ob $p_m$ das Produkt
-$p_mp_n$ teilt -- jeder Test ist eine polynomielle reversible
-Berechnung; insgesamt Polynomialzeit in $\log(p_mp_n)$. Damit wäre
-Faktorisierung in P. Die Pointe: die Ancilla-Schranke macht den
-Unterschied, denn der „Quanten-Overhead" der reversiblen Simulation
-wird durch die Exponentialzeit-Suche nach $m$ nur dann nicht
-zerstört, wenn der Ancilla-Bedarf so klein ist, dass die klassische
-Exhaustivsuche über $m$ polynomiell bleibt (im Quantenfall übernimmt
-das Shor-Verfahren diese Suche, Kapitel 5).
+Construction: (1) compute the $n$th prime reversibly by testing numbers
+$k\le p_n$ in order for divisibility by small factors while keeping a
+counter ($O(n)$ tests, reversible arithmetic with uncomputation, space
+$O(\log^2 n)$ ancillas for intermediate values); (2) multiply $p_m\cdot
+p_n$ with reversible school multiplication. Ancilla requirement:
+polynomial in $\log n$, e.g.\ $O(\log^2 n)$ bits. The decisive part: if such
+a circuit with only $O(\log\log n)$ ancillas existed, one could factor by
+"trying all splits": test for all $m\le n$ (only $O(\log n)$ bits,
+enumerable in polynomial time) whether $p_m$ divides the product $p_mp_n$ --
+each test is a polynomial-time reversible computation; overall polynomial
+time in $\log(p_mp_n)$. Factoring would then be in P. The point: the
+ancilla bound makes the difference; in the quantum case Shor's algorithm
+performs this search (Chapter 5).
 \end{solutionbox}
 
-
+\bigskip
 
 \end{document}

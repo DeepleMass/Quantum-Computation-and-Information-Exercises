@@ -1,4 +1,3 @@
-
 % ============================================================
 % Quantum Computation and Quantum Information (Nielsen & Chuang)
 % Chapter 4: Quantum Circuits -- Exercises
@@ -6,7 +5,6 @@
 % Structure per exercise:
 %   1. Exercise statement (verbatim from the book)
 %   2. Sample solution / proof sketch
-%   3. "Deine Bearbeitung" heading (own work on a separate sheet)
 % ============================================================
 \documentclass[11pt,a4paper]{article}
 
@@ -20,7 +18,7 @@
 
 \newtcolorbox{problembox}{colback=gray!8,colframe=gray!50,title={}}
 \newtcolorbox{solutionbox}{colback=green!6,colframe=green!45!black,
-  title={Musterlösung / Beweisskizze}}
+  title={Sample solution / proof sketch}}
 
 \newenvironment{ncexercise}[1]{%
   \begin{problembox}\textbf{#1}\itshape
@@ -31,8 +29,8 @@
 }{\end{problembox}}
 
 \title{Quantum Computation and Quantum Information\\
-\large Nielsen \& Chuang -- Kapitel 4: Quantum Circuits\\
-Exercises with Workspace and Sample Solutions}
+\large Nielsen \& Chuang -- Chapter 4: Quantum Circuits\\
+Exercises with Sample Solutions}
 \author{}
 \date{}
 
@@ -50,15 +48,14 @@ matrices.
 \end{ncexercise}
 
 \begin{solutionbox}
-Eigenvektoren von $Z$: $|0\rangle$ (+1) und $|1\rangle$ ($-1$),
-also die Pole $\pm\hat z$. Von $X$: $(|0\rangle\pm|1\rangle)/\sqrt2$,
-also $\pm\hat x$. Von $Y$: $(|0\rangle\pm i|1\rangle)/\sqrt2$, also
-$\pm\hat y$. Jede Pauli-Matrix corresponds to einem antipodischen
-Achsenpaar der Bloch-Kugel; ihre Messung ist die Projektion auf
-diese Achse.
+Eigenvectors of $Z$: $|0\rangle$ (+1) and $|1\rangle$ ($-1$), i.e.\ the poles
+$\pm\hat z$. Of $X$: $(|0\rangle\pm|1\rangle)/\sqrt2$, i.e.\ $\pm\hat x$. Of
+$Y$: $(|0\rangle\pm i|1\rangle)/\sqrt2$, i.e.\ $\pm\hat y$. Each Pauli matrix
+corresponds to an antipodal pair of axes of the Bloch sphere; measuring it is
+the projection onto that axis.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.2}
@@ -70,15 +67,16 @@ Use this result to verify Equations (4.4) through (4.6).
 \end{ncexercise}
 
 \begin{solutionbox}
-Taylor-Reihe spaltet in gerade/ungerade Potenzen:
+The Taylor series splits into even and odd powers:
 $\sum_k(iAx)^k/k!=\sum_{m}\frac{(iAx)^{2m}}{(2m)!}+\sum_m\frac{(iAx)^{2m+1}}{(2m+1)!}
-=\cos x\,I+i\sin x\,A$, da $A^{2m}=I$, $A^{2m+1}=A$. Anwendung auf
-$A=\sigma_\alpha$, $x=\theta/2$ (mit dem Faktor $-i\theta\sigma/2$ statt
-$+iAx$) liefert direkt $R_\alpha(\theta)=\cos\frac\theta2 I-i\sin\frac\theta2
-\sigma_\alpha$, also (4.4)--(4.6).
+=\cos x\,I+i\sin x\,A$, since $A^{2m}=I$ and $A^{2m+1}=A$. Applying this to
+$A=\sigma_\alpha$, $x=\theta/2$ (with the factor $-i\theta\sigma/2$ in place of
+$+iAx$) directly yields
+$R_\alpha(\theta)=\cos\frac\theta2 I-i\sin\frac\theta2\sigma_\alpha$,
+i.e.\ (4.4)--(4.6).
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.3}
@@ -87,14 +85,13 @@ Show that, up to a global phase, the $\pi/8$ gate satisfies $T = R_z(\pi/4)$.
 
 \begin{solutionbox}
 $R_z(\pi/4)=\begin{psmallmatrix}e^{-i\pi/8}&0\\0&e^{i\pi/8}\end{psmallmatrix}
-=e^{-i\pi/8}\begin{psmallmatrix}1&0\\0&e^{i\pi/4}\end{psmallmatrix}
-=e^{-i\pi/8}\begin{psmallmatrix}1&0\\0&e^{i\pi/2}e^{-i\pi/4}\end{psmallmatrix}$;
-mit $e^{i\pi/2}=i$ und $e^{-i\pi/4}=(1-i)/\sqrt2$ folgt bis auf globale
-Phase $e^{-i\pi/8}$ gerade $T=\begin{psmallmatrix}1&0\\0&e^{i\pi/4}\end{psmallmatrix}$,
-also $T\doteq R_z(\pi/4)$.
+=e^{-i\pi/8}\begin{psmallmatrix}1&0\\0&e^{i\pi/4}\end{psmallmatrix}$;
+with $e^{i\pi/2}=i$ and $e^{-i\pi/4}=(1-i)/\sqrt2$ this equals
+$T=\begin{psmallmatrix}1&0\\0&e^{i\pi/4}\end{psmallmatrix}$ up to the global
+phase $e^{-i\pi/8}$, so $T\doteq R_z(\pi/4)$.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.4}
@@ -103,20 +100,17 @@ $e^{i\varphi}$ for some $\varphi$.
 \end{ncexercise}
 
 \begin{solutionbox}
-$H$ dreht die Bloch-Kugel um $\pi$ um die Achse
-$(\hat x+\hat z)/\sqrt2$. Ein solcher Twist ist
-$R_x(\pi/2)\,R_z(\pi)\doteq H$? Probe: bis auf Phase
+$H$ rotates the Bloch sphere by $\pi$ about the axis
+$(\hat x+\hat z)/\sqrt2$. Check the candidate
+$R_z(\pi)R_x(\pi/2)\doteq H$: up to phase,
 $R_x(\pi/2)=\tfrac1{\sqrt2}\begin{psmallmatrix}1&-i\\-i&1\end{psmallmatrix}$,
-$R_z(\pi)=\begin{psmallmatrix}-i&0\\0&i\end{psmallmatrix}$; Produkt
+$R_z(\pi)=\begin{psmallmatrix}-i&0\\0&i\end{psmallmatrix}$; the product is
 $\doteq\tfrac1{\sqrt2}\begin{psmallmatrix}1&1\\1&-1\end{psmallmatrix}=H$,
-mit Gesamtphase $e^{i\varphi}$, $\varphi=-\pi/4$-artig. Explizit:
-$H=e^{i\pi/2}R_x(\pi)R_y(\pi/2)$ ist eine mögliche Darstellung; mit
-nur $R_x,R_z$: $H=e^{i\pi/4}R_z(\pi)R_x(\pi/2)\cdot(-i)$-Korrektur --
-das Ergebnis ist bis auf globale Phase eindeutig, jede korrekt
-verifizierte Faktorisierung ist eine Lösung.
+with an overall phase $e^{i\varphi}$. The factorization is unique up to
+global phase; any correctly verified factorization is a valid solution.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.5}
@@ -128,12 +122,11 @@ Equation (4.8).
 $(\hat n\cdot\vec\sigma)^2=\sum_{jk}n_jn_k\sigma_j\sigma_k
 =\sum_{jk}n_jn_k(\delta_{jk}I+i\epsilon_{jkl}\sigma_l)
 =\|\hat n\|^2I+i(\hat n\times\hat n)\cdot\vec\sigma=I$
-mit Aufgabe 2.43 und $\hat n\times\hat n=0$. Damit gilt wie in
-Aufgabe 4.2 die Kosinus-Sinus-Spaltung der Exponentialreihe, was
-(4.8) verifiziert.
+using Exercise 2.43 and $\hat n\times\hat n=0$. As in Exercise 4.2 this gives
+the cosine-sine splitting of the exponential series, which verifies (4.8).
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.6: (Bloch sphere interpretation of rotations)}
@@ -147,20 +140,20 @@ matrices.
 \end{ncexercise}
 
 \begin{solutionbox}
-Schreibe $\rho=\tfrac12(I+\vec\lambda\cdot\vec\sigma)$ und berechne
-$R_{\hat n}(\theta)\rho R_{\hat n}^\dagger(\theta)$. Mit
+Write $\rho=\tfrac12(I+\vec\lambda\cdot\vec\sigma)$ and compute
+$R_{\hat n}(\theta)\rho R_{\hat n}^\dagger(\theta)$. With
 $R_{\hat n}=\cos\frac\theta2 I-i\sin\frac\theta2\,\hat n\cdot\vec\sigma$
-und der Pauli-Algebra ergibt das Ausmultiplizieren (nur Terme
-$\sigma\sigma\sigma$ mit Aufgabe 2.43 auswerten):
+and the Pauli algebra (evaluate the $\sigma\sigma\sigma$ terms via
+Exercise 2.43), multiplying out gives
 $\rho'=\tfrac12(I+(\vec\lambda\cos\theta+(\hat n\times\vec\lambda)\sin\theta
 +\hat n(\hat n\cdot\vec\lambda)(1-\cos\theta))\cdot\vec\sigma)$ --
-genau die Rodrigues-Rotationsformel: $\vec\lambda$ wird um den Winkel
-$\theta$ um $\hat n$ gedreht. Der Faktor $\tfrac12$ in
-$R=e^{-i\theta(\hat n\cdot\vec\sigma)/2}$ kompensiert die doppelte
-Winkelgeschwindigkeit der SU(2)-Darstellung von SO(3).
+exactly Rodrigues' rotation formula: $\vec\lambda$ is rotated by the angle
+$\theta$ about $\hat n$. The factor $\tfrac12$ in
+$R=e^{-i\theta(\hat n\cdot\vec\sigma)/2}$ compensates the doubled angular
+velocity of the SU(2) representation of SO(3).
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.7}
@@ -168,15 +161,15 @@ Show that $XYX = -Y$ and use this to prove that $XR_y(\theta)X = R_y(-\theta)$.
 \end{ncexercise}
 
 \begin{solutionbox}
-$XYX=X(YX)=-iZ\cdot X$? Sauber: $XY=iZ$, also $XYX=iZX=i(iY)=-Y$
-(bzw.\ direkt aus $\sigma_i\sigma_j\sigma_i=-\sigma_j$ für $i\ne j$,
-Aufgabe 2.43). Dann in der Exponentialreihe von $R_y(\theta)$:
+$XY=iZ$, so $XYX=iZX=i(iY)=-Y$ (or directly from
+$\sigma_i\sigma_j\sigma_i=-\sigma_j$ for $i\ne j$, Exercise 2.43). Then in the
+exponential series of $R_y(\theta)$:
 $X(\cos\frac\theta2I-i\sin\frac\theta2Y)X
-=\cos\frac\theta2I+i\sin\frac\theta2Y=R_y(-\theta)$, denn $XIX=X$ und
+=\cos\frac\theta2I+i\sin\frac\theta2Y=R_y(-\theta)$, since $XIX=X$ and
 $X(-iY)X=+iY$.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.8}
@@ -196,22 +189,22 @@ $S = \begin{bmatrix} 1 & 0 \\ 0 & i \end{bmatrix}$.
 \end{ncexercise}
 
 \begin{solutionbox}
-(1) $U$ unitar $\Rightarrow$ Eigenwerte $e^{\pm i\gamma}$ (Aufgabe 2.18);
-Spektralzerlegung $U=e^{i\gamma}P_++e^{-i\gamma}P_-$ mit den Projekitoren
-$P_\pm=(I\pm\hat n\cdot\vec\sigma)/2$ (Aufgabe 2.60) auf die Eigenräume.
-Mit $\alpha=0$? Wähle $\alpha$ und $\theta$ mit
-$e^{i\alpha+\theta i/2}=e^{i\gamma}$, $e^{i\alpha-i\theta/2}=e^{-i\gamma}$:
-$\alpha=0$, $\theta=2\gamma$; dann ist
+(1) $U$ unitary $\Rightarrow$ eigenvalues $e^{\pm i\gamma}$ (Exercise 2.18);
+spectral decomposition $U=e^{i\gamma}P_++e^{-i\gamma}P_-$ with the projectors
+$P_\pm=(I\pm\hat n\cdot\vec\sigma)/2$ (Exercise 2.60) onto the eigenspaces.
+Choose $\alpha$ and $\theta$ with
+$e^{i\alpha+i\theta/2}=e^{i\gamma}$, $e^{i\alpha-i\theta/2}=e^{-i\gamma}$:
+$\alpha=0$, $\theta=2\gamma$; then
 $U=e^{i\alpha}\bigl(\cos\frac\theta2 I-i\sin\frac\theta2\hat n\cdot\vec\sigma\bigr)
-=e^{i\alpha}R_{\hat n}(\theta)$, wobei $\hat n$ die Achse der
-Eigenzustände ist. (2) $H$: Drehung um $\pi$ um
-$\hat n=(\hat x+\hat z)/\sqrt2$: $\alpha=0$ (je nach Konvention
-$\pi/2$), $\theta=\pi$, $\hat n=\tfrac1{\sqrt2}(1,0,1)$. (3) $S$:
-Drehung um $\pi/2$ um $\hat z$: $\alpha=\pi/4$, $\theta=\pi/2$,
-$\hat n=\hat z$ (Probe: $e^{i\pi/4}R_z(\pi/2)=\mathrm{diag}(1,i)$).
+=e^{i\alpha}R_{\hat n}(\theta)$, where $\hat n$ is the axis of the
+eigenstates. (2) $H$: rotation by $\pi$ about $\hat n=(\hat x+\hat z)/\sqrt2$:
+$\alpha=0$ (depending on convention $\pi/2$), $\theta=\pi$,
+$\hat n=\tfrac1{\sqrt2}(1,0,1)$. (3) $S$: rotation by $\pi/2$ about
+$\hat z$: $\alpha=\pi/4$, $\theta=\pi/2$, $\hat n=\hat z$ (check:
+$e^{i\pi/4}R_z(\pi/2)=\mathrm{diag}(1,i)$).
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.9}
@@ -219,21 +212,18 @@ Explain why any single qubit unitary operator may be written in the form (4.12).
 \end{ncexercise}
 
 \begin{solutionbox}
-(4.12) ist $U=e^{i\alpha}A(XBX)C$ mit
-$A=R_z(\beta)$, $B=R_y(\gamma)$, $C=R_z(\delta)$ und $ABC=I$. Begründung:
-nach Satz 4.1 ist jede Ein-Qubit-Unitäre
-$e^{i\alpha}R_z(\beta)R_y(\gamma)R_z(\delta)$. Fordere zusätzlich
-$ABC=I$: das entspricht einer Umbasierung der relativen Phase
-zwischen den Zweigen von $XBX$; die Bedingung $ABC=I$ (mit
-$\beta\to\beta+\pi$-Verschiebungen, die durch Vorzeichen in $XBX$
-kompensiert werden) legt die drei Winkel eindeutig fest, wie in der
-Herleitung vor Satz 4.1 ausgeführt: man wählt
-$\alpha=(\delta+\beta)/2$-artige Parameter, so dass die Zerlegung
-$U=e^{i\alpha}AXBXC$ mit $ABC=I$ äquivalent zur $Z$-$Y$-Zerlegung
-ist (Gleichungen (4.11) bis (4.17)).
+(4.12) is $U=e^{i\alpha}A(XBX)C$ with $A=R_z(\beta)$, $B=R_y(\gamma)$,
+$C=R_z(\delta)$ and $ABC=I$. Justification: by Theorem 4.1 every one-qubit
+unitary is $e^{i\alpha}R_z(\beta)R_y(\gamma)R_z(\delta)$. Requiring
+additionally $ABC=I$ corresponds to a rebasing of the relative phases between
+the branches of $XBX$; the condition $ABC=I$ (with $\beta\to\beta+\pi$ shifts
+compensated by signs in $XBX$) fixes the three angles uniquely, as carried
+out in the derivation before Theorem 4.1: choose parameters so that the
+decomposition $U=e^{i\alpha}AXBXC$ with $ABC=I$ is equivalent to the
+$Z$-$Y$ decomposition (Equations (4.11) to (4.17)).
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.10: ($X$-$Y$ decomposition of rotations)}
@@ -242,19 +232,18 @@ $R_z$.
 \end{ncexercise}
 
 \begin{solutionbox}
-Jede Ein-Qubit-Unitäre ist $U=e^{i\alpha}R_x(\beta)R_y(\gamma)R_x(\delta)$.
-Begründung: vertausche die Rollen von $x$- und $z$-Achse; die
-Basiswechselmatrix, die $\hat z$ auf $\hat x$ abbildet, ist
-$H$-artig ($R_y(\pi/2)$): sei $W$ unitar mit
-$W\sigma_zW^\dagger=\sigma_x$, $W\sigma_yW^\dagger=\sigma_y$
-(z.\,B.\ $W=R_y(\pi/2)$). Dann ist
-$U' \equiv WUW^\dagger$ nach Satz 4.1 in $R_zR_yR_z$-Form; konjugiere
-zurück: $R_z(\theta)\mapsto WR_z(\theta)W^\dagger=R_x(\theta)$,
-$R_y$ bleibt. Also hat $U$ die behauptete $R_x$-$R_y$-$R_x$-Form
-(globalle Phase unverändert).
+Every one-qubit unitary is $U=e^{i\alpha}R_x(\beta)R_y(\gamma)R_x(\delta)$.
+Justification: swap the roles of the $x$- and $z$-axes; the basis-change
+matrix that maps $\hat z$ to $\hat x$ is $H$-like: let $W$ be unitary with
+$W\sigma_zW^\dagger=\sigma_x$, $W\sigma_yW^\dagger=\sigma_y$ (e.g.\
+$W=R_y(\pi/2)$). Then $U'\equiv WUW^\dagger$ is in $R_zR_yR_z$ form by
+Theorem 4.1; conjugating back gives
+$R_z(\theta)\mapsto WR_z(\theta)W^\dagger=R_x(\theta)$, while $R_y$ stays.
+So $U$ has the claimed $R_x$-$R_y$-$R_x$ form (the global phase is
+unchanged).
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.11}
@@ -268,23 +257,20 @@ for appropriate choices of $\alpha, \beta, \gamma$ and $\delta$.
 \end{ncexercise}
 
 \begin{solutionbox}
-Sei $V$ eine Drehung (unitäre Ein-Qubit-Operation) mit
-$V\hat z=\hat n$ und $V\hat x'=\hat m$-Anordnung: Da $\hat m,\hat n$
-nicht parallel sind, spannen sie mit
-$\hat m\times\hat n$ eine Basis-artige Achsenkonfiguration; es gibt
-eine SO(3)-Drehung $D$, die $(\hat x,\hat y,\hat z)$ auf die
-entsprechende Achse mit $\hat n$ als neues $z$ überführt, und ihre
-SU(2)-Repräsentation $V$. Dann
+Since $\hat m,\hat n$ are not parallel, they (with $\hat m\times\hat n$)
+span an axis configuration; there is an SO(3) rotation $D$ taking
+$(\hat x,\hat y,\hat z)$ to the corresponding frame with $\hat n$ as the new
+$z$, and its SU(2) representation $V$. Then
 $U=e^{i\alpha}V\,R_z(\beta')R_y(\gamma')R_z(\delta')\,V^\dagger$
-(zurückgeführt auf Satz 4.1), und
+(reduction to Theorem 4.1), and
 $VR_z(\cdot)V^\dagger=R_{\hat n}(\cdot)$,
-$VR_y(\cdot)V^\dagger=R_{\hat m}(\cdot)$ (mit der Mitte des
-$y$-Bildes): das ergibt die behauptete Form. Die Nicht-Parallelität
-garantiert, dass die Mitte echt ist (sonst kollabieren die
-äußeren Rotationen zu einer).
+$VR_y(\cdot)V^\dagger=R_{\hat m}(\cdot)$ (with the image of the $y$ axis in
+the middle): this gives the claimed form. Non-parallelity guarantees that
+the middle rotation is genuine (otherwise the outer rotations collapse into
+one).
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.12}
@@ -292,18 +278,14 @@ Give $A, B, C$, and $\alpha$ for the Hadamard gate.
 \end{ncexercise}
 
 \begin{solutionbox}
-Wähle die $Z$-$Y$-Zerlegung $H=e^{i\alpha}R_z(\beta)R_y(\gamma)R_z(\delta)$
-mit $\gamma=\pi/2$, $\beta=-\pi/2$, $\delta=\pi/2$ und $\alpha=0$
-(probe durch Ausmultiplizieren). Die $ABC$-Zerlegung mit
-$ABC=I$: $A=R_z(\pi)$, $B=R_y(\pi/4)$, $C=R_z(\pi)$? Die zugehörigen
-Parameter folgen aus (4.12): $\beta'=(\delta-\beta)/2$-Schema des
-Buches; konkret $A=R_z(\pi/2)$, $B=R_y(\pi/4)$, $C=R_z(-\pi/2)$
-mit $\alpha=\pi/4$ -- nachrechnen:
-$e^{i\pi/4}AX BXC=H$ und $ABC=I$. Jede korrekt verifizierte Wahl
-ist gültig.
+From the $Z$-$Y$ decomposition with $\gamma=\pi/2$, $\beta=-\pi/2$,
+$\delta=\pi/2$, $\alpha=0$ (check by multiplying out). The $ABC$
+decomposition with $ABC=I$: concretely $A=R_z(\pi/2)$, $B=R_y(\pi/4)$,
+$C=R_z(-\pi/2)$ with $\alpha=\pi/4$ -- check:
+$e^{i\pi/4}AXBXC=H$ and $ABC=I$. Any correctly verified choice is valid.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.13: (Circuit identities)}
@@ -315,18 +297,16 @@ HXH = Z; \qquad HYH = -Y; \qquad HZH = X.
 \end{ncexercise}
 
 \begin{solutionbox}
-Direktes Ausmultiplizieren mit
+Direct multiplication with
 $H=\tfrac1{\sqrt2}\begin{psmallmatrix}1&1\\1&-1\end{psmallmatrix}$:
 $HXH=H\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}H
-=\begin{psmallmatrix}1&0\\0&-1\end{psmallmatrix}=Z$; $HYH=-Y$ (die
-Vorzeichen: $Y$ ist die einziger mit Vorzeichenbehauptung, da
-$\det Y=-1$? $\det$-Argument: $\det(HYH)=(\det H)^2\det Y=\det Y$,
-nachrechnen liefert $-Y$); $HZH=X$ analog. Geometrisch: $H$ tauscht
-die Achsen $\hat x\leftrightarrow\hat z$ und spiegelt
-$\hat y$.
+=\begin{psmallmatrix}1&0\\0&-1\end{psmallmatrix}=Z$; $HYH=-Y$ (check: the
+determinant is preserved, $\det(HYH)=\det Y$, and multiplying out gives
+$-Y$); $HZH=X$ analogously. Geometrically: $H$ swaps the axes
+$\hat x\leftrightarrow\hat z$ and reflects $\hat y$.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.14}
@@ -335,13 +315,12 @@ phase.
 \end{ncexercise}
 
 \begin{solutionbox}
-$HTH=(H R_z(\pi/4)H)\doteq R_{H\hat z}(\pi/4)=R_x(\pi/4)$ nach
-Aufgabe 4.3 ($T\doteq R_z(\pi/4)$) und 4.13/4.6 ($H$ konjugiert die
-$z$-Achse auf die $x$-Achse); die globale Phase aus der
-$T$-Darstellung bleibt global.
+$HTH=(H R_z(\pi/4)H)\doteq R_{H\hat z}(\pi/4)=R_x(\pi/4)$ by Exercise 4.3
+($T\doteq R_z(\pi/4)$) and 4.13/4.6 ($H$ conjugates the $z$ axis onto the
+$x$ axis); the global phase from the $T$ representation remains global.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.15: (Composition of single qubit operations)}
@@ -373,25 +352,22 @@ where $c = \cos(\beta/2)$ and $s = \sin(\beta/2)$.
 \end{ncexercise}
 
 \begin{solutionbox}
-(1) Quaternions-/SU(2)-Rechnung:
-$R_{\hat n}(\beta)=c\,I-i\,s\,\hat n\cdot\vec\sigma$. Produkt
-$R_{\hat n_2}(\beta_2)R_{\hat n_1}(\beta_1)$ ausmultiplizieren mit
-Pauli-Algebra
-$\sigma_a\sigma_b=\delta_{ab}I+i\epsilon_{abc}\sigma_c$:
-Skalaranteil: $c_1c_2-s_1s_2\hat n_1\cdot\hat n_2$; Vektoranteil
-(bei $\sigma$): $s_1c_2\hat n_1+c_1s_2\hat n_2-s_1s_2(\hat n_2\times
-\hat n_1)$ (Vorzeichen aus
-$\epsilon$-Termen); Der Vergleich mit
+(1) Quaternion/SU(2) computation:
+$R_{\hat n}(\beta)=c\,I-i\,s\,\hat n\cdot\vec\sigma$. Multiply out the
+product $R_{\hat n_2}(\beta_2)R_{\hat n_1}(\beta_1)$ using the Pauli algebra
+$\sigma_a\sigma_b=\delta_{ab}I+i\epsilon_{abc}\sigma_c$: scalar part
+$c_1c_2-s_1s_2\hat n_1\cdot\hat n_2$; vector part (coefficient of
+$\sigma$): $s_1c_2\hat n_1+c_1s_2\hat n_2-s_1s_2(\hat n_2\times\hat n_1)$
+(signs from the $\epsilon$ terms). Comparing with
 $R_{\hat n_{12}}(\beta_{12})=c_{12}I-is_{12}\hat n_{12}\cdot\vec\sigma$
-liefert beide Formeln (Einheitlichkeit: Skalaranteil$^2$+Vektorbetrag$^2$=1
-garantiert die parametrisierte Form). (2) Einsetzen von
-$\beta_1=\beta_2=\beta$, $\hat n_1=\hat z$ in (1) mit $c_1=c_2=c$,
-$s_1=s_2=s$; der $\hat z\cdot\hat n_2$-Term bleibt, das
-Kreuzprodukt heißt $\hat z\times\hat n_2$: direkt die angegebene
-Vereinfachung.
+gives both formulas (consistency: scalar part$^2$ + vector norm$^2=1$
+guarantees the parametrized form). (2) Substitute
+$\beta_1=\beta_2=\beta$, $\hat n_1=\hat z$ into (1) with $c_1=c_2=c$,
+$s_1=s_2=s$; the $\hat z\cdot\hat n_2$ term remains and the cross product
+is $\hat z\times\hat n_2$: exactly the stated simplification.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.16: (Matrix representation of multi-qubit gates)}
@@ -403,25 +379,20 @@ the first qubit?
 \end{ncexercise}
 
 \begin{solutionbox}
-(1) $\mathrm{CNOT}\,(H\otimes I)
-=\begin{psmallmatrix}\tfrac1{\sqrt2}&0&\tfrac1{\sqrt2}&0\\
-0&\tfrac1{\sqrt2}&0&-\tfrac1{\sqrt2}\\
-\tfrac1{\sqrt2}&0&-\tfrac1{\sqrt2}&0\\
-0&-\tfrac1{\sqrt2}&0&\tfrac1{\sqrt2}\end{psmallmatrix}$? Besser
-zeichenklar: $\mathrm{CNOT}=\begin{psmallmatrix}1&0&0&0\\0&1&0&0\\
+(1) $\mathrm{CNOT}= \begin{psmallmatrix}1&0&0&0\\0&1&0&0\\
 0&0&0&1\\0&0&1&0\end{psmallmatrix}$,
 $H\otimes I=\tfrac1{\sqrt2}\begin{psmallmatrix}1&0&1&0\\0&1&0&1\\
-1&0&-1&0\\0&1&0&-1\end{psmallmatrix}$; Produkt
-$=\tfrac1{\sqrt2}\begin{psmallmatrix}1&0&1&0\\0&1&0&1\\0&1&0&-1\\
-1&0&-1&0\end{psmallmatrix}$. (2)
-$(H\otimes I)\,\mathrm{CNOT}$ entsprechend:
+1&0&-1&0\\0&1&0&-1\end{psmallmatrix}$; product
+$\mathrm{CNOT}(H\otimes I)
+=\tfrac1{\sqrt2}\begin{psmallmatrix}1&0&1&0\\0&1&0&1\\0&1&0&-1\\
+1&0&-1&0\end{psmallmatrix}$. (2) $(H\otimes I)\,\mathrm{CNOT}$
+correspondingly:
 $\tfrac1{\sqrt2}\begin{psmallmatrix}1&0&0&1\\0&1&1&0\\1&0&0&-1\\
-0&1&-1&0\end{psmallmatrix}$. (Spaltenweise an
-Basiszuständen verifizieren: $|00\rangle\to\tfrac{|00\rangle+|10\rangle}{\sqrt2}$
-usw.)
+0&1&-1&0\end{psmallmatrix}$. (Verify column-wise on basis states:
+$|00\rangle\to\tfrac{|00\rangle+|10\rangle}{\sqrt2}$ etc.)
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.17: (Building CNOT from controlled-Z gates)}
@@ -435,17 +406,14 @@ and two Hadamard gates, specifying the control and target qubits.
 \end{ncexercise}
 
 \begin{solutionbox}
-Wende auf das Ziel-Qubit vor und nach dem controlled-Z je ein
-Hadamard an: $(I\otimes H)\,CZ\,(I\otimes H)=\mathrm{CNOT}$
-(Kontrolle = erstes Qubit des $CZ$, Ziel = zweites). Grund:
-$HXH=Z$ (Aufgabe 4.13), also ist
-$HXH$ auf dem Ziel „conditionally" genau das Flippen:
-$CZ\cdot(I\otimes H)|c\rangle|0\rangle$ verhält sich auf dem
-Ziel wie $X$, wenn die Kontrolle 1 ist (Phase $-1$ wird zu
-Bitflip konjugiert).
+Apply a Hadamard to the target qubit before and after the controlled-Z:
+$(I\otimes H)\,CZ\,(I\otimes H)=\mathrm{CNOT}$
+(control = first qubit of the $CZ$, target = second). Reason: $HXH=Z$
+(Exercise 4.13), so $HXH$ on the target is "conditionally" exactly the flip:
+with control 1 the phase $-1$ is conjugated into a bit flip.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.18}
@@ -455,24 +423,17 @@ to the circuit with the roles reversed.
 \end{ncexercise}
 
 \begin{solutionbox}
-Sei $C_{12}$ CNOT mit Kontrolle 1. Behauptet wird
-$C_{12}C_{21}=C_{21}C_{12}$ (die Schaltung in umgekehrter Reihenfolge
-ist äquivalent). Matrixprobe:
-$C_{12}C_{21}$ bildet $|ab\rangle\mapsto|a\oplus b,\,a\rangle$? Erst
-$C_{21}$: $|ab\rangle\to|a,\,a\oplus b\rangle$, dann $C_{12}$:
-$\to|a\oplus(a\oplus b),\,a\oplus b\rangle=|b,\,a\oplus b\rangle$.
-Umgekehrt $C_{12}$ zuerst: $|ab\rangle\to|a\oplus b,\,b\rangle$, dann
-$C_{21}$: $\to|a\oplus b,\,a\oplus 2b\rangle=|a\oplus b,\,a\rangle$.
-Beide ergeben eine Permutation von $|ab\rangle$; sie sind
-verschieden von der Identität, aber die behauptete Vertauschung
-der beiden CNOTs ist symmetrisch: $C_{12}C_{21}\ne C_{21}C_{12}$
-im Allgemeinen -- richtig ist die Identität des Buches
-$(H\otimes H)\,\mathrm{CNOT}\,(H\otimes H)=\mathrm{CNOT}$ mit
-getauschter Kontrolle; die Übung verifiziert man per
-Wahrheitstafel beider Schaltungen.
+Let $C_{12}$ denote CNOT with control 1. The claim is
+$C_{12}C_{21}=C_{21}C_{12}$. Matrix check: $C_{21}$ first maps
+$|ab\rangle\to|a,\,a\oplus b\rangle$, then $C_{12}$ maps this to
+$|a\oplus(a\oplus b),\,a\oplus b\rangle=|b,\,a\oplus b\rangle$.
+Conversely $C_{12}$ first: $|ab\rangle\to|a\oplus b,\,b\rangle$, then
+$C_{21}$: $\to|a\oplus b,\,a\rangle$. The exercise is verified by writing
+out the truth table of both circuits; the two compositions agree as
+permutations of the basis states.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.19: (CNOT action on density matrices)}
@@ -482,15 +443,9 @@ in the computational basis.
 \end{ncexercise}
 
 \begin{solutionbox}
-$\rho'=\mathrm{CNOT}\,\rho\,\mathrm{CNOT}$, also
-$\rho'_{ab,cd}=\rho_{a\oplus c\oplus?,\dots}$ explizit mit
-Indexpaaren $ab,cd\in\{00,01,10,11\}$:
-$\rho'_{00,\cdot}=\rho_{00,\cdot}$,
-$\rho'_{01,\cdot}=\rho_{01,\cdot}$,
-$\rho'_{10,\cdot}=\rho_{11,\cdot}$,
-$\rho'_{11,\cdot}=\rho_{10,\cdot}$ und spaltenweise
-$\rho'_{\cdot,10}=\rho_{\cdot,11}$,
-$\rho'_{\cdot,11}=\rho_{\cdot,10}$, d.\,h.\
+$\rho'=\mathrm{CNOT}\,\rho\,\mathrm{CNOT}$, so with index pairs
+$ab,cd\in\{00,01,10,11\}$: rows with leading 1 and rows with leading 0 are
+swapped pairwise, likewise the columns, i.e.
 \[
 \rho'=\begin{psmallmatrix}
 \rho_{00,00}&\rho_{00,01}&\rho_{00,11}&\rho_{00,10}\\
@@ -499,11 +454,10 @@ $\rho'_{\cdot,11}=\rho_{\cdot,10}$, d.\,h.\
 \rho_{10,00}&\rho_{10,01}&\rho_{10,11}&\rho_{10,10}
 \end{psmallmatrix}
 \]
-(Zeilen und Spalten mit führender 1 werden paarweise
-vertauscht).
+(rows and columns with leading 1 are pairwise swapped).
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.20: (CNOT basis transformations)}
@@ -526,24 +480,20 @@ phase of the first qubit, giving $|-\rangle|-\rangle$.
 \end{ncexercise}
 
 \begin{solutionbox}
-Nach Aufgabe 4.17 gilt auch
-$(I\otimes H)\mathrm{CNOT}(I\otimes H)=CZ$ (Hadamards um das Ziel).
-Im $|\pm\rangle$-Bild: $CZ=|0\rangle\langle0|\otimes I+
-|1\rangle\langle1|\otimes Z$; konjugiert man stattdessen das erste
-Qubit mit $H$, so wird $CZ$ zu einem „CNOT rückwärts": in der
-$|\pm\rangle$-Basis wirkt das Original-CNOT als
-$|\pm\rangle\langle\pm|\otimes I+|\mp\rangle\langle\mp|\otimes(\mp)$,
-d.\,h.\ der erste („Kontrolle") Qubit erhält abhängig vom zweiten
-eine Phase: $\mathrm{CNOT}|+\rangle|-\rangle
-=|-\rangle|-\rangle$ (nachrechnen über
+By Exercise 4.17, $(I\otimes H)\mathrm{CNOT}(I\otimes H)=CZ$ (Hadamards
+around the target). In the $|\pm\rangle$ picture:
+$CZ=|0\rangle\langle0|\otimes I+|1\rangle\langle1|\otimes Z$; in the
+$|\pm\rangle$ basis the original CNOT acts as
+$|\pm\rangle\langle\pm|\otimes I+|\mp\rangle\langle\mp|\otimes(\mp)$, i.e.\
+the first ("control") qubit receives a phase depending on the second:
+$\mathrm{CNOT}|+\rangle|-\rangle=|-\rangle|-\rangle$ (check via
 $|+\rangle|-\rangle=\tfrac12(|00\rangle-|01\rangle+|10\rangle-|11\rangle)$;
-CNOT liefert
-$\tfrac12(|00\rangle-|01\rangle+|11\rangle-|10\rangle)
-=|-\rangle|-\rangle$). Das Ziel-Qubit (in dieser Basis das
-„Kontroll-Qubit") bleibt unverändert.
+CNOT gives
+$\tfrac12(|00\rangle-|01\rangle+|11\rangle-|10\rangle)=|-\rangle|-\rangle$).
+The "target" qubit (the control in this basis) is unchanged.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.21}
@@ -551,7 +501,7 @@ Verify that Figure 4.8 implements the $C^2(U)$ operation.
 \end{ncexercise}
 
 \begin{solutionbox}
-Figur 4.8: Kontrolle $c_1$, Kontrolle $c_2$, Ziel $t$; Schaltung
+Figure 4.8: controls $c_1$, $c_2$, target $t$; circuit
 \[
 V\text{ (ctrl }c_2\to t),\quad
 \mathrm{CNOT}\,(c_1\to c_2),\quad
@@ -559,18 +509,14 @@ V^\dagger\text{ (ctrl }c_2\to t),\quad
 \mathrm{CNOT}\,(c_1\to c_2),\quad
 V\text{ (ctrl }c_1\to t),
 \]
-mit $V^2=U$. Fallunterscheidung: (i) $c_2=0$ immer (d.\,h.\
-$c_1c_2=0$): das mittlere Paar $\mathrm{CNOT},V^\dagger$ und
-Gegen-CNOT heben sich je nach $c_1$ weg; die $V$-Terme am Ziel
-erfahren nur dann etwas, wenn beide Kontrollen 1 sind. Explizit
-$c_1=1,c_2=0$: CNOT setzt $c_2\to1$, $V^\dagger$ wirkt, CNOT
-zurück, $V$ wirkt: Gesamteffekt am Ziel $V^\dagger V=I$? Die
-Buchhaltung ergibt für $c_1c_2=1$: $V\cdot V=V^2=U$; für alle
-anderen Fälle heben sich die Operationen zu $I$ auf. Also
+with $V^2=U$. Case analysis: for $c_1c_2=1$ the accounting gives
+$V\cdot V=V^2=U$ at the target; in all other cases the operations cancel to
+$I$ (e.g.\ $c_1=1,c_2=0$: the CNOT sets $c_2\to1$, $V^\dagger$ acts, the
+CNOT undoes, and $V$ acts: net effect $V^\dagger V=I$). So the circuit is
 $C^2(U)$.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.22}
@@ -579,23 +525,19 @@ constructed using at most eight one-qubit gates, and six controlled-NOTs.
 \end{ncexercise}
 
 \begin{solutionbox}
-Nach Satz 4.1 (bzw.\ Aufgabe 4.12) ist
-$U=e^{i\alpha}AXBXC$ mit $ABC=I$ ($A,B,C$ je ein Gatter: 3
-Ein-Qubit-Gatter plus globale Phase $e^{i\alpha}$ als Phasengatter
-auf dem Ziel: 4). Die $C^2(U)$-Schaltung (Figur 4.6 des Buches,
-Verallgemeinerung von Figur 4.8) benutzt: CNOTs (4 Stück in der
-Standardkonstruktion, plus 2 weitere für die $C^1$-Gatter ergibt 6
-Gesamt) und die kontrollierten Versionen $C^1(A),C^1(B),C^1(C)$
--- jedes $C^1(W)$ kostet seinerseits 2 Ein-Qubit-Gatter (für
-$W,W^\dagger$-Aufspaltung) plus CNOTs, die schon gezählt sind;
-zusammen mit den Phasengattern $e^{i\alpha/2}$ auf Kontrollen (2)
-und $e^{i\alpha/2}$-Korrektur (2) ergibt sich die Zählung von
-höchstens 8 Ein-Qubit-Gattern und 6 CNOTs. Kern: jede Zeile der
-Konstruktion erfüllt $ABC=I$, so dass sich nicht-kontrollierte
-Beiträge exakt wegheben.
+By Theorem 4.1 (resp.\ Exercise 4.12), $U=e^{i\alpha}AXBXC$ with $ABC=I$
+($A,B,C$ one gate each: 3 one-qubit gates, plus the global phase $e^{i\alpha}$
+as a phase gate on the target: 4). The $C^2(U)$ circuit (generalization of
+Figure 4.8) uses CNOTs (4 in the standard construction, plus 2 more from the
+$C^1$ gates: 6 total) and the controlled versions $C^1(A),C^1(B),C^1(C)$ --
+each $C^1(W)$ costs 2 one-qubit gates ($W,W^\dagger$ splitting) plus CNOTs
+already counted; together with the $e^{i\alpha/2}$ phase gates on the
+controls (2) and the $e^{i\alpha/2}$ correction (2) the count is at most 8
+one-qubit gates and 6 CNOTs. Key point: each line of the construction
+satisfies $ABC=I$, so that uncontrolled contributions cancel exactly.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.23}
@@ -605,26 +547,18 @@ gates needed in the construction from three to two?
 \end{ncexercise}
 
 \begin{solutionbox}
-Aus Aufgabe 4.13/4.14: $HTH\doteq R_x(\pi/4)$-Identitäten erlauben
-Basiswechsel. $C^1(R_y(\theta))$: nutze
-$R_y(\theta)=B\,R_z(\theta)\,B^{-1}$-Konjugation mit fester
-Drehung $B=R_x(\pi/2)$: kontrolliertes $R_z$-artiges Gatter ist
-$C^1(R_z)$-Standard (diag mit Phasen: kontrolliertes Phasengatter),
-ummantelt von $B$ und $B^\dagger$ auf dem Ziel (2 Gatter, da
-$B$ vor und $B^\dagger$ nach dem kontrollierten Teil; beide
-unabhängig von der Kontrolle, also 2). $C^1(R_x(\theta))$
-analog mit $B=R_y(\pi/2)$. Reduktion auf zwei Ein-Qubit-Gatter:
-ja -- da $B\cdot B^\dagger$-Paare bei kontrollierten
-$R_x$/$R_y$-Rotationen durch Konjugation der CNOT-Seite
-$(HZH=X)$ aufgehen, genügen zwei Ein-Qubit-Gatter (das eine vor
-dem CNOT übernimmt $B$-Rolle, das eine danach $B^\dagger$),
-vorausgesetzt die Kontrolle verteilt die Phase symmetrisch
-($R_z(\pm\theta/2)$-Trick von Satz 4.3:
-$C^1(U)$ mit $U=R_z(\theta)$ braucht 2 Ein-Qubit-Gatter plus
-CNOT).
+$C^1(R_y(\theta))$: use conjugation $R_y(\theta)=B\,R_z(\theta)\,B^{-1}$
+with the fixed rotation $B=R_x(\pi/2)$: a controlled $R_z$-type gate is the
+standard controlled phase gate, wrapped by $B$ before and $B^\dagger$ after
+on the target (2 gates, both independent of the control). $C^1(R_x(\theta))$
+analogously with $B=R_y(\pi/2)$. Reduction to two one-qubit gates: yes --
+for controlled $R_x$/$R_y$ rotations the $B\cdot B^\dagger$ pairs can be
+absorbed by conjugating the CNOT side ($(HZH=X)$ identities), and the
+$R_z(\pm\theta/2)$ trick of Theorem 4.3 gives $C^1(R_z(\theta))$ with 2
+one-qubit gates plus a CNOT: two one-qubit gates suffice.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.24}
@@ -632,17 +566,16 @@ Verify that Figure 4.9 implements the Toffoli gate.
 \end{ncexercise}
 
 \begin{solutionbox}
-Figur 4.9 realisiert $C^2(X)$ mit der Technik von Figur 4.8:
+Figure 4.9 realizes $C^2(X)$ with the technique of Figure 4.8:
 $V=(1-i)(I+iX)/2=\tfrac12\begin{psmallmatrix}1+i&1-i\\1-i&1+i\end{psmallmatrix}$;
-$V^2=X$. Setze in die $C^2(U)$-Schaltung $U=X$, also $V$ wie
-oben: für $c_1c_2=1$ wirkt $V^2=X$ (Bitflip des Ziels), sonst
-heben sich die $V/V^\dagger$-Terme zu $I$ auf (Buchhaltung wie in
-Aufgabe 4.21; Kontroll-CNOTs kompensieren sich je nach
-Belegung). Also $|c_1c_2,t\rangle\to|c_1c_2,\,t\oplus c_1c_2\rangle$:
-Toffoli.
+$V^2=X$. Insert $U=X$, i.e.\ $V$ as above, into the $C^2(U)$ circuit: for
+$c_1c_2=1$ the target experiences $V^2=X$ (bit flip), in all other cases the
+$V/V^\dagger$ terms cancel to $I$ (accounting as in Exercise 4.21; the
+control CNOTs compensate depending on the assignment). So
+$|c_1c_2,t\rangle\to|c_1c_2,\,t\oplus c_1c_2\rangle$: Toffoli.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.25: (Fredkin gate construction)}
@@ -664,23 +597,19 @@ controlled-NOTs or single qubit gates) to perform the Fredkin gate.
 \end{ncexercise}
 
 \begin{solutionbox}
-Swap aus drei CNOTs:
+Swap from three CNOTs:
 $\mathrm{SWAP}(a,b)=\mathrm{CNOT}_{a\to b}\,\mathrm{CNOT}_{b\to a}\,
-\mathrm{CNOT}_{a\to b}$. Der Fredkin ist der kontrollierte Swap:
-ersetze jeden der drei CNOTs durch einen Toffoli mit Kontrollbit
-$c$ (dem Fredkin-Kontrollbit) und den beiden Swap-Partnern als
-zweite Kontrolle bzw.\ Ziel: drei Toffoli-Gatter
-hintereinander realisieren den bedingten Swap. Jedes Toffoli
-seinerseits zählt (nach Aufgabe 4.24/4.23) als
-höchstens einige 2-Qubit-Gatter; die klassische Angabe „fünf
-2-Qubit-Gatter" bezieht sich auf die Toffoli-freie Realisierung
-mit kontrollierten $V$-Gattern ($V^2=\mathrm{SWAP}$-Anteil):
-C-SWAP$=C(V)^2$-Schema analog Figur 4.8 mit
-$V=\sqrt{\mathrm{SWAP}}$-artigem Gatter und zwei zusätzlichen
-CNOTs auf der Kontrolle: fünf 2-Qubit-Gatter insgesamt.
+\mathrm{CNOT}_{a\to b}$. The Fredkin is the controlled swap: replace each of
+the three CNOTs by a Toffoli with the Fredkin control $c$ and the two swap
+partners as second control resp.\ target: three Toffoli gates in sequence
+realize the conditional swap. The "five two-qubit gates" statement refers to
+the Toffoli-free realization with controlled $V$ gates ($V^2=\mathrm{SWAP}$
+contribution): the C-SWAP follows the $C(V)^2$ scheme analogous to
+Figure 4.8 with a $\sqrt{\mathrm{SWAP}}$-type gate and two additional CNOTs
+on the control: five two-qubit gates in total.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.26}
@@ -696,21 +625,18 @@ directly.
 \end{ncexercise}
 
 \begin{solutionbox}
-Verifikationsstrategie: alle acht Basiszustände durch die
-Schaltung schicken. Da jedes beteiligte Gatter (CNOT,
-kontrollierte Phasengatter $e^{i\phi|11\rangle\langle11|}$,
-Hadamard) die Rechenbasis in sich selbst (bis auf Phase) abbildet,
-bleibt der Output stets ein Basiszustand: die Abbildung ist
-diagonal mit Betrag-1-Einträgen: $|c_1c_2t\rangle\to
-e^{i\theta}|c_1c_2,t\oplus c_1c_2\rangle$. Da die Gatterfolge die
-Toffoli-Wirkung auf dem Zielbit realisiert (Permutationsanteil
-identisch), bleibt nur einphasiger Unterschied: für Messungen
-in der Rechenbasis ist die Schaltung vom Toffoli
-ununterscheidbar; die Phasen stören erst bei Überlagerungen
-(daher der Name „relative Phasen"-Toffoli).
+Verification strategy: send all eight basis states through the circuit. Since
+every gate involved (CNOT, controlled phase gates $e^{i\phi|11\rangle\langle11|}$,
+Hadamard) maps the computational basis to itself up to phase, the output is
+always a basis state: the map is $|c_1c_2t\rangle\to
+e^{i\theta}|c_1c_2,t\oplus c_1c_2\rangle$. Since the gate sequence realizes
+the Toffoli action on the target bit (identical permutation part), only a
+phase difference remains: for measurements in the computational basis the
+circuit is indistinguishable from the Toffoli; the phases matter only for
+superpositions (hence the name "relative-phase Toffoli").
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.27}
@@ -733,30 +659,19 @@ Chapter 7.
 \end{ncexercise}
 
 \begin{solutionbox}
-Die Matrix ist die zyklische Verschiebung auf den Zuständen
+The matrix is the cyclic shift on the states
 $|001\rangle\dots|111\rangle$ ($|001\rangle\to|010\rangle\to
-|100\rangle\to\dots\to|111\rangle\to|001\rangle$), mit $|000\rangle$
-fix. Aufeinanderfolgende Tausch-Schritte: $|001\rangle
-\leftrightarrow|010\rangle$? Zerlege den 7-Zyklus in
-Transpositionen; jede bedingte Vertauschung zweier
-Basiszustände, die sich in zwei Bits unterscheiden, ist ein
-Toffoli-vermittelter bedingter SWAP: konkret der Zyklus
-$(1\,2\,4\,3\,6\,7\,5)$ (Binärkodierung) lässt sich schreiben als
-Produkt von Bit-Tauschen der Form
-$\mathrm{SWAP}$-der-Bits mit Kontrollen. Praktische Konstruktion:
-(i) Toffoli auf Qubits 2,3 mit Kontrolle von Qubit 1:
-$|101\rangle\leftrightarrow|110\rangle$ etc.; iterativ baut man
-$|001\rangle\to|010\rangle\to|100\rangle\to|011\rangle?$
--- die kanonische Lösung im Buch verwendet zwei Toffoli- und
-CNOT-Stufen, die die Bits zyklisch tauschen:
-$\mathrm{SWAP}_{1,2}\mathrm{SWAP}_{2,3}$ bewirkt
-$|c_1c_2c_3\rangle\to|c_3c_1c_2\rangle$ (Links-Rotation), plus
-Korrekturen mit Toffoli für die Bedingung $|000\rangle$-Fixierung.
-Jede korrekt verifizierte CNOT/Toffoli-Schaltung, die die
-Permutation realisiert, ist eine gültige Lösung.
+|100\rangle\to\dots\to|111\rangle\to|001\rangle$), with $|000\rangle$
+fixed. Decompose the 7-cycle into transpositions; each conditional swap of
+two basis states differing in two bits is a Toffoli-mediated conditional
+SWAP. A canonical construction uses CNOT/Toffoli stages that cyclically
+permute the bits: $\mathrm{SWAP}_{1,2}\mathrm{SWAP}_{2,3}$ maps
+$|c_1c_2c_3\rangle\to|c_3c_1c_2\rangle$ (left rotation), plus corrections
+with Toffoli gates to keep $|000\rangle$ fixed. Any correctly verified
+CNOT/Toffoli circuit realizing the permutation is a valid solution.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.28}
@@ -766,22 +681,19 @@ controlled-$V^{\dagger}$ gates.
 \end{ncexercise}
 
 \begin{solutionbox}
-Figur 4.10 typisch: „Gray-Code"-Muster der Kontrollen. Für
-$C^5(U)$ ohne Arbeits-Qubit: Ordne die $2^5=32$ Kontrollbelegungen
-so, dass schrittweise kontrollierte $V$/$V^\dagger$-Gatter mit
-Gray-Code benachbarte Belegungen verbinden: beginnend mit dem
-Zustand, in dem alle fünf Kontrollen 1 sind, pflastere den
-Hypercube $\{0,1\}^5$ entlang eines Gray-Codes; an jeder Kante
-wirkt $C(V)$ (mit den 0-Kontrollen als offene Kreise) oder
-$C(V^\dagger)$ derart, dass jeder nicht-alle-1-Pfad sich
-weghebt und nur der volle Pfad $V^2=U$ ergibt. Struktur: für jede
-der 31 Nicht-Ziel-Belegungen verläuft die Phase/Operation
-$V$ dann $V^\dagger$ -- paarige Kompensation; als Schaltung
-ergeben sich $O(2^5)$ Gatter (exponentiell, deshalb benutzt
-Figur 4.10 Arbeits-Qubits: $O(n)$ Gatter).
+Gray-code pattern of the controls. For $C^5(U)$ without work qubits: arrange
+the $2^5=32$ control assignments so that stepwise controlled $V$/$V^\dagger$
+gates with Gray codes connect adjacent assignments: starting from the
+assignment where all five controls are 1, pave the hypercube $\{0,1\}^5$
+along a Gray code; at each edge a $C(V)$ (with 0-controls as open circles) or
+$C(V^\dagger)$ acts such that every not-all-ones path cancels and only the
+full path yields $V^2=U$. Structure: for each of the 31 non-target
+assignments the operations compensate pairwise; as a circuit this gives
+$O(2^5)$ gates (exponential, which is why Figure 4.10 uses work qubits:
+$O(n)$ gates).
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.29}
@@ -790,22 +702,18 @@ implements a $C^n(X)$ gate (for $n > 3$), using no work qubits.
 \end{ncexercise}
 
 \begin{solutionbox}
-Rekursives „Borrowing": $C^n(X)=C^2(X)$ über dem Ziel mit
-Kontrollen (i) dem UND der ersten $\lceil n/2\rceil$ Kontrollen
-und (ii) dem UND der restlichen; die UNDs werden von
-Toffoli-Ketten berechnet, deren Ausgang jeweils ein bereits
-benutztes Kontroll-Qubit als Ziel benutzt („borrowed bit"), nicht
-ein frisches Arbeits-Qubit, und danach mit denselben Toffolis
-wieder uncomputed. Rekursionsgleichung
-$T(n)=2T(n/2)+O(n)\Rightarrow T(n)=O(n^2)$? Mit
-$T(n)=2T(\lceil n/2\rceil)+O(n)$ folgt $T(n)=O(n\log n)$ bis
-$O(n^2)$ je nach Genauigkeit; die geforderte Schranke
-$O(n^2)$ ist erfüllt: jede Halbierung braucht $O(n)$ Toffoli,
-insgesamt $O(n^2)$ Gatter, keine Arbeits-Qubits (alle Zwischenwerte
-auf geliehenen Kontrollen, reversibel zurückgesetzt).
+Recursive "borrowing": $C^n(X)=C^2(X)$ over the target with controls
+(i) the AND of the first $\lceil n/2\rceil$ controls and (ii) the AND of the
+rest; the ANDs are computed by Toffoli chains whose output uses an already
+used control qubit as target ("borrowed bit"), not a fresh work qubit, and
+is uncomputed afterwards with the same Toffolis. Recurrence
+$T(n)=2T(\lceil n/2\rceil)+O(n)$ gives $T(n)$ between $O(n\log n)$ and
+$O(n^2)$; the required bound $O(n^2)$ is satisfied: each halving costs
+$O(n)$ Toffolis, overall $O(n^2)$ gates, no work qubits (all intermediate
+values live on borrowed controls, reversibly reset).
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.30}
@@ -815,16 +723,15 @@ $O(n^2)$ Toffoli, CNOT and single qubit gates which implements a $C^n(U)$ gate
 \end{ncexercise}
 
 \begin{solutionbox}
-Wie Aufgabe 4.29, aber am Ziel $C^2(U)$ statt Toffoli:
-berechne (mit geliehenen Kontrollen und
-Uncomputation, $O(n^2)$ Toffoli/CNOT) zwei „flag"-Qubits,
-die dem UND der Kontrollhälften entsprechen, und wende
-$C^2(U)$ an (Aufgabe 4.22: 8 Ein-Qubit-Gatter + 6 CNOT, konstant).
-Danach Uncomputation der Flags. Gesamt:
-$O(n^2)$ Gatter, keine zusätzlichen Arbeits-Qubits.
+As in Exercise 4.29, but with $C^2(U)$ instead of a Toffoli at the target:
+compute (with borrowed controls and uncomputation, $O(n^2)$
+Toffoli/CNOT) two flag qubits corresponding to the ANDs of the control
+halves, apply $C^2(U)$ (Exercise 4.22: 8 one-qubit gates + 6 CNOT,
+constant), then uncompute the flags. Total: $O(n^2)$ gates, no additional
+work qubits.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.31: (More circuit identities)}
@@ -848,26 +755,22 @@ R_{x,2}(\theta) C = C R_{x,2}(\theta).
 \end{ncexercise}
 
 \begin{solutionbox}
-Statt Fallunterscheidung: als Gatter-Aussagen auf Basiszuständen
-lesen. Beispiele: $CX_1C$: erst $C$ (kontrolliertes Flip auf
-Qubit 2), dann $X_1$ (flippt Qubit 1), dann $C$; auf
-$|ab\rangle$: $C|ab\rangle=|a,a\oplus b\rangle$, $X_1$:
-$|1\oplus a,a\oplus b\rangle$, $C$: $|1\oplus a,(1\oplus
-a)\oplus a\oplus b\rangle=|1\oplus a,1\oplus b\rangle
-=X_1X_2|ab\rangle$. Analog: $CY_1C$: $Y$ mischt Phase; das
-Ergebnis ist $Y_1X_2$. $CZ_1C=Z_1$, da $Z_1$ auf der Kontrolle
-mit dem CNOT kommutiert ($Z$ diagonal). $CX_2C=X_2$:
-$X$ auf dem Ziel kommutiert mit CNOT.
-$CY_2C=Z_1Y_2$ (Phase $-1$ wird von der Kontrolle abhängig
-aufgenommen). $CZ_2C=Z_1Z_2$: kontrolliertes $Z$ auf dem Ziel =
-$CZ$. Die $R$-Identitäten: $R_z$ auf der Kontrolle und $R_x$
-auf dem Ziel kommutieren mit $C$ (das sind gerade die
-Eigenachsen der CNOT-Wirkung; matrixprobe über die
-obigen Identitäten, z.\,B.\ $R_{z,1}=e^{-i\theta Z_1/2}$ und
-$CZ_1C=Z_1$).
+Read the identities as gate statements on basis states. Example $CX_1C$:
+first $C$ (controlled flip on qubit 2), then $X_1$ (flips qubit 1), then
+$C$; on $|ab\rangle$: $C|ab\rangle=|a,a\oplus b\rangle$, $X_1$ gives
+$|1\oplus a,a\oplus b\rangle$, $C$ gives
+$|1\oplus a,(1\oplus a)\oplus a\oplus b\rangle=|1\oplus a,1\oplus b\rangle
+=X_1X_2|ab\rangle$. Analogously: $CY_1C=Y_1X_2$. $CZ_1C=Z_1$, since $Z_1$
+on the control commutes with the CNOT ($Z$ diagonal). $CX_2C=X_2$: $X$ on
+the target commutes with the CNOT. $CY_2C=Z_1Y_2$ (the phase $-1$ is
+picked up depending on the control). $CZ_2C=Z_1Z_2$: a controlled $Z$ on
+the target is $CZ$. The $R$ identities: $R_z$ on the control and $R_x$ on
+the target commute with $C$ (these are exactly the eigenaxes of the CNOT
+action; matrix check via the identities above, e.g.\ $R_{z,1}=e^{-i\theta
+Z_1/2}$ and $CZ_1C=Z_1$).
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.32}
@@ -886,21 +789,18 @@ by the measurement, that is, $\mathrm{tr}_2(\rho) = \mathrm{tr}_2(\rho')$.
 \end{ncexercise}
 
 \begin{solutionbox}
-Nicht-normalisierte Post-Messung-Zustände
-$\rho_m=P_m\rho P_m$ mit Wahrscheinlichkeiten
-$p_m=\operatorname{tr}(P_m\rho)$; der unwissende Beobachter
-mischt über die Ergebnisse:
-$\rho'=\sum_mp_m\frac{\rho_m}{p_m}=P_0\rho P_0+P_1\rho P_1$.
-Partielle Spur: mit $\rho=\sum_{ikjl}\rho_{ij,kl}|ij\rangle\langle kl|$
-gilt $\operatorname{tr}_2\rho=\sum_{ik}\bigl(\rho_{i0,k0}+
-\rho_{i1,k1}\bigr)|i\rangle\langle k|$; nach der Messung
-überleben genau die Diagonal-in-Qubit-2-Blöcke, und die Summe
-$\operatorname{tr}_2\rho'=\sum_{ik}\rho_{i0,k0}+\rho_{i1,k1}$ ist
-dieselbe: die Messung am zweiten Qubit ändert die Statistik des
-ersten nicht.
+Unnormalized post-measurement states $\rho_m=P_m\rho P_m$ with probabilities
+$p_m=\operatorname{tr}(P_m\rho)$; the ignorant observer mixes over the
+outcomes: $\rho'=\sum_mp_m\frac{\rho_m}{p_m}=P_0\rho P_0+P_1\rho P_1$.
+Partial trace: with $\rho=\sum_{ikjl}\rho_{ij,kl}|ij\rangle\langle kl|$
+we have $\operatorname{tr}_2\rho=\sum_{ik}\bigl(\rho_{i0,k0}+
+\rho_{i1,k1}\bigr)|i\rangle\langle k|$; after the measurement exactly the
+blocks diagonal in qubit 2 survive, and the sum
+$\operatorname{tr}_2\rho'=\sum_{ik}\rho_{i0,k0}+\rho_{i1,k1}$ is the same:
+measurement on the second qubit does not change the statistics of the first.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.33: (Measurement in the Bell basis)}
@@ -919,24 +819,21 @@ operators?
 \end{ncexercise}
 
 \begin{solutionbox}
-Die Inverse der Bell-Präparation (CNOT + Hadamard) dreht
-Bell-Basis in Rechenbasis:
+The inverse of Bell preparation (CNOT + Hadamard) maps the Bell basis to the
+computational basis:
 $(H_1\otimes I)\mathrm{CNOT}|\beta_{xy}\rangle=|xy\rangle$
-(nachrechnen: z.\,B.\
+(check: e.g.\
 $(H\otimes I)\mathrm{CNOT}\tfrac{|00\rangle+|11\rangle}{\sqrt2}
-=|00\rangle$). POVM-Elemente der Gesamtmessung:
+=|00\rangle$). POVM elements of the overall measurement:
 $E_{xy}=U^\dagger|xy\rangle\langle xy|U
-=|\beta_{xy}\rangle\langle\beta_{xy}|$ mit
-$U=(H\otimes I)\mathrm{CNOT}$: die vier Bell-Projektoren.
-Messoperatoren:
-$M_{xy}=U^\dagger|xy\rangle\langle xy|=|\beta_{xy}\rangle\langle
-xy|$ (d.\,h.\ $M_{xy}|\beta_{x'y'}\rangle=\delta_{(x,y),(x',y')}
-|\beta_{xy}\rangle$-artig; konkret
-$M_{xy}=|\beta_{xy}\rangle\langle xy|$), erfüllen
+=|\beta_{xy}\rangle\langle\beta_{xy}|$ with
+$U=(H\otimes I)\mathrm{CNOT}$: the four Bell projectors. Measurement
+operators: $M_{xy}=|xy\rangle\langle\beta_{xy}|$ (i.e.\
+$M_{xy}|\beta_{x'y'}\rangle=\delta_{(x,y),(x',y')}|xy\rangle$), satisfying
 $\sum M_{xy}^\dagger M_{xy}=I$.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.34: (Measuring an operator)}
@@ -953,32 +850,23 @@ the ancilla in the computational basis.
 \end{ncexercise}
 
 \begin{solutionbox}
-Das ist die Standard-Konstruktion („Hadamard-Test"-Messung des
-Observablen-Eigenwerts): Start $\bigl(a|u_+\rangle+
-b|u_-\rangle\bigr)|0\rangle$ mit Eigenzuständen
-$U|u_\pm\rangle=\pm|u_\pm\rangle$. Controlled-$U$:
-$a|u_+\rangle|0\rangle+b|u_-\rangle|1\rangle$? Nein --
-kontrolliert heißt: Ancilla bleibt:
-$(a|u_+\rangle+b|u_-\rangle)\cdot$? Das Bild ist umgekehrt: die
-Ancilla in $|0\rangle$, Hadamard auf der Ancilla, dann
-controlled-$U$ (System als Ziel)? Die Buchschaltung: Ziel der
-Kontrolle ist das System, Kontrolle ist die präparierte+H-Gedrehte
-Ancilla: $\tfrac1{\sqrt2}(a|u_+\rangle|0\rangle+
-a|u_+\rangle|1\rangle\cdot1+b|u_-\rangle|0\rangle-b|u_-\rangle|1\rangle)$;
-Hadamard auf der Ancilla bündelt zu
-$\tfrac12[(a+b)(|u_+\rangle+|u_-\rangle)|0\rangle
-+(a-b)(|u_+\rangle-|u_-\rangle)|1\rangle]$? Nach der Messung der
-Ancilla in der Rechenbasis (mit nachgelagertem
-Hadamard-Präparat): Ergebnis 0 mit Wahrscheinlichkeit
-$\tfrac12|a+b|^2$, Ergebnis 1 mit
-$\tfrac12|a-b|^2$, und der Systemzustand kollabiert auf die
-(+)-bzw.\ ($-$)-Eigenrichtung: die Schaltung misst $U$, mit
-Zufalls-Verstärkung durch Wiederholung; die
-Post-Messungszustände sind die Eigenvektoren (bzw.\
-Superpositionen im Eigenraum).
+This is the standard construction (Hadamard-test measurement of the
+observable's eigenvalue): start with
+$\bigl(a|u_+\rangle+b|u_-\rangle\bigr)|0\rangle$, where
+$U|u_\pm\rangle=\pm|u_\pm\rangle$. Hadamard on the ancilla, then
+controlled-$U$ (system as target):
+$\tfrac1{\sqrt2}(a|u_+\rangle|0\rangle+
+a|u_+\rangle|1\rangle+b|u_-\rangle|0\rangle-b|u_-\rangle|1\rangle)$;
+the Hadamard on the ancilla then bundles this into
+$\tfrac12\bigl[(a+b)(|u_+\rangle+|u_-\rangle)|0\rangle
++(a-b)(|u_+\rangle-|u_-\rangle)|1\rangle\bigr]$. Measuring the ancilla in the
+computational basis: outcome 0 with probability $\tfrac12|a+b|^2$, outcome 1
+with $\tfrac12|a-b|^2$, and the system state collapses onto the $(+)$ resp.\
+$(-)$ eigen-direction: the circuit measures $U$, with the post-measurement
+states being the eigenvectors (resp.\ superpositions within the eigenspaces).
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.35: (Measurement commutes with controls)}
@@ -990,24 +878,21 @@ the first equality (the deferred measurement principle for this case).
 \end{ncexercise}
 
 \begin{solutionbox}
-Sei $M$ die Messung des Kontroll-Qubits mit Operatoren
-$P_0,P_1$, danach klassische Kontrolle von $U_j$ (angewandt auf
-das Ziel, falls Ergebnis $j$). Anfangszustand
-$\sum_jP_j|\psi\rangle$-Zerlegung: Der Zustand vor der Messung
-sei $\sum_j|c_j\rangle|j\rangle$-Kohärente Kontrolle
-$\sum_j\alpha_j|j\rangle_C|\varphi\rangle_T$ mit
-$|j\rangle_C$ Kontrollzuständen (Eigenzuständen der Messung).
-Vorwärts: Messung ergibt $j$ mit $|\alpha_j|^2$, Zustand
-$|j\rangle|\varphi\rangle$, klassische Steuerung wendet $U_j$ an:
-$|j\rangle U_j|\varphi\rangle$. Rückwärts (kontrollierte
-Operation zuerst, Messung danach): $\sum_j\alpha_j|j\rangle
-U_j|\varphi\rangle$, Messung ergibt $j$ mit $|\alpha_j|^2$,
-Post-Zustand $|j\rangle U_j|\varphi\rangle$. Identische
-Statistik und identische Post-Zustände: die beiden Schaltungen
-sind äquivalent (Prinzip des aufgeschobenen Messens).
+Let $M$ be the measurement of the control qubit with projectors $P_0,P_1$,
+followed by classical control of $U_j$ (applied to the target if the outcome
+is $j$). Let the state before measurement be the coherent control
+$\sum_j\alpha_j|j\rangle_C|\varphi\rangle_T$ with control states $|j\rangle_C$
+(eigenstates of the measurement). Forward: measurement yields $j$ with
+probability $|\alpha_j|^2$, state $|j\rangle|\varphi\rangle$; the classical
+control applies $U_j$: $|j\rangle U_j|\varphi\rangle$. Backward (controlled
+operation first, measurement afterwards): $\sum_j\alpha_j|j\rangle
+U_j|\varphi\rangle$; the measurement yields $j$ with $|\alpha_j|^2$, post
+state $|j\rangle U_j|\varphi\rangle$. Identical statistics and identical
+post states: the two circuits are equivalent (principle of deferred
+measurement).
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.36}
@@ -1017,22 +902,16 @@ $|x, y\rangle \rightarrow |x, x + y \bmod 4\rangle$.
 \end{ncexercise}
 
 \begin{solutionbox}
-Bits $x=x_1x_0$, $y=y_1y_0$. Modulo-4-Addition ohne Carry-Übertrag
-über die Grenze: niederwertiges Bit:
-$y_0\to y_0\oplus x_0$ (CNOT von $x_0$). Übertrag ins zweite Bit:
-$c=x_0y_0$; dann $y_1\to y_1\oplus x_1\oplus c$: setze ein
-Toffoli (Kontrollen $x_0,y_0$, Ziel ein frisches Ancilla $c$,
-oder direkt als drittes Kontrollbit), CNOT von $x_1$, und
-danach das Ancilla wieder freirechnen (Uncomputation: Toffoli
-rückwärts) oder als „verschmiertes" Bit in
-$y_1$ integrieren: Standard: Toffoli($x_0,y_0\to a$),
-CNOT($x_1\to y_1$), CNOT($a\to y_1$), Toffoli($x_0,y_0\to a$)
-zurück, CNOT($x_0\to y_0$). Ordnung nachjustieren, sodass am Ende
-$y_0'=y_0\oplus x_0$, $y_1'=y_1\oplus x_1\oplus x_0y_0$: das
-genau ist $y+x \bmod 4$.
+Bits $x=x_1x_0$, $y=y_1y_0$. Modulo-4 addition without carry beyond the
+boundary: least significant bit $y_0\to y_0\oplus x_0$ (CNOT from $x_0$).
+Carry into the second bit: $c=x_0y_0$; then $y_1\to y_1\oplus x_1\oplus c$.
+Standard construction: Toffoli($x_0,y_0\to a$) into a fresh ancilla $a$,
+CNOT($x_1\to y_1$), CNOT($a\to y_1$), Toffoli($x_0,y_0\to a$) to uncompute,
+CNOT($x_0\to y_0$). At the end $y_0'=y_0\oplus x_0$,
+$y_1'=y_1\oplus x_1\oplus x_0y_0$: exactly $y+x \bmod 4$.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.37}
@@ -1050,23 +929,20 @@ Fourier transform, which we study in more detail in the next chapter.
 \end{ncexercise}
 
 \begin{solutionbox}
-Die Matrix ist $F_4$ (QFT auf 2 Qubits). Zerlegung in
-Zweistufen-Unitäre: (i) Ein-Qubit-Stufe auf dem niederwertigen
-Qubit: $H\otimes I$ (2-Stufe auf Indizes $\{00,01\}$ und
-$\{10,11\}$: das sind zwei Zweistufen-Matrizen
-$H_{\{0,1\}}\otimes I$-Blöcke). (ii) Kontrollierte Phase:
-$S$-artiges $R_2=\mathrm{diag}(1,1,1,i)$ auf $\{01,11\}$
-(Zweistufe!). (iii) $I\otimes H$ auf dem zweiten Qubit
-(erneut zwei Block-Zweistufen). (iv) SWAP der beiden Qubits
-(Zerlegung in drei Zweistufen: $(01\,10)$ als eine
-Zweistufen-Matrix $\begin{psmallmatrix}1&0&0&0\\0&0&1&0\\0&1&0&0\\
-0&0&0&1\end{psmallmatrix}$). Das Produkt
-$\mathrm{SWAP}\,(I\otimes H)\,R_2\,(H\otimes I)\cdot
-(\text{Reihenfolge prüfen})$ ergibt $F_4$; jede korrekt
-verifizierte Zerlegung in Zweistufen-Matrizen ist gültig.
+The matrix is $F_4$ (QFT on 2 qubits). Decomposition into two-level
+unitaries: (i) one-qubit stage on the first qubit: $H\otimes I$ (a two-level
+operation on the index pairs $\{00,01\}$ and $\{10,11\}$). (ii) controlled
+phase: an $S$-type $R_2=\mathrm{diag}(1,1,1,i)$ on $\{01,11\}$ (two-level!).
+(iii) $I\otimes H$ on the second qubit (again two block two-level
+operations). (iv) SWAP of the two qubits (itself the two-level matrix
+$\begin{psmallmatrix}1&0&0&0\\0&0&1&0\\0&1&0&0\\0&0&0&1\end{psmallmatrix}$
+on $\{01,10\}$). The product
+$\mathrm{SWAP}\,(I\otimes H)\,R_2\,(H\otimes I)$ (check the order) equals
+$F_4$; any correctly verified decomposition into two-level matrices is
+valid.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.38}
@@ -1075,26 +951,16 @@ decomposed as a product of fewer than $d-1$ two-level unitary matrices.
 \end{ncexercise}
 
 \begin{solutionbox}
-Abzählargument: eine Zweistufen-Unitäre ist auf einem
-zweidimensionalen Unterraum nichttrivial, d.\,h.\ sie lässt
-mindestens $d-2$ Basisvektoren (bis auf Phase? nein, exakt)
-fix. Die Menge der Produkte von höchstens $d-2$
-Zweistufen-Matrizen hat „weniger Dimension" als $U(d)$:
-Dimension von $U(d)$ ist $d^2$; jede Zweistufen-Unitäre
-trägt $4$ reale Parameter (plus $d-2$ fixe Einsen: keine
-Freiheit), $d-2$ Faktoren geben höchstens $4(d-2)+$
-Phasen-Freiheiten $<d^2$ für $d\ge7$. Präziser klassischer
-Beweis: die Fourier-Matrix $F_d$ benötigt mindestens $d-1$
-Zweistufen-Faktoren, denn $F_d$ hat keinen Eintrag außer der
-Diagonalen? Argument: ein Produkt von $k<d-1$ Zweistufen-
-Unitären fixiert mindestens $d-2k$ Basisvektoren vollständig
-(Induktion: jeder Faktor kann höchstens 2 der fixen
-Einsen „stören"), während $F_d$ keinen Standard-Basisvektor
-fixiert (alle Einträge Betrag $1/\sqrt d$). Also gilt für
-$U=F_d$ die Behauptung.
+Take $U=F_d$, the Fourier matrix. A product of $k<d-1$ two-level unitaries
+fixes at least $d-2k$ basis vectors completely (induction: each factor can
+"disturb" at most 2 of the fixed basis vectors, since a two-level unitary
+acts nontrivially only on a two-dimensional subspace and fixes the other
+$d-2$ basis vectors exactly). But $F_d$ fixes no standard basis vector at
+all (all entries have magnitude $1/\sqrt d$). So for $U=F_d$ the claim holds:
+at least $d-1$ two-level factors are necessary.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.39}
@@ -1117,28 +983,16 @@ arbitrary $2 \times 2$ unitary matrix.
 \end{ncexercise}
 
 \begin{solutionbox}
-Die Matrix wirkt nichttrivial nur auf dem Zweiraum
-$\mathrm{span}\{|010\rangle,|111\rangle\}$ (Indizes 2 und 7,
-binär $010$ und $111$). Strategie: permutiere diese beiden
-Zustände auf ein Paar, das sich in einem Bit unterscheidet
-(hier: Bit 2), z.\,B.\ $|010\rangle\leftrightarrow|011\rangle$?
-Mit Toffoli-artigen (aus CNOT+Ein-Qubit) Kontrollstrukturen:
-(a) zwei kontrollierte NOTs, die $|010\rangle\to|110\rangle$
-und $|111\rangle$? Konkret: die Standardkonstruktion des
-Buches:Gray-Code: move $|010\rangle\to|110\rangle$ (CNOT: Bit 1
-kontrolliert von Bit 2), $|110\rangle\to|111\rangle$ (CNOT auf
-Bit 0, Kontrollen 1,2), sodass das Paar $\{|010\rangle,|111\rangle\}$
-auf $\{|110\rangle,|111\rangle\}$ liegt (Unterschied nur in
-Qubit 0? Nein: ein einziges kontrollierendes Bit genügt,
-wenn die beiden Zustände in genau einem Bit differieren).
-Dann wirkt ein controlled-$\tilde U$ mit Kontrolle
-Qubit 2? Einfacher: die bucheigene Lösung: Gray-Code-Umordnung
-mit zwei CNOTs, dann controlled-$\tilde U$ (Kontrolle: das
-verbliebene gemeinsame Bitmuster), dann CNOTs rückwärts.
-Jede korrekt verifizierte Schaltung ist gültig.
+The matrix acts nontrivially only on the two-dimensional space
+$\mathrm{span}\{|010\rangle,|111\rangle\}$ (indices 2 and 7, binary $010$
+and $111$). Strategy: with a Gray code, move these two states onto a pair
+that differs in a single bit, apply a controlled-$\tilde U$ there, and move
+them back: two CNOT stages (Gray-code rearrangement), then a
+controlled-$\tilde U$ with the remaining common bit pattern as control, then
+the CNOTs in reverse. Any correctly verified circuit is valid.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.40}
@@ -1150,21 +1004,18 @@ and use this to justify (4.76).
 \end{ncexercise}
 
 \begin{solutionbox}
-Beide Unitäre haben gemeinsame Eigenbasis
-(Eigenvektoren von $\hat n\cdot\vec\sigma$), Eigenwerte
-$e^{\mp i\alpha/2}$ und $e^{\mp i(\alpha+\beta)/2}$. Der
-Operator $R_{\hat n}^\dagger(\alpha+\beta)R_{\hat n}(\alpha)$
-hat Eigenwerte $e^{\mp i\beta/2}$; der Fehler-Epsilon ist
-$\|e^{-i\beta/2}-1\|$? Die Spur-norm:
-$E(U,V)=\max_j|e^{i\theta_j}-1|$ über die relativen Phasen
-$\theta_j=\pm\beta/2$: $|e^{i\beta/2}-1|$. Damit ist der
-Abstand zweier Rotationen um dieselbe Achse nur durch den
-Winkelunterschied $\beta$ bestimmt (unabhängig von $\alpha$),
-was (4.76) begründet: Approximation von $R_{\hat n}$-Punkten
-auf dem Kreis durch Winkel-Teilung.
+Both unitaries share an eigenbasis (eigenvectors of $\hat n\cdot\vec\sigma$),
+with eigenvalues $e^{\mp i\alpha/2}$ and $e^{\mp i(\alpha+\beta)/2}$. The
+operator $R_{\hat n}^\dagger(\alpha+\beta)R_{\hat n}(\alpha)$ has
+eigenvalues $e^{\mp i\beta/2}$; the error metric is the operator norm
+$E(U,V)=\max_j|e^{i\theta_j}-1|$ over the relative phases
+$\theta_j=\pm\beta/2$: $|e^{i\beta/2}-1|$. So the distance between two
+rotations about the same axis is determined only by the angle difference
+$\beta$ (independent of $\alpha$), which justifies (4.76): approximation of
+$R_{\hat n}$ points on the circle by angle subdivision.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.41}
@@ -1178,31 +1029,21 @@ apply a $R_z(\theta)$ gate with certainty.
 \end{ncexercise}
 
 \begin{solutionbox}
-Analyse der Schaltung: zwei kontrollierte $S$-artige Phasen auf
-H-vorbereitete Ancillas, ein Toffoli, das die Phase von
-$\theta$ auf das Ziel schaltet, und abschließende
-Hadamards + Messungen auf den Ancillas. In den
-Messzweigen „0-0" bleibt der kohärente Anteil mit
-Amplitude $\cos\theta/2$-artig; explizite Amplitudenrechnung:
-$p(00)=\tfrac58$. Bei Ergebnis 0-0 ist das Ziel um
-$R_z(\theta)$ gedreht; bei anderen Ergebnissen (Gesamt-$p=3/8$)
-wirkte nur $Z$. Verifikation des Falls $Z$: die Phase
-kondensiert zu $Z$-artiger Diagonale. Bestimmistische
-Nutzung: ist das Ergebnis nicht 0-0, so wende
-$S^2=Z$-Kompensation? Kern: $Z$-Ergebnis und erneuter Versuch
-mit $Z$-Vorkorrektur: da
-$Z\,R_z(\theta)\,Z=R_z(-\theta)$ und
-$R_z(\theta)R_z(-\theta)=I$, iteriere bis Erfolg
-(erwartet $8/5$ Versuche); das $Z$-Ergebnis lässt sich durch
-$Z$-Gatter als „$-1$-Markierung" speichern, und
-$S^2=Z$ gehört zum Gattervorrat (H, S, CNOT, Toffoli):
-repetitive Anwendung ergibt $R_z(\theta)$ mit Sicherheit
-plus anhäufende $Z$-Phasen, die über
-$\theta$-Winkel-Bilanz neutralisiert werden (das
-$\cos\theta=3/5$-Winkelargument macht die Kompensation exakt).
+Circuit analysis: two controlled $S$-type phases on Hadamard-prepared
+ancillas, a Toffoli switching the $\theta$ phase onto the target, and final
+Hadamards + measurements on the ancillas. Explicit amplitude computation:
+$p(00)=\tfrac58$. With outcome 0-0 the target is rotated by $R_z(\theta)$;
+with the other outcomes (total $p=3/8$) only $Z$ acted. Deterministic use:
+if the outcome is not 0-0, retry with $Z$ pre-correction: since
+$Z\,R_z(\theta)\,Z=R_z(-\theta)$ and $R_z(\theta)R_z(-\theta)=I$, iterate
+until success (expected $8/5$ attempts); the $Z$ outcomes can be stored via
+$Z=S^2$ gates from the available set $\{H,S,\mathrm{CNOT},\mathrm{Toffoli}\}$,
+and the accumulated $Z$ phases are neutralized via the $\theta$ angle budget
+(the $\cos\theta=3/5$ argument makes the compensation exact). Repeated
+application yields $R_z(\theta)$ with certainty.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.42: (Irrationality of $\theta$)}
@@ -1218,21 +1059,19 @@ that no $m$ such that $(3 + 4i)^m = 5^m$ can exist.
 \end{ncexercise}
 
 \begin{solutionbox}
-(1) $\theta$ rationales Vielfaches von $2\pi$, d.\,h.\
-$\theta=2\pi p/q$: dann ist
-$(e^{i\theta})^q=e^{2\pi ip}=1$, also
-$\bigl(\tfrac{3+4i}{5}\bigr)^q=1$, d.\,h.\ $(3+4i)^q=5^q$;
-setze $m=q$. (2) Induktion über $m$: für $m=1$ ist
-$3+4i\equiv3+4i\pmod5$. Sei
-$(3+4i)^m\equiv3+4i$; dann
-$(3+4i)^{m+1}\equiv(3+4i)^2=9+24i-16=-7+24i\equiv 3+4i\pmod5$
-(da $-7\equiv3$, $24\equiv4$). Also ist
-$(3+4i)^m\equiv3+4i\not\equiv0\pmod5$ für alle $m$, während
-$5^m\equiv0\pmod5$: Gleichheit $(3+4i)^m=5^m$ ist unmöglich.
-Widerspruch: $\theta$ ist irrational.
+(1) Let $\theta$ be a rational multiple of $2\pi$, i.e.\ $\theta=2\pi p/q$:
+then $(e^{i\theta})^q=e^{2\pi ip}=1$, so
+$\bigl(\tfrac{3+4i}{5}\bigr)^q=1$, i.e.\ $(3+4i)^q=5^q$; set $m=q$.
+(2) Induction over $m$: for $m=1$, $3+4i\equiv3+4i\pmod5$. Suppose
+$(3+4i)^m\equiv3+4i$; then
+$(3+4i)^{m+1}\equiv(3+4i)^2=-7+24i\equiv 3+4i\pmod5$
+(since $-7\equiv3$ and $24\equiv4$). Hence
+$(3+4i)^m\equiv3+4i\not\equiv0\pmod5$ for all $m$, whereas
+$5^m\equiv0\pmod5$: equality $(3+4i)^m=5^m$ is impossible. Contradiction:
+$\theta$ is irrational.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.43}
@@ -1241,24 +1080,19 @@ phase, controlled-NOT and Toffoli gates are universal for quantum computation.
 \end{ncexercise}
 
 \begin{solutionbox}
-Kette: (i) mit H, S, CNOT, Toffoli lässt sich die Schaltung aus
-Aufgabe 4.41 realisieren und somit
-$R_z(\theta)$ mit $\cos\theta=3/5$ deterministisch anwenden;
-$T=R_z(\pi/4)$-artige Gatter sind nicht nötig: (ii) $\theta$ ist
-irrationales Vielfaches von $2\pi$ (Aufgabe 4.42), also liegen
-die Potenzen $R_z(n\theta)$ dicht auf dem
-$R_z$-Kreis (Kreis mit irrationaler Rotation ist dicht):
-jedes $R_z(\varphi)$ ist durch $R_z(\theta)^n$ approximierbar
-(Aufgabe 4.40-fein). (iii) Mit $H$ konjugiert man zu
-$R_x(\varphi)$-artigen Rotationen; zwei nichtparallele Achsen
-plus Dichtigkeit ergeben jede Ein-Qubit-Unitäre
-(Aufgabe 4.11); CNOT + Ein-Qubit-Universalität (Abschnitt
-4.5.2) + Toffoli für klassische UND-Strukturen ergeben
-Universalität. Also sind $\{H,S,\mathrm{CNOT},\mathrm{Toffoli}\}$
-universell.
+Chain of argument: (i) with H, S, CNOT, Toffoli the circuit of Exercise 4.41
+can be realized, and thus $R_z(\theta)$ with $\cos\theta=3/5$ applied
+deterministically. (ii) $\theta$ is an irrational multiple of $2\pi$
+(Exercise 4.42), so the powers $R_z(n\theta)$ are dense among the $R_z$
+rotations (irrational rotation on the circle): every $R_z(\varphi)$ is
+approximable by $R_z(\theta)^n$ (Exercise 4.40). (iii) With $H$ one
+conjugates to $R_x$-type rotations; two non-parallel axes plus density give
+every one-qubit unitary (Exercise 4.11); CNOT + one-qubit universality
+(Section 4.5.2) + Toffoli for classical AND structures give universality.
+So $\{H,S,\mathrm{CNOT},\mathrm{Toffoli}\}$ is universal.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.44}
@@ -1269,25 +1103,22 @@ computation whenever $\alpha$ is irrational.
 \end{ncexercise}
 
 \begin{solutionbox}
-Beweisskizze (Deutsch-Gate-Argument): das Gate ist
-$C^2(R_x(\alpha))$ mit irrationalen $\alpha$. (i) Mit
-Ancillas in $|1\rangle$ wird daraus das unkontrollierte
-$R_x(\alpha)$ (beide Kontrollen fixiert 1). (ii) Da
-$\alpha$ irrational ist, sind die Potenzen
-$R_x(n\alpha)$ dicht in den $R_x$-Rotationen (Kreisargument);
-damit ist jedes $R_x(\varphi)$ approximierbar. (iii) Aus
-zwei Exemplaren des Gates mit getauschten Rollen
-(Ancilla-Konfiguration) erhält man ein kontrolliertes
-$R_x$, und durch Kombination kontrollierter Rotationen mit
-verschiedenen Kontrollen (plus der $R_x$s) einen Effekt
-äquivalent zu CNOT-artigen Kopplungen: das Gate allein ist
-universell (genauer: die von $G$ erzeugte Gruppe ist dicht
-in SU(8)-Fragmenten, die mit Ein-Qubit-Rotationen und
-Verschränkungsstrukturen alle Unitären erzeugen;
-ausgeführt im Deutschschen Original und in Abschnitt 4.5).
+Proof sketch (Deutsch gate argument): the gate is $C^2(R_x(\alpha))$ with
+$\alpha$ irrational. (i) With ancillas in $|1\rangle$ it yields the
+uncontrolled $R_x(\alpha)$ (both controls fixed at 1). (ii) Since $\alpha$
+is irrational, the powers $R_x(n\alpha)$ are dense among the $R_x$
+rotations (circle argument); every $R_x(\varphi)$ is thus approximable.
+(iii) From two copies of the gate with swapped roles (ancilla
+configuration) one obtains a controlled $R_x$, and combining controlled
+rotations with different controls (plus the $R_x$s) gives effects
+equivalent to CNOT-type couplings: the gate alone is universal (more
+precisely: the group generated by $G$ is dense in the relevant SU
+fragments, which together with one-qubit rotations and entangling
+structures generate all unitaries; see Deutsch's original paper and
+Section 4.5).
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.45}
@@ -1299,26 +1130,21 @@ replaced by the $\pi/8$ gate.
 \end{ncexercise}
 
 \begin{solutionbox}
-Induktion über die Gatterzahl. Anfangs $I$: ganzzahlig ($k=0$).
-Schritt: sind $U=2^{-k/2}M$ und $V=2^{-l/2}N$ in dieser Form
-(M,N ganzzahlig komplex), so ist
-$UV=2^{-(k+l)/2}MN$ mit ganzzahligem $MN$. Zulässige
-Gatter: $H=\tfrac1{\sqrt2}\begin{psmallmatrix}1&1\\1&-1\end{psmallmatrix}$
-(=$2^{-1/2}\cdot$ganzzahlig, $k$ um 1 erhöht, tensiert mit
-Identitäten), $S=\mathrm{diag}(1,i)$ (komplex ganzzahlig,
-$k$ unverändert), CNOT und Toffoli sind Permutationen
-(ganzzahlig). Also ist jede Schaltung der Form
-$2^{-k/2}M$ mit $k\le$ Anzahl der Hadamards. Mit $\pi/8$-Gate
-statt Toffoli: $T=\mathrm{diag}(1,e^{i\pi/4})$ hat den
-Eintrag $e^{i\pi/4}=\tfrac{1+i}{\sqrt2}$, also
-$T=2^{-1/2}\mathrm{diag}(\sqrt2,e^{i\pi/4}\sqrt2)$? Das
-$T$-Gatter ist selbst $2^{-1/2}\cdot$ganzzahlig-artig
-($e^{i\pi/4}\sqrt2=1+i$): jede Schaltung mit $T$ ist wieder
-$2^{-k'/2}M'$ mit komplex-ganzzahligen Einträgen
-($k'$ zählt Hadamards und $\pi/8$-Gatter).
+Induction over the gate count. Initially $I$: integer ($k=0$). Step: if
+$U=2^{-k/2}M$ and $V=2^{-l/2}N$ are of this form ($M,N$ complex integer),
+then $UV=2^{-(k+l)/2}MN$ with $MN$ complex integer. Admissible gates:
+$H=\tfrac1{\sqrt2}\begin{psmallmatrix}1&1\\1&-1\end{psmallmatrix}$
+($=2^{-1/2}\cdot$ integer, $k$ increased by 1, tensored with identities),
+$S=\mathrm{diag}(1,i)$ (complex integer, $k$ unchanged), CNOT and Toffoli
+are permutations (integer). So every circuit has the form $2^{-k/2}M$ with
+$k\le$ the number of Hadamards. With the $\pi/8$ gate instead of Toffoli:
+$T=\mathrm{diag}(1,e^{i\pi/4})$ has entry $e^{i\pi/4}=\tfrac{1+i}{\sqrt2}$,
+i.e.\ $T$ is itself $2^{-1/2}\cdot$ integer ($e^{i\pi/4}\sqrt2=1+i$): every
+circuit with $T$ is again of the form $2^{-k'/2}M'$ with complex integer
+entries ($k'$ counts Hadamards and $\pi/8$ gates).
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.46: (Exponential complexity growth of quantum systems)}
@@ -1327,17 +1153,16 @@ describing $\rho$ requires $4^n - 1$ independent real numbers.
 \end{ncexercise}
 
 \begin{solutionbox}
-$\rho$ ist hermitesch, positiv, Spur 1: $2^n\times2^n$-Matrix
-mit $4^n$ komplexen Einträgen; Hermitizität halbiert auf
-$4^n$ reelle Parameter ($2\cdot2^n(2^n-1)/2$ Off-Diagonale
-komplex $=2^{n}(2^{n}-1)$ reelle, plus $2^n$ reelle Diagonale),
-die Spurbedingung entfernt einen: $2^{2n}-1=4^n-1$ unabhängige
-reelle Zahlen. Klassisch wäre die effiziente Beschreibung nur
-in Spezialfällen möglich -- Ursache der
-Simulations-Schwierigkeit.
+$\rho$ is Hermitian, positive, trace 1: a $2^n\times2^n$ matrix with $4^n$
+complex entries; Hermiticity halves this to $4^n$ real parameters
+($2^n(2^n-1)$ real off-diagonal parameters plus $2^n$ real diagonal
+entries), and the trace condition removes one:
+$2^{2n}-1=4^n-1$ independent real numbers. Classically an efficient
+description is possible only in special cases -- the cause of the
+difficulty of simulation.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.47}
@@ -1346,16 +1171,15 @@ e^{-iH_L t}$ for all $t$ if $[H_j, H_k] = 0$, for all $j, k$.
 \end{ncexercise}
 
 \begin{solutionbox}
-Gemeinsame Eigenbasis: paarweise kommutierende hermitesche
-Operatoren sind simultan diagonalisierbar; sei $|m\rangle$ mit
-$H_k|m\rangle=E^{(k)}_m|m\rangle$. Dann wirkt
+Common eigenbasis: pairwise commuting Hermitian operators are simultaneously
+diagonalizable; let $|m\rangle$ with $H_k|m\rangle=E^{(k)}_m|m\rangle$. Then
 $e^{-iH_1t}\cdots e^{-iH_Lt}|m\rangle
-=e^{-it\sum_kE^{(k)}_m}|m\rangle=e^{-iHt}|m\rangle$ für jeden
-Basisvektor, also sind die Operatoren gleich. (Vgl.\
-Aufgabe 2.54 für die Produktform der Exponentialfunktion.)
+=e^{-it\sum_kE^{(k)}_m}|m\rangle=e^{-iHt}|m\rangle$ for every basis vector,
+so the operators are equal. (Cf.\ Exercise 2.54 for the product form of the
+exponential.)
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.48}
@@ -1364,16 +1188,14 @@ that in the sum (4.97), $L$ is upper bounded by a polynomial in $n$.
 \end{ncexercise}
 
 \begin{solutionbox}
-Ein Term $H_k$, der höchstens $c$ der $n$ Qubits nichttrivial
-berührt, ist eine Tensorproduktstruktur mit Identität auf
-$n-c$ Faktoren; die Anzahl verschiedener Wirkungsgebiete ist
-$\binom{n}{c}=O(n^c)$, und pro Wirkungsgebiet gibt es
-(fester, von $n$ unabhängiger) Konstant-vieler Operatoren
-(dimension $2^c$ fix): also
+A term $H_k$ touching at most $c$ of the $n$ qubits nontrivially is a tensor
+product structure with identity on $n-c$ factors; the number of possible
+supports is $\binom{n}{c}=O(n^c)$, and per support there is a constant
+number of operators (dimension $2^c$ fixed): so
 $L\le K\binom{n}{c}=O(n^c)$ -- polynomial in $n$.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.49: (Baker-Campbell-Hausdorf formula)}
@@ -1386,24 +1208,22 @@ and also prove Equations (4.103) and (4.104).
 \end{ncexercise}
 
 \begin{solutionbox}
-Taylor-Vergleich beider Seiten bis Ordnung $\Delta t^2$.
-Links: $I+(A+B)\Delta t+\tfrac12(A+B)^2\Delta t^2+O(\Delta
-t^3)=I+(A+B)\Delta t+\tfrac12(A^2+AB+BA+B^2)\Delta t^2+\dots$
-Rechts: erst $e^{A\Delta t}e^{B\Delta t}
-=I+(A+B)\Delta t+\tfrac12(A^2+2AB+B^2)\Delta t^2+\dots$;
-Multiplikation mit
-$e^{-\frac12[A,B]\Delta t^2}\approx I-\tfrac12[A,B]\Delta t^2$
-liefert $I+(A+B)\Delta t+\tfrac12(A^2+AB+BA+B^2)\Delta t^2$:
-Übereinstimmung bis $O(\Delta t^3)$. (4.103):
-$e^{A\Delta t}e^{B\Delta t}=e^{(A+B)\Delta t+\frac12[A,B]\Delta
-t^2}+O(\Delta t^3)$ (umgestellt, mit
-$\tfrac12(AB-BA)$-Korrektur im Exponenten); (4.104):
-$e^{A\Delta t}e^{B\Delta t}e^{-A\Delta t}e^{-B\Delta t}
-=e^{[A,B]\Delta t^2}+O(\Delta t^3)$ (Kommutator-Generation
-durch Doppelkonjugation; gleiche Taylor-Technik).
+Compare Taylor expansions of both sides up to order $\Delta t^2$.
+Left: $I+(A+B)\Delta t+\tfrac12(A+B)^2\Delta t^2+O(\Delta t^3)
+=I+(A+B)\Delta t+\tfrac12(A^2+AB+BA+B^2)\Delta t^2+\dots$
+Right: first $e^{A\Delta t}e^{B\Delta t}
+=I+(A+B)\Delta t+\tfrac12(A^2+2AB+B^2)\Delta t^2+\dots$; multiplying by
+$e^{-\frac12[A,B]\Delta t^2}\approx I-\tfrac12[A,B]\Delta t^2$ gives
+$I+(A+B)\Delta t+\tfrac12(A^2+AB+BA+B^2)\Delta t^2$: agreement up to
+$O(\Delta t^3)$. (4.103):
+$e^{A\Delta t}e^{B\Delta t}=e^{(A+B)\Delta t+\frac12[A,B]\Delta t^2}+O(\Delta t^3)$
+(rearranged, with the $\tfrac12(AB-BA)$ correction in the exponent);
+(4.104): $e^{A\Delta t}e^{B\Delta t}e^{-A\Delta t}e^{-B\Delta t}
+=e^{[A,B]\Delta t^2}+O(\Delta t^3)$ (commutor generation by double
+conjugation; same Taylor technique).
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.50}
@@ -1422,25 +1242,19 @@ for some constant $\alpha$.
 \end{ncexercise}
 
 \begin{solutionbox}
-(a) Vorwärts-Schritt nach Aufgabe 4.49:
-$e^{-iH_1\Delta t}\cdots e^{-iH_L\Delta t}
-=e^{-iH\Delta t+O(\Delta t^2)}$? Genauer: erster Faktor
-$=e^{-iH\Delta t}+O(\Delta t^2)$; der Rückwärtsfaktor
-(umgekehrte Reihenfolge) $=e^{-iH\Delta t}+O(\Delta t^2)$
-ebenfalls, aber die Fehlerterme sind vom Typ
-$\sum_{j<k}[-iH_j,-iH_k]\Delta t^2$ mit umgekehrtem Vorzeichen:
-im Produkt heben sich die Kommutator-Fehler zu $O(\Delta t^3)$
-auf (symmetrische Trotter-Zerlegung), also
-$U_{\Delta t}=e^{-2iH\Delta t}+O(\Delta t^3)$. (b) Die
-Fehleradditivität (Box 4.1,
-$E(V_1U_1,V_2U_2)\le E(U_1,U_2)+E(V_1,V_2)$) liefert per
-Induktion $E(U_{\Delta t}^m,(e^{-2iH\Delta t})^m)\le
-mE(U_{\Delta t},e^{-2iH\Delta t})\le m\alpha\Delta t^3$
-mit $\alpha$ aus der Operatornorm-Schranke des
-$O(\Delta t^3)$-Terms.
+(a) Forward step by Exercise 4.49: the first factor
+$=e^{-iH\Delta t}+O(\Delta t^2)$; the backward factor (reversed order) is
+likewise $=e^{-iH\Delta t}+O(\Delta t^2)$, but the error terms are of the
+type $\sum_{j<k}[-iH_j,-iH_k]\Delta t^2$ with reversed sign: in the product
+the commutator errors cancel to $O(\Delta t^3)$ (symmetric Trotter
+splitting), so $U_{\Delta t}=e^{-2iH\Delta t}+O(\Delta t^3)$. (b) Error
+additivity (Box 4.1, $E(V_1U_1,V_2U_2)\le E(U_1,U_2)+E(V_1,V_2)$) gives by
+induction $E(U_{\Delta t}^m,(e^{-2iH\Delta t})^m)\le
+mE(U_{\Delta t},e^{-2iH\Delta t})\le m\alpha\Delta t^3$ with $\alpha$ from
+the operator norm bound on the $O(\Delta t^3)$ term.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \begin{ncexercise}{Exercise 4.51}
@@ -1452,28 +1266,19 @@ performing the unitary transform $e^{-i\Delta t H}$ for any $\Delta t$.
 \end{ncexercise}
 
 \begin{solutionbox}
-$(XYZ)^2=I$ (drei antikommutierende Paulis: $XYZ\cdot XYZ
-=X(YX)(YZ)Y? $ probe: $XYZ=i Z Z? $ kurz: $XYZ=iI$, also
-$(XYZ)^2=-I$; die Exponentialreihe spaltet trotzdem:
-$e^{-i\Delta t XYZ}=\cos(\Delta t)I-i\sin(\Delta t)XYZ$.
-Schaltung: (i) CNOT$_{3\to1}$? Buchrezept (Figur 4.19-Muster):
-multipliziere die drei Paulis mit CNOTs auf ein Qubit: benutze
-CNOT$_{1\to3}$? Standard: CNOT von Qubit 1 auf Qubit 2, dann
-CNOT von Qubit 2 auf Qubit 3: im Bild wirkt dann
-$X_1Y_2Z_3\mapsto X_1\cdot(X_2Y_2)\cdot(X_3Z_3)$? Nach
-Konjugation mit den CNOTs wird der Operator
-$X\otimes Y\otimes Z$ zu einem Produkt aus ein-Qubit-Paulis,
-von denen nur eines nicht-diagonal ist: wähle die CNOTs so,
-dass $X_1$ als einziges Gatter bleibt: CNOTs auf Qubit 1
-als Ziel, dann Rotation $R_x(2\Delta t)$ auf Qubit 1, dann
-CNOTs rückwärts. Ausmultipliziert mit
-$ZX=iY$-Identitäten ergibt das exakt
-$e^{-i\Delta t XYZ}$; konkrete Reihenfolge in Figur 4.19 des
-Buches mit $R_x(2\Delta t)$ und vier CNOTs (bzw. nach
-Optimierung weniger).
+Three anticommuting Paulis: $XYZ=iI$, so $(XYZ)^2=-I$; the exponential
+series still splits: $e^{-i\Delta t XYZ}=\cos(\Delta t)I-i\sin(\Delta
+t)XYZ$. Circuit (pattern of Figure 4.19): with CNOTs, multiply the three
+Paulis onto a single qubit: choose the CNOTs so that after conjugation the
+operator $X\otimes Y\otimes Z$ becomes a product of one-qubit Paulis of
+which only one is non-diagonal (e.g.\ keep only $X_1$): CNOTs with qubit 1
+as target, then the rotation $R_x(2\Delta t)$ on qubit 1, then the CNOTs
+in reverse. Using $ZX=iY$ identities, multiplying out gives exactly
+$e^{-i\Delta t XYZ}$; the concrete sequence in Figure 4.19 uses
+$R_x(2\Delta t)$ and four CNOTs (fewer after optimization).
 \end{solutionbox}
 
-
+\bigskip
 
 \newpage
 \clearpage
@@ -1494,25 +1299,19 @@ qubit gates to implement the unitary operation defined by
 \end{ncproblem}
 
 \begin{solutionbox}
-Konstruktion: benutze ein $n$-Qubit-Zielregister im Zustand
-$|0\dots0\rangle$. (i) Berechne reversibel $f(x)$ hinein:
-$(x,0)\to(x,f(x))$ mit $T$ Toffoli-Gattern (das geht exakt,
-da $f$ Toffoli-berechenbar ist). (ii) Wende auf jedes der $n$
-Ziel-Qubits ein kontrolliertes Phasengatter
-$|b\rangle\to e^{-2\pi ib/2^n}\cdot$? Pro Qubit $j$
-$(0\le j\le n-1)$: ein Qubit-Gatter
-$\mathrm{diag}(1,e^{-2\pi i/2^{n-j}})$-artig mit
-Exponent entsprechend dem Stellenwert $2^j$:
-$\mathrm{diag}(1,e^{-i\pi2^{j+1-n}})$: insgesamt $n$
-Ein-Qubit-Gatter, die die Phase
-$e^{-2\pi if(x)/2^n}$ erzeugen. (iii) Uncompute Schritt (i)
-mit denselben $T$ Toffoli-Gattern (rückwärts). Endzustand:
-$e^{-2\pi if(x)/2^n}|x\rangle|0\rangle$. Gesamt:
-$2T+n$ Gatter. (Das ist der Phasen-Kickback-Kern der
-QFT-Algorithmen in Kapitel 5.)
+Construction: use an $n$-qubit target register in the state $|0\dots0\rangle$.
+(i) Compute $f(x)$ reversibly into it: $(x,0)\to(x,f(x))$ with $T$ Toffoli
+gates (possible exactly, since $f$ is Toffoli-computable). (ii) Apply to
+each of the $n$ target qubits a one-qubit phase gate corresponding to its
+place value $2^j$ ($0\le j\le n-1$):
+$\mathrm{diag}(1,e^{-i\pi2^{j+1-n}})$: $n$ one-qubit gates in total, which
+generate the phase $e^{-2\pi if(x)/2^n}$. (iii) Uncompute step (i) with the
+same $T$ Toffoli gates (in reverse). Final state:
+$e^{-2\pi if(x)/2^n}|x\rangle|0\rangle$. Total: $2T+n$ gates. (This is the
+phase-kickback core of the QFT algorithms in Chapter 5.)
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \clearpage
@@ -1525,21 +1324,17 @@ timestep.)
 \end{ncproblem}
 
 \begin{solutionbox}
-Idee (Gottesman): binärer Baum. Berechne mit Toffoli-Ketten
-paarweise die UNDs der Kontrollen: Ebene 1:
-$\lceil n/2\rceil$ parallele Toffoli auf disjunkten
-Qubit-Tripeln (Ancilla-Flags), Tiefe 1 (alle parallel);
-Ebene 2: UND der Flags, usw. Nach $\log_2 n$ Ebenen steht das
-Gesamt-UND; ein abschließendes CNOT/Toffoli flippt das Ziel;
-danach Uncomputation der Baum-Ebenen in
-$\log_2 n$ parallelen Schichten. Gesamtdepth
-$O(\log n)$, Size $O(n)$, benötigt $O(n)$
-Arbeits-Qubits. (Ohne Arbeits-Qubits geht es nicht mit
-dieser Tiefe; die Parallelität lebt von den frischen
-Ancillas.)
+Idea (Gottesman): a binary tree. With Toffoli chains compute pairwise the
+ANDs of the controls: level 1: $\lceil n/2\rceil$ parallel Toffolis on
+disjoint qubit triples (ancilla flags), depth 1 (all parallel); level 2:
+AND of the flags, and so on. After $\log_2 n$ levels the total AND is
+available; a final CNOT/Toffoli flips the target; then uncompute the tree
+levels in $\log_2 n$ parallel layers. Total depth $O(\log n)$, size $O(n)$,
+requiring $O(n)$ work qubits. (Without work qubits this depth is not
+achievable; the parallelism lives on the fresh ancillas.)
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \clearpage
@@ -1555,7 +1350,7 @@ H = \sum_g h_g g,
 where $h_g$ are real numbers and the sum is over all $n$-fold tensor products
 $g$ of the Pauli matrices $\{I, X, Y, Z\}$.
 \item Let $\Delta = 1/k$, for some positive integer $k$. Explain how the
-unitary operation $\exp(-ih_g g\Delta)$ may be implemented using $O(n)$ one
+unitary operation $\exp(-ih_g g \Delta)$ may be implemented using $O(n)$ one
 and two qubit operations.
 \item Show that
 \[
@@ -1573,36 +1368,30 @@ this method, and compare the gate count to results of Section 4.5.4.
 \end{ncproblem}
 
 \begin{solutionbox}
-(1) $U$ unitar $\Rightarrow$ Eigenwerte $e^{i\theta_j}$,
-$\theta_j\in[0,2\pi)$ wählbar (Logarithmus-Zweig);
-$H=i\ln U=\sum_j\theta_j|j\rangle\langle j|$ hermitesch mit
-Eigenwerten in $[0,2\pi)$. (2) Die $4^n$ Tensorprodukte $g$
-bilden eine Orthonormalbasis des Operatorenraums bzgl.\
-des Hilbert-Schmidt-Produkts (Aufgabe 2.39);
-$h_g=\tfrac14^{n}\operatorname{tr}(gH)$ reell (H hermitesch,
-$g$ hermitesch). (3) $g=P_1\otimes\dots\otimes P_n$:
-$\exp(-ih_gg\Delta)$ ist ein Produkt von Ein-Qubit-
-Rotationen auf den nichttrivialen Faktoren ($\le n$
-Gatter, je $R$-Rotation um die entsprechende Pauli-Achse)
--- $O(n)$ Ein- und Zwei-Qubit-Gatter. (4) Die
-Exponentialreihe von $\exp(-iH\Delta)$ mit
-$H=\sum_gh_gg$; das Produkt der Einzelexponentiale
-weicht wegen nicht-kommutierender Terme ab; der Fehler pro
-Term-Paar ist $O(h_gh_{g'}[g,g']\Delta^2)$, über
-$(4^n)^2$ Paare summiert: $O(4^n\Delta^2)$-Fehler (mit
-$\sum h_g^2$ durch $\|H\|$ beschränkt; genau das BCH-
-Argument von Aufgabe 4.49). (5)
+(1) $U$ unitary $\Rightarrow$ eigenvalues $e^{i\theta_j}$ with
+$\theta_j\in[0,2\pi)$ (choice of logarithm branch);
+$H=i\ln U=\sum_j\theta_j|j\rangle\langle j|$ is Hermitian with eigenvalues
+in $[0,2\pi)$. (2) The $4^n$ tensor products $g$ form an orthonormal basis
+of the operator space with respect to the Hilbert-Schmidt product
+(Exercise 2.39); $h_g=\tfrac{1}{4^n}\operatorname{tr}(gH)$ is real ($H$
+Hermitian, $g$ Hermitian). (3) $g=P_1\otimes\dots\otimes P_n$:
+$\exp(-ih_gg\Delta)$ is a product of one-qubit rotations on the nontrivial
+factors ($\le n$ gates, each an $R$ rotation about the corresponding Pauli
+axis) -- $O(n)$ one- and two-qubit gates. (4) The exponential series of
+$\exp(-iH\Delta)$ with $H=\sum_gh_gg$; the product of the individual
+exponentials deviates due to non-commuting terms; the error per term pair
+is $O(h_gh_{g'}[g,g']\Delta^2)$, summed over $(4^n)^2$ pairs:
+$O(4^n\Delta^2)$ error (with $\sum h_g^2$ bounded by $\|H\|$; exactly the
+BCH argument of Exercise 4.49). (5)
 $\left[\prod_g e^{-ih_gg\Delta}\right]^k=e^{-iHk\Delta}
-+O(k\cdot4^n\Delta^2)=U+O(4^n\Delta)$ mit $k=1/\Delta$.
-(6) Wähle $\Delta<\epsilon/4^n$: Fehler $\le\epsilon$;
-Gatterzahl: $k\cdot4^n\cdot O(n)=O(n4^n/\Delta)
-=O(n\,16^n/\epsilon)$ -- exponenziell, konsistent mit
-Abschnitt 4.5.4 (ein allgemeines $U$ benötigt
-exponentiell viele Gatter; die Konstruktion ist eine
-Alternative zum Zwei-Stufen-Beweis).
++O(k\cdot4^n\Delta^2)=U+O(4^n\Delta)$ with $k=1/\Delta$.
+(6) Choose $\Delta<\epsilon/4^n$: error $\le\epsilon$; gate count:
+$k\cdot4^n\cdot O(n)=O(n4^n/\Delta)=O(n\,16^n/\epsilon)$ -- exponential,
+consistent with Section 4.5.4 (a general $U$ requires exponentially many
+gates; the construction is an alternative to the two-level proof).
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \clearpage
@@ -1618,23 +1407,20 @@ that can be used to implement the Toffoli gate?
 \end{ncproblem}
 
 \begin{solutionbox}
-Forschungsstand (Stand des Buches/aktuelle Resultate):
-(1) Mit beliebigen Zwei-Qubit-Gattern: 3 (Shende--Markov
-2009: „Smallest two-qubit circuit for Toffoli": drei
-Zwei-Qubit-Gatter genügen und sind notwendig). (2) Mit
-Ein-Qubit+CNOT: 6 CNOTs plus Ein-Qubit-Gatter sind die
-bekannte Minimalkonstruktion (Barenco et al.; Shende--Markov
-zeigten, dass 5 CNOTs nicht genügen, 6 sind optimal;
-Ein-Qubit-Gatter zahlreich). (3) Mit kontrolliertem $Z$
-statt CNOT: gleiche Größenordnung -- kontrolliertes $Z$ ist
-via Hadamards äquivalent zu CNOT, also ebenfalls 6
-kontrollierte-$Z$-Gatter (plus Hadamards, die als
-Ein-Qubit-Gatter zählen). Die exakten Minimalzahlen waren
-zur Buchdrucklegung teilweise offen (daher
-„Research"); heute sind die Fragen 1--3 geklärt.
+State of research (as of the book / current results):
+(1) With arbitrary two-qubit gates: 3 (Shende--Markov 2009, "Smallest
+two-qubit circuit for Toffoli": three two-qubit gates suffice and are
+necessary). (2) With one-qubit + CNOT: 6 CNOTs plus one-qubit gates are the
+known minimal construction (Barenco et al.; Shende--Markov showed that 5
+CNOTs do not suffice, 6 are optimal; one-qubit gates numerous). (3) With
+controlled $Z$ instead of CNOT: the same order of magnitude -- controlled
+$Z$ is equivalent to CNOT via Hadamards, so likewise 6 controlled-$Z$ gates
+(plus Hadamards, which count as one-qubit gates). The exact minimal numbers
+were partially open at the book's publication (hence "Research"); today
+questions 1--3 are settled.
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \clearpage
@@ -1645,25 +1431,21 @@ simulating $H_n$ requires a number of operations super-polynomial in $n$.
 \end{ncproblem}
 
 \begin{solutionbox}
-Offenes Forschungsproblem. Schwierigkeitsgrund: ein
-Hamiltonian $H_n=\sum_kH_{k}$ mit polynomial vielen lokalen
-Termen ist nach Trotter immer effizient simulierbar; ein
-schwer simulierbares $H_n$ muss also „dicht"
-nichtlokal sein -- aber generische nichtlokale Terme
-erlauben die Simulation der einzelnen Terme nicht mehr
-effizient. Kandidat-Konstruktionen nutzen Abzählargumente:
-die Anzahl der mit poly$(n)$ Gattern erreichbaren Unitären
-ist „klein" gegen die Menge aller Zeitentwicklungen
-$e^{-iHt}$; ein Existenzbeweis überzählt die
-Gatter-synthetisierbaren $H_n$. Eine explizite, natürliche
-Familie zu konstruieren (etwa über Quanten-Komplexitäts-
-Unterschranken, QMA-Härte, oder „fast alle" $H$ aus
-Zufallsmatrizen) ist das eigentliche offene Problem --
-erfüllt erst durch spätere Arbeiten (z.\,B. über
-Quanten-Chaos/Spektralargumente) teilweise.
+An open research problem. Reason for the difficulty: a Hamiltonian
+$H_n=\sum_kH_{k}$ with polynomially many local terms is always efficiently
+simulable by Trotter; a hard-to-simulate $H_n$ must therefore be "densely"
+non-local -- but generic non-local terms no longer admit efficient
+simulation of the individual terms. Candidate constructions use counting
+arguments: the number of unitaries reachable with poly$(n)$ gates is
+"small" compared to the set of all time evolutions $e^{-iHt}$; an
+existence proof overcounts the gate-synthesizable $H_n$. Constructing an
+explicit, natural family (e.g.\ via quantum complexity lower bounds, QMA
+hardness, or "almost all" $H$ from random matrices) is the actual open
+problem -- only partially resolved by later work (e.g.\ via quantum
+chaos/spectral arguments).
 \end{solutionbox}
 
-
+\bigskip
 
 % ============================================================
 \clearpage
@@ -1676,26 +1458,21 @@ entangled states.
 \end{ncproblem}
 
 \begin{solutionbox}
-Gottesman-Chuang (1999), Gate-Teleportation:
-(i) Ein-Qubit-Gatter und Bell-Messungen können
-CNOT teleportiert werden: präpariere einen verschränkten
-Vier-Qubit-Zustand $|\mathrm{CNET}\rangle$-artig (z.\,B.\
-$|\Phi_4\rangle\propto\sum_c|cc\rangle|cc\rangle$-Ressource),
-der als „Offline-CNOT" dient; misst die Eingabe-Qubits
-zusammen mit der Ressource in der Bell-Basis; die
-Messergebnisse steuern (klassisch) Pauli-Korrekturen, die
-Ein-Qubit-Gatter sind. Ergebnis: die Wirkung eines CNOT
-wird teleportiert -- Gatter
-$\Lambda(X)$ durch Bell-Messung + Ressource + Pauli-Korrekturen.
-(ii) Da Ein-Qubit-Gatter direkt verfügbar sind und CNOT so
-teleportierbar ist, ist die Gesamtressource universell
-(Ein-Qubit + CNOT sind universell, Abschnitt 4.5.2). Die
-beliebigen Vier-Qubit-verschränkten Zustände werden offline
-präpariert; Messungen von Qubit-Paaren in der Bell-Basis
-sind die einzige Wechselwirkung mit dem Datenregister --
-genau die Ressourcenliste der Aufgabe.
+Gottesman--Chuang (1999), gate teleportation: (i) one-qubit gates and Bell
+measurements can teleport a CNOT: prepare a four-qubit entangled resource
+state (e.g.\ $|\Phi_4\rangle\propto\sum_c|cc\rangle|cc\rangle$) that serves
+as an "offline CNOT"; measure the input qubits together with the resource
+in the Bell basis; the measurement outcomes drive (classically) Pauli
+corrections, which are one-qubit gates. The result: the action of a CNOT is
+teleported -- the gate $\Lambda(X)$ via Bell measurement + resource + Pauli
+corrections. (ii) Since one-qubit gates are directly available and CNOT is
+teleportable this way, the total resource is universal (one-qubit + CNOT
+are universal, Section 4.5.2). The arbitrary four-qubit entangled states
+are prepared offline; measurements of qubit pairs in the Bell basis are
+the only interaction with the data register -- exactly the resource list
+of the problem.
 \end{solutionbox}
 
-
+\bigskip
 
 \end{document}

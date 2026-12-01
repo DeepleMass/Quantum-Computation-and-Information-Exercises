@@ -1,6 +1,6 @@
 # Quantum Computation and Information Exercises
 
-Übungen aus *Quantum Computation and Quantum Information* (M. A. Nielsen, I. L. Chuang), pro Kapitel als eigenständig kompilierbare LaTeX-Datei: wortgetreue Aufgabenstellung, kompakte Musterlösung bzw. Beweisskizze und anschließend eine Überschrift "Deine Bearbeitung (separates Blatt)" als Aufforderung, die eigene Ausarbeitung auf einem separaten Blatt Papier anzufertigen.
+Übungen aus *Quantum Computation and Quantum Information* (M. A. Nielsen, I. L. Chuang), pro Kapitel als eigenständig kompilierbare LaTeX-Datei: wortgetreue Aufgabenstellung und anschließend eine kompakte Musterlösung bzw. Beweisskizze (auf Englisch). Die eigene Ausarbeitung erfolgt auf einem separaten Blatt Papier, nicht im Dokument.
 
 ## Struktur
 
@@ -17,8 +17,9 @@ Ein Unterordner pro Buchabschnitt:
 ## Aufbau pro Aufgabe
 
 1. Aufgabenstellung wortgetreu aus dem Buch (`ncexercise`- bzw. `ncproblem`-Umgebung in einer Box)
-2. Musterlösung bzw. Beweisskizze (bewusst knapp gehalten, als Ausgangspunkt für die eigene Bearbeitung)
-3. Überschrift `Deine Bearbeitung (separates Blatt)`: Die eigene Ausarbeitung erfolgt auf separatem Papier, nicht im Dokument.
+2. Musterlösung bzw. Beweisskizze auf Englisch (bewusst knapp gehalten, als Ausgangspunkt für die eigene Bearbeitung)
+
+Die eigene Ausarbeitung erfolgt auf separatem Papier; das Dokument enthält dafür bewusst keinen Platzhalter.
 
 ## Kompilieren
 
@@ -32,5 +33,5 @@ Benötigte Pakete: `tcolorbox`, `mathtools` (mit `amsmath`, `amssymb`), `geometr
 
 ## Hinweise
 
-- Die Musterlösungen sind Beweisskizzen: einzelne Schritte sind argumentativ verkürzt und vor der Verwendung zu verifizieren.
+- Die Musterlösungen sind Beweisskizzen auf Englisch: einzelne Schritte sind argumentativ verkürzt und vor der Verwendung zu verifizieren.
 - Die Aufgabenstellungen stammen aus der 10th Anniversary Edition (Cambridge University Press, 2010).
