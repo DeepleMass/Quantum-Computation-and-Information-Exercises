@@ -1446,42 +1446,73 @@ deviations, the pattern $(5,3,-3,-5)$, are observable.
 \bigskip
 
 % ============================================================
-\begin{ncexercise}{Exercise 7.37: (Structure of NMR spectra)}
-Consider a molecule with two spinspin interactions of the form
-$H_{\mathrm{sys}} = \hbar J Z_1Z_2/2$ (a $J$ coupling), and an initial
-thermal state $\rho_1 \approx \frac14(I - \frac{\hbar\omega}{2k_BT}
-(Z_1+Z_2))$ whose deviation part, after a $\pi/2$ $y$-rotation of spin 1,
-generates the observable $V(t) \propto
-\mathrm{Tr}[e^{-iH_{\mathrm{sys}}t}\rho\,e^{iH_{\mathrm{sys}}t}
-(iX_1 + Y_1)]$.
-(1) Compute the structure of the NMR spectrum $V(t)$ of the time
-evolution under the $J$ coupling (Hint: show that the observable part of
-the density matrix evolves under $H_{\mathrm{sys}}$ as
-$X_1 \to \cos(JZ_2t)X_1 + \dots$, and take the trace over spin 2).
-(2) What about a four spin molecule in which spin 1 couples to three
-others, $H_{\mathrm{sys}} = \hbar J Z_1(Z_2+Z_3+Z_4)$?
+\begin{ncexercise}{Exercise 7.37: (NMR spectrum of coupled spins)}
+Calculate $V(t)$ for $H = JZ_1Z_2$ and
+\[
+\rho = e^{i\pi Y_1/4}\,\frac{1}{4}\left[1 - \beta\hbar\omega_0
+(Z_1+Z_2)\right]\,e^{-i\pi Y_1/4},
+\]
+where $V(t)$ is the magnetization signal (7.143) of the first spin.
+How many lines would there be in the spectrum of the first spin if the
+Hamiltonian were $H = JZ_1(Z_2+Z_3+Z_4)$ (with a similar initial
+density matrix), and what would their relative magnitudes be?
 \end{ncexercise}
 
 \begin{solutionbox}
-(1) The $y$-rotation turns the deviation term $Z_1$ into an $X_1$
-coherence: $\rho \propto X_1$. Under $e^{-iJZ_1Z_2t/2}$, using
-$Z_2Z_1 = Z_1Z_2$ and $e^{-iJZ_1Z_2t/2}X_1e^{iJZ_1Z_2t/2}
-= \cos(JZ_2t)X_1 + \sin(JZ_2t)Y_1$ (the sign of the rotation flips with
-the eigenvalue of $Z_2$). The thermal population of spin 2 is diagonal
-in $Z_2$, so the trace over spin 2 gives
+The initial $\pi/2$ $y$-rotation of spin 1 turns $Z_1$ into $X_1$
+(since $e^{i\pi Y_1/4}Z_1e^{-i\pi Y_1/4} = X_1$), so the deviation
+part of $\rho$ is $\propto X_1$ while the $Z_2$ term (population of
+spin 2) stays diagonal:
 \[
-V(t) \propto \mathrm{Tr}_2\left[e^{iJZ_2t}\right]\cdot(iX_1 + Y_1)
-\text{-components},
+\rho = \frac{1}{4}\left[1 - \beta\hbar\omega_0(X_1+Z_2)\right].
 \]
-i.e.\ the signal splits into two frequency components at
-$\omega = \pm J/2$ (relative to the rotating frame): a doublet, the
-classic $J$-splitting: spin 1's precession is speeded up or slowed down
-by $\pm J/2$ depending on whether spin 2 is up or down. (2) For
-$H_{\mathrm{sys}} = \hbar J Z_1(Z_2+Z_3+Z_4)$, spin 1's frequency is
-shifted by $J(m_2+m_3+m_4)/2$ with $m_k = \pm1$: the sum takes values
-$3, 1, -1, -3$ (four distinct shifts), and the number of sign patterns
-realizing each is $1, 3, 3, 1$ (binomial): the spectrum is a quartet of
-four equally spaced lines with intensity ratios $1:3:3:1$.
+Under $H = JZ_1Z_2$ the observable evolves as
+\[
+e^{-iHt}X_1e^{iHt} = X_1\cos 2Jt + Y_1Z_2\sin 2Jt,
+\qquad
+e^{-iHt}Y_1e^{iHt} = Y_1\cos 2Jt - X_1Z_2\sin 2Jt,
+\]
+because $[Z_1Z_2, X_1] = 2iY_1Z_2$. Taking traces
+($\operatorname{tr}(X_1X_1) = \operatorname{tr}(Y_1Y_1) = 4$, all
+mixed traces such as $\operatorname{tr}(X_1Y_1Z_2)$ vanish),
+\[
+\operatorname{tr}\!\left[\rho\,e^{-iHt}(iX_1+Y_1)e^{iHt}\right]
+= -\frac{\beta\hbar\omega_0}{4}\left[
+i\,4\cos 2Jt + 0\right]
+= -i\beta\hbar\omega_0\cos 2Jt,
+\]
+so
+\[
+V(t) = -iV_0\beta\hbar\omega_0\cos 2Jt
+= -\frac{iV_0\beta\hbar\omega_0}{2}
+\left(e^{i2Jt} + e^{-i2Jt}\right):
+\]
+the spectrum of the first spin is a \emph{doublet} with two lines of
+\emph{equal} intensity at frequencies $\pm 2J$ (in the rotating
+frame, i.e.\ symmetrically split about the precession frequency).
+Physically, spin 2 is up or down with equal probability, and the
+precession of spin 1 is shifted by $\pm 2J$ accordingly; this is the
+classic $J$-coupling doublet.
+
+For $H = JZ_1(Z_2+Z_3+Z_4)$, the shift of spin 1 depends on the sum
+of the $Z$ eigenvalues of the three neighbors, and the oscillation
+generalizes to
+\[
+\cos\left[2Jt(z_2+z_3+z_4)\right], \qquad z_k = \pm 1.
+\]
+The sum $s = z_2+z_3+z_4$ takes the values $3, 1, -1, -3$ with
+multiplicities $\binom{3}{0}, \binom{3}{1}, \binom{3}{2},
+\binom{3}{3} = 1, 3, 3, 1$ (the neighbors are unpolarized to lowest
+order, so all sign patterns are equally likely). The spectrum is
+therefore a \emph{quartet} of four lines at frequencies $2Js = 6J,
+2J, -2J, -6J$, i.e.\ at $\pm 2J$ and $\pm 6J$ about the center, with
+relative magnitudes
+\[
+1 : 3 : 3 : 1.
+\]
+The equal spacings of $4J$ between adjacent lines and the binomial
+intensity pattern are the standard multiplet signatures of scalar
+coupling in NMR spectra.
 \end{solutionbox}
 
 \bigskip
