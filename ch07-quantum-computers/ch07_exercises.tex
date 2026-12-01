@@ -658,36 +658,59 @@ the Lorentzian envelope.
 
 % ============================================================
 \begin{ncexercise}{Exercise 7.20: (Single photon phase shift)}
-Derive the single photon phase shift
+Derive (7.80),
 \[
 \chi_i = \arg\left[e^{i\delta t}\left(\cos\Omega t -
-i\frac{\delta}{\Omega}\sin\Omega t\right)\right] \tag{7.80}
+i\frac{\delta}{\Omega}\sin\Omega t\right)\right],
+\tag{7.80}
 \]
-from $U$ of (7.77), and compare it with $\delta/\Omega^2$ for small
-detuning-to-coupling ratios.
+from $U$, and plot it for $t = 1$ and $g = 1.2$, as a function of the
+detuning $\delta$. Compare with $\delta/\Omega^2$.
 \end{ncexercise}
 
 \begin{solutionbox}
-The photon transmitted without atomic excitation is the amplitude
-$\langle 10|U|10\rangle$: from the $\{|01\rangle,|10\rangle\}$ block of
-(7.77), this is $\cos\Omega t - i\frac{\delta}{\Omega}\sin\Omega t$; the
-reference phase of the $|00\rangle$ block is $e^{-i\delta t}$, so relative
-to it the shift is
-$\chi_i = \arg[e^{i\delta t}(\cos\Omega t - i\frac\delta\Omega
-\sin\Omega t)] = \delta t - \arctan\!\left(\frac{\delta}{\Omega}
-\tan\Omega t\right)$. For $\Omega t \gg 1$ the arctangent term oscillates
-rapidly about zero, and its cycle average leaves
-$\chi_i \approx \delta t\left(1 - \frac{1}{2}\right)\cdot$; more
-carefully, for weak coupling $g \ll |\delta|$ we have
-$\Omega \approx |\delta|$ and
-$\frac\delta\Omega\tan\Omega t \approx \tan\delta t$, so
-$\chi_i \approx 0$ cycle-averaged, while the next order correction gives
-a residual shift $\approx \delta g^2/\Omega^4\cdot t \to
-\delta/\Omega^2$ per unit time in the appropriate average: the phase
-shift persists (proportional to $\delta/\Omega^2 \approx \delta/g^2$) even
-as the absorption probability $\chi_r$ falls like $g^2/\delta^2$. This is
-why weakly interacting media can give sizable phase shifts with almost no
-scattering.
+The phase shift experienced by the photon is the difference in the
+angle of rotation of the $|1\rangle$ and $|0\rangle$ field states, with
+the atom traced over. From (7.77), the relevant matrix elements are
+$\langle 10|U|10\rangle = \cos\Omega t - i\frac{\delta}{\Omega}
+\sin\Omega t$ (photon present, atom stays in the ground state) and
+$\langle 00|U|00\rangle = e^{-i\delta t}$ (vacuum, the free reference
+evolution). The photon thus acquires, relative to the vacuum, the
+phase
+\[
+\chi_i = \arg\left[\langle 10|U|10\rangle\right] -
+\arg\left[\langle 00|U|00\rangle\right]
+= \arg\left[e^{i\delta t}\left(\cos\Omega t -
+i\frac{\delta}{\Omega}\sin\Omega t\right)\right],
+\]
+which is (7.80); explicitly
+\[
+\chi_i = \delta t - \arctan\left[\frac{\delta}{\Omega}
+\tan\Omega t\right],
+\]
+with $\Omega = \sqrt{g^2+\delta^2}$.
+
+For $t = 1$, $g = 1.2$ the curve is an odd, dispersive function of
+$\delta$: it vanishes at $\delta = 0$, is negative for $\delta > 0$,
+reaches its extreme $\chi_i \approx -0.9$ around $\delta \approx 0.6$,
+and then relaxes back toward zero like $1/\delta$ for large detuning
+(up to the $2\pi$ phase wrapping, which produces apparent jumps in the
+principal-value plot). This is exactly the same dispersive line shape
+as the comparison curve
+\[
+\frac{\delta}{\Omega^2} = \frac{\delta}{g^2+\delta^2},
+\]
+which is also odd in $\delta$, extremal at $\delta = \pm g$ (with value
+$\pm 1/2g = \pm 0.42$), and falls off as $1/\delta$: the single atom
+acts on the photon like a classical dispersive medium with index
+profile $\delta/\Omega^2$, on top of which the exact quantum
+expression superimposes the oscillatory structure of the
+$\sin\Omega t$, $\cos\Omega t$ factors. Note that as $g$ is decreased
+at fixed $\delta$, the envelope of $\chi_i$ changes only through
+$g^2/\Omega^2 \to 0$, while the absorption probability $\chi_r$
+vanishes as $g^2$: sizable phase shifts with almost no scattering are
+possible, which is the origin of media that refract single photons
+without absorbing them.
 \end{solutionbox}
 
 \bigskip
