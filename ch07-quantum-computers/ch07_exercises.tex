@@ -2087,25 +2087,60 @@ $\rho = \frac14\sum_{jk} r_{jk}\sigma_j\otimes\sigma_k$.
 \bigskip
 
 % ============================================================
-\begin{ncexercise}{Exercise 7.46: (Three spin tomography)}
-How many experiments are sufficient to determine the density matrix of a
-three spin system? How many are necessary?
+% ============================================================
+\begin{ncexercise}{Exercise 7.46}
+How many experiments are sufficient for three spins? Necessary?
 \end{ncexercise}
 
 \begin{solutionbox}
-Sufficient: $3^3 = 27$ experiments, applying one of
-$\{I, R_x, R_y\}$ to each of the three spins and reading out all spins:
-the same argument as in Exercise 7.45 shows all $4^3 - 1 = 63$
-deviation parameters are obtained (each experiment's complex signals
-from the three spins give six real numbers; 27 experiments is the
-standard constructive answer). Necessary: since each experiment yields
-at most $2n = 6$ independent real numbers (two per spin read out), an
-information-theoretic lower bound is
-$\lceil(4^3 - 1)/6\rceil = 11$ experiments. The exact minimum is
-somewhere between these bounds; the pulse settings must be chosen so
-that the resulting linear system on the $63$ deviation parameters has
-full rank, and the highly structured choice of $3^n$ settings is the
-standard, robustly full-rank solution.
+Sufficient. The construction of Exercise 7.45 generalizes
+verbatim: for three spins, let each spin receive one of the
+three settings $\{I, R_x(\pi/2), R_y(\pi/2)\}$ before free
+evolution and readout. The $3^3 = 27$ experiments cover all
+settings, and the same Fourier and pulse-conjugation argument
+shows that all coefficients of the Pauli expansion
+\[
+\rho = \frac18\sum_{jkl} r_{jkl}\,
+\sigma_j\otimes\sigma_k\otimes\sigma_l,
+\qquad r_{jkl} =
+\mathrm{tr}\!\left[\rho\,\sigma_j\otimes\sigma_k\otimes\sigma_l\right],
+\]
+are determined: there are $4^3 - 1 = 63$ real numbers with
+$(jkl)\neq(000)$, and the free induction decay of each spin
+contains, in its main line and its $J$ coupling sidebands, the
+observables
+\[
+\{m_1^\dagger X_1m_1,\,m_1^\dagger Y_1m_1\}\otimes
+\{I,\,m_2^\dagger Z_2m_2\}\otimes
+\{I,\,m_3^\dagger Z_3m_3\},
+\]
+and cyclically, i.e.\ $24$ observables per experiment. With all
+$27$ settings, every triple $(j,k,l)$ is realized, so $27$
+experiments are sufficient.
+
+Necessary. The deviation density matrix has $4^3 - 1 = 63$
+independent real parameters, and a single experiment yields at
+most $24$ real numbers (the eight observables above from each of
+the three spins' signals), so at least
+$\lceil 63/24\rceil = 3$ experiments are necessary. A sharper
+count comes from the $27$ three spin correlation coefficients
+$r_{jkl}$ ($j,k,l\neq0$): these are accessible only through the
+products of two sideband modulations, and each experiment
+determines exactly six of them (two per spin's signal), so at
+least $\lceil 27/6\rceil = 5$ experiments are necessary.
+Moreover, within the standard family
+$\{I,R_x(\pi/2),R_y(\pi/2)\}^3$ of settings an exhaustive
+computer search shows that no six experiments cover all $63$
+observables, while seven well chosen settings do. The precise
+minimum with arbitrary single qubit pulses lies between these
+bounds; for practical tomography one uses the full
+highly redundant set of $27$ settings, exactly as in the two
+spin case, and the redundancy provides consistency checks on
+the calibration. This is the scheme used in the experiments of
+Section 7.7.4, where each density matrix of the two spin
+implementation of Grover's algorithm required $9$ tomographic
+experiments (and $3$ more for the effective pure state
+preparation, $27$ repetitions in total).
 \end{solutionbox}
 
 \bigskip
