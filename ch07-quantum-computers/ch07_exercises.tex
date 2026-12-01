@@ -1156,29 +1156,41 @@ preferred for long-lived quantum memory.
 
 % ============================================================
 \begin{ncexercise}{Exercise 7.31}
-Construct a Hadamard gate from $R_y$ and $R_x$ rotations, where
-$R_k(\theta) = \exp(-i\theta\sigma_k)$ denotes a rotation by angle
-$2\theta$ about the $k$ axis.
+Construct a Hadamard gate from $R_y$ and $R_x$ rotations (as in
+Section 7.6.1, $R_{k}(\theta) = \exp(-i\theta S_{k})$ with
+$S_{k} = \sigma_{k}/2$, so $R_{k}(\theta)$ is a rotation by $\theta$
+about the $k$ axis, realized by a laser pulse of appropriate phase
+$\varphi$ and duration).
 \end{ncexercise}
 
 \begin{solutionbox}
-A convenient decomposition is
+With $R_{k}(\theta) = e^{-i\theta\sigma_{k}/2}$,
 \[
-H = e^{i\pi/2}\, R_x(\pi/2)\, R_y(\pi/2),
+R_{y}\left(\frac{\pi}{2}\right) = e^{-i\pi\sigma_y/4}
+= \frac{1}{\sqrt{2}}\begin{bmatrix}1 & -1\\ 1 & 1\end{bmatrix},
+\qquad
+R_{x}(\pi) = e^{-i\pi\sigma_x/2} = -iX.
 \]
-up to a global phase. Verification: $R_y(\pi/2) = e^{-i\pi Y/4} =
-\frac{1}{\sqrt2}\begin{bmatrix}1 & -1\\ 1 & 1\end{bmatrix}$ and
-$R_x(\pi) = e^{-i\pi X/2} = -iX$ (using $R_x(\theta) = e^{-i\theta X}$),
-so
+Applying first the $y$ rotation and then the $x$ rotation,
 \[
-R_x(\pi)R_y(\pi/2) = -i\,X\frac{1}{\sqrt2}
-\begin{bmatrix}1 & -1\\ 1 & 1\end{bmatrix}
-= -\frac{i}{\sqrt2}\begin{bmatrix}1 & 1\\ 1 & -1\end{bmatrix} = -iH.
+R_{x}(\pi)R_{y}\left(\frac{\pi}{2}\right)
+= -iX\,\frac{1}{\sqrt{2}}\begin{bmatrix}1 & -1\\ 1 &
+1\end{bmatrix}
+= -\frac{i}{\sqrt{2}}\begin{bmatrix}1 & 1\\ 1 & -1\end{bmatrix}
+= -iH.
 \]
-Hence $H = i\,R_x(\pi)R_y(\pi/2)$, and since a global phase is
-unobservable the Hadamard is realized by an $R_y(\pi/2)$ pulse followed by
-an $R_x(\pi)$ pulse (both implementable as laser or RF pulses of
-appropriate phase and duration).
+Hence, up to the unobservable global phase,
+\[
+H = e^{i\pi/2}\,R_{x}(\pi)\,R_{y}\left(\frac{\pi}{2}\right),
+\]
+i.e.\ a single Hadamard gate on the ion's internal state is realized by
+an $R_{y}(\pi/2)$ pulse followed by an $R_{x}(\pi)$ pulse. Both pulses
+are available from the interaction (7.122): $R_{y}$ by choosing the
+laser phase such that the rotation axis is $\hat{y}$, $R_{x}$ by
+choosing it to be $\hat{x}$, with durations proportional to the
+rotation angles $\pi/2$ and $\pi$. (By Theorem 4.1, rotations about two
+nonparallel axes generate all single qubit operations; this exercise
+exhibits the Hadamard explicitly.)
 \end{solutionbox}
 
 \bigskip
