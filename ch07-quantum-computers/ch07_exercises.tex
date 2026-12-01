@@ -1518,27 +1518,39 @@ coupling in NMR spectra.
 \bigskip
 
 % ============================================================
-\begin{ncexercise}{Exercise 7.38}
-Show that $R_{x1}^2 = -iX_1$, and use this to compute the transformation
-of $e^{-iaZ_1t}$ under $R_{x1}^2$, where $X_1$ is the Pauli $X$ operator
-on spin 1 and $Z_1$ anticommutes with $X_1$.
+\begin{ncexercise}{Exercise 7.38: (Refocusing)}
+Explicitly show that (7.150) is true (use the anti-commutativity of
+the Pauli matrices), i.e.\ that the $180^{\circ}$ refocusing pulse
+$R_{x1}^2 = e^{-i\pi X_1/2}$ reverses Zeeman evolution,
+\[
+R_{x1}^2\,e^{-iaZ_1t}\,R_{x1}^2 = e^{iaZ_1t}.
+\tag{7.150}
+\]
 \end{ncexercise}
 
 \begin{solutionbox}
-With $R_{x1} = e^{-i\pi X_1/4}$ (rotation by $\pi/2$ about $\hat x$),
-$R_{x1}^2 = e^{-i\pi X_1/2} = -iX_1$ (using $e^{-i\pi X/2} =
-\cos\frac\pi2 - iX\sin\frac\pi2 = -iX$). Then
+With $R_{x1} = e^{-i\pi X_1/4}$ (a $90^{\circ}$ rotation about $\hat x$,
+(7.149)),
 \[
-R_{x1}^2\,e^{-iaZ_1t}\,(R_{x1}^2)^\dagger
-= (-iX_1)e^{-iaZ_1t}(+iX_1) = X_1e^{-iaZ_1t}X_1.
+R_{x1}^2 = e^{-i\pi X_1/2} = -iX_1,
 \]
-Since $X_1$ anticommutes with $Z_1$,
-$X_1Z_1X_1 = -Z_1$, and so
+using $e^{-i\pi X/2} = \cos\frac{\pi}{2} - iX\sin\frac{\pi}{2} = -iX$.
+Since $R_{x1}^2$ is Hermitian, $(R_{x1}^2)^{\dagger} = R_{x1}^2$, so
 \[
-X_1e^{-iaZ_1t}X_1 = e^{-ia(X_1Z_1X_1)t} = e^{+iaZ_1t},
+R_{x1}^2\,e^{-iaZ_1t}\,R_{x1}^2
+= (-iX_1)\,e^{-iaZ_1t}\,(iX_1) = X_1e^{-iaZ_1t}X_1.
 \]
-(Equation (7.150)): a $\pi$ pulse about $\hat x$ reverses the sign of the
-Zeeman evolution, the basis of the spin echo technique.
+Now use the anti-commutativity of $X_1$ and $Z_1$: since
+$\{X_1,Z_1\} = 0$, we have $X_1Z_1X_1 = -Z_1$, and by conjugation
+linearity,
+\[
+X_1e^{-iaZ_1t}X_1
+= e^{-ia(X_1Z_1X_1)t}
+= e^{+iaZ_1t},
+\]
+which is (7.150): the $180^{\circ}$ pulse reverses the sense of
+precession, so that the evolution before and after the pulse cancels.
+This is refocusing, the mechanism behind the spin echo.
 \end{solutionbox}
 
 \bigskip
