@@ -1,0 +1,1788 @@
+% ============================================================
+% Quantum Computation and Quantum Information (Nielsen & Chuang)
+% Chapter 11: Entropy and Information
+% -- Exercises
+%
+% Structure per exercise:
+%   1. Exercise statement (verbatim from the book)
+%   2. Sample solution / proof sketch
+% ============================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{tcolorbox}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+\newtcolorbox{problembox}{colback=gray!8,colframe=gray!50,title={}}
+\newtcolorbox{solutionbox}{colback=green!6,colframe=green!45!black,
+  title={Sample solution / proof sketch}}
+
+\newenvironment{ncexercise}[1]{%
+  \begin{problembox}\textbf{#1}\itshape
+}{\end{problembox}}
+
+\newenvironment{ncproblem}[1]{%
+  \begin{problembox}\textbf{#1}\itshape
+}{\end{problembox}}
+
+\title{Quantum Computation and Quantum Information\\
+\large Nielsen \& Chuang -- Chapter 11: Entropy and Information\\
+Exercises with Sample Solutions}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Exercises}
+
+% ============================================================
+\begin{ncexercise}{Exercise 11.1: (Simple calculations of entropy)}
+What is the entropy associated with the toss of a fair coin? With
+the roll of a fair die? How would the entropy behave if the coin or
+die were unfair?
+\end{ncexercise}
+
+\begin{solutionbox}
+A fair coin takes two values with probability $1/2$ each, so
+\[
+H = -2\cdot\tfrac{1}{2}\log\tfrac{1}{2} = 1 \text{ bit}.
+\]
+A fair die takes six values with probability $1/6$ each:
+\[
+H = -6\cdot\tfrac{1}{6}\log\tfrac{1}{6} = \log 6 \approx 2.585
+\text{ bits}.
+\]
+For an unfair coin with heads probability $p$, the entropy is the
+binary entropy $H(p) = -p\log p - (1-p)\log(1-p)$, which is strictly
+smaller than 1 for $p \neq 1/2$ and decreases to 0 as $p \to 0$ or
+$p \to 1$: the more biased the coin, the less uncertainty there is
+about the outcome. Similarly an unfair die has entropy
+$-\sum_i p_i\log p_i < \log 6$ by Theorem 11.2 (the uniform
+distribution is the unique maximizer), with the entropy approaching
+0 as the distribution concentrates on a single face.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 11.2: (Intuitive justification for the
+definition of entropy)}
+Suppose we are trying to quantify how much information is provided
+by an event $E$ which may occur in a probabilistic experiment. We
+do this using an information function $I(E)$ whose value is
+determined by the event $E$. Suppose we make the following
+assumptions about this function: (1) $I(E)$ is a function only of
+the probability of the event $E$, so we may write $I = I(p)$, where
+$p$ is a probability in the range 0 to 1. (2) $I$ is a smooth
+function of probability. (3) $I(pq) = I(p) + I(q)$ when $p, q > 0$.
+Show that $I(p) = k\log p$, for some constant $k$. It follows that
+the average information gain when one of a mutually exclusive set
+of events with probabilities $p_1, \dots, p_n$ occurs is
+$k\sum_i p_i\log p_i$, which is just the Shannon entropy, up to a
+constant factor.
+\end{ncexercise}
+
+\begin{solutionbox}
+Fix $p$ and regard assumption (3) as an identity in $q$;
+differentiating with respect to $q$ (legitimate by smoothness) at
+$q > 0$ gives
+\[
+p\, I'(pq) = I'(q).
+\]
+Setting $q = 1$:
+\[
+p\, I'(p) = I'(1) \equiv c,
+\]
+where $c$ is a constant independent of $p$. Hence
+$I'(p) = c/p$ on $(0,1]$, and integrating,
+\[
+I(p) = c\ln p + d.
+\]
+To determine the constant $d$, note that assumption (3) with $p = 1$
+gives $I(q) = I(1) + I(q)$, so $I(1) = 0$, whence $d = 0$. With
+$k = c/\ln 2$ (converting natural to base-2 logarithms),
+\[
+I(p) = k\log p.
+\]
+Since information should be large for rare events, $k < 0$. The
+average information gained when one of $n$ mutually exclusive
+events with probabilities $p_i$ occurs is
+\[
+\sum_{i=1}^n p_i I(p_i) = k\sum_i p_i\log p_i,
+\]
+which is $-1$ times the Shannon entropy up to the constant factor
+$k$: choosing $k = -1$ gives exactly $H(p_1, \dots, p_n)$.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 11.3}
+Prove that the binary entropy $H_{\mathrm{bin}}(p)$ attains its
+maximum value of one at $p = 1/2$.
+\end{ncexercise}
+
+\begin{solutionbox}
+Differentiate (11.8):
+\[
+H'_{\mathrm{bin}}(p) = -\log p - \tfrac{1}{\ln 2}
++ \log(1-p) + \tfrac{1}{\ln 2}
+= \log\frac{1-p}{p}.
+\]
+This vanishes only at $p = 1/2$; it is positive for $p < 1/2$ and
+negative for $p > 1/2$, so $p = 1/2$ is the unique maximum.
+Moreover
+\[
+H_{\mathrm{bin}}\bigl(\tfrac{1}{2}\bigr)
+= -\tfrac{1}{2}\log\tfrac{1}{2} - \tfrac{1}{2}\log\tfrac{1}{2} = 1,
+\]
+and $H_{\mathrm{bin}}(0) = H_{\mathrm{bin}}(1) = 0$ (by the
+convention $0\log 0 = 0$), so the maximum value of one is attained
+exactly at $p = 1/2$.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 11.4: (Concavity of the binary entropy)}
+Prove that the binary entropy is concave, that is
+\[
+H_{\mathrm{bin}}(px_1 + (1-p)x_2) \geq pH_{\mathrm{bin}}(x_1)
++ (1-p)H_{\mathrm{bin}}(x_2),
+\]
+where $0 \leq p, x_1, x_2 \leq 1$. Prove in addition that the binary
+entropy is strictly concave, that is, the above inequality is an
+equality only for the trivial cases $x_1 = x_2$, or $p = 0$, or
+$p = 1$.
+\end{ncexercise}
+
+\begin{solutionbox}
+Compute the second derivative:
+\[
+H''_{\mathrm{bin}}(p)
+= \frac{d}{dp}\log\frac{1-p}{p}
+= -\frac{1}{\ln 2}\left(\frac{1}{p} + \frac{1}{1-p}\right) < 0
+\]
+for every $p \in (0,1)$. Hence $H_{\mathrm{bin}}$ is (strictly)
+concave on $(0,1)$ and continuous on $[0,1]$.
+
+For the strict form, suppose $x_1 \neq x_2$ and $p \in (0,1)$, and
+consider $g(t) = H_{\mathrm{bin}}(x_1 + t(x_2 - x_1))$ on $[0,1]$, so
+that the claim reads $g(p) \geq (1-p)g(0) + pg(1)$. Since $g$ is
+continuous on $[0,1]$ and twice differentiable on $(0,1)$, Taylor's
+theorem with remainder applied around the point $t = p$ gives, for
+$t \in \{0, 1\}$,
+\[
+g(t) = g(p) + g'(p)(t - p) + \tfrac{1}{2}g''(\xi_t)(t-p)^2
+\]
+for some $\xi_t$ between $p$ and $t$. Now
+$g''(t) = (x_2 - x_1)^2H''_{\mathrm{bin}}(x_1 + t(x_2-x_1)) < 0$
+throughout $(0,1)$ (strictly, because $x_1 \neq x_2$ and the
+argument lies in the open interval). Taking the combination
+$(1-p)\times(t{=}0$ equation$) + p\times(t{=}1$ equation$)$, the
+linear terms cancel, leaving
+\[
+(1-p)g(0) + pg(1) = g(p) + \tfrac{1}{2}\Bigl[(1-p)p^2 g''(\xi_0)
++ p(1-p)^2 g''(\xi_1)\Bigr] < g(p),
+\]
+since both remainder terms are strictly negative. Hence the
+inequality is strict except in the trivial cases $x_1 = x_2$ (where
+$g'' \equiv 0$ degenerates) and $p \in \{0,1\}$ (where the
+convex combination is trivial).
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 11.5: (Subadditivity of the Shannon
+entropy)}
+Show that
+$H(p(x,y)\,\|\,p(x)p(y)) = H(p(x)) + H(p(y)) - H(p(x,y))$. Deduce
+that $H(X,Y) \leq H(X) + H(Y)$, with equality if and only if $X$ and
+$Y$ are independent random variables.
+\end{ncexercise}
+
+\begin{solutionbox}
+Expand the relative entropy (11.12):
+\[
+\begin{aligned}
+H(p(x,y)\,\|\,p(x)p(y))
+&= \sum_{x,y}p(x,y)\log\frac{p(x,y)}{p(x)p(y)}\\
+&= -H(X,Y) - \sum_{x,y}p(x,y)\log p(x)
+- \sum_{x,y}p(x,y)\log p(y)\\
+&= -H(X,Y) + H(X) + H(Y),
+\end{aligned}
+\]
+using $\sum_y p(x,y) = p(x)$ and $\sum_x p(x,y) = p(y)$. By
+Theorem 11.1 the relative entropy is non-negative, giving
+$H(X,Y) \leq H(X) + H(Y)$; and by the equality conditions of
+Theorem 11.1, equality holds if and only if
+$p(x,y) = p(x)p(y)$ for all $x, y$, i.e.\ if and only if $X$ and
+$Y$ are independent.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 11.6: (Proof of classical strong
+subadditivity)}
+Prove that $H(X,Y,Z) + H(Y) \leq H(X,Y) + H(Y,Z)$, with equality if
+and only if $Z \to Y \to X$ forms a Markov chain.
+\end{ncexercise}
+
+\begin{solutionbox}
+Define, for each $y$ with $p(y) > 0$,
+\[
+q(x,y,z) \equiv \frac{p(x,y)\,p(y,z)}{p(y)},
+\]
+and $q(x,y,z) = 0$ when $p(y) = 0$. Then $q$ is a probability
+distribution: for fixed $y$,
+\[
+\sum_{x,z} q(x,y,z)
+= \frac{\sum_x p(x,y)\sum_z p(y,z)}{p(y)}
+= \frac{p(y)\cdot p(y)}{p(y)} = p(y),
+\]
+and summing over $y$ gives 1. Now compute the relative entropy of
+$p$ to $q$:
+\[
+\begin{aligned}
+H(p\,\|\,q)
+&= \sum_{x,y,z}p(x,y,z)\log
+\frac{p(x,y,z)\,p(y)}{p(x,y)\,p(y,z)}\\
+&= -H(X,Y,Z) - H(Y) + H(X,Y) + H(Y,Z).
+\end{aligned}
+\]
+By Theorem 11.1, $H(p\|q) \geq 0$, which is precisely the strong
+subadditivity inequality. Equality holds if and only if $p = q$,
+that is,
+\[
+p(x,z|y) = p(x|y)\,p(z|y) \quad \text{for all } x, z
+\quad(\text{given } p(y) > 0),
+\]
+which is exactly the statement that $X$ and $Z$ are independent
+ conditioned on $Y$: $Z \to Y \to X$ forms a Markov chain.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 11.7}
+In Exercise 11.5 you implicitly showed that the mutual information
+$H(X:Y)$ could be expressed as the relative entropy of two
+probability distributions,
+$H(X:Y) = H(p(x,y)\,\|\,p(x)p(y))$. Find an expression for the
+conditional entropy $H(Y|X)$ as a relative entropy between two
+probability distributions. Use this expression to deduce that
+$H(Y|X) \geq 0$, and to find the equality conditions.
+\end{ncexercise}
+
+\begin{solutionbox}
+Starting from the definitions,
+\[
+H(Y|X) = -\sum_{x,y}p(x,y)\log p(y|x)
+= \sum_{x,y}p(x,y)\log\frac{p(x)}{p(x,y)} ,
+\]
+using $p(y|x) = p(x,y)/p(x)$. This is a relative-entropy sum with
+respect to the (unnormalized) measure $q(x,y) \equiv p(x)$, which
+has total mass $|Y|$ rather than 1. Normalizing it, i.e.\ replacing
+$q$ by the genuine distribution $p(x)u(y)$ with $u$ the uniform
+distribution over the $|Y|$ values of $y$, shifts the sum by a
+constant:
+\[
+H(Y|X) = \log|Y| - H\bigl(p(x,y)\,\|\,p(x)u(y)\bigr)
+= \log|Y| - \sum_x p(x)\, H\bigl(p(y|x)\,\|\,u\bigr),
+\]
+an average of relative entropies between the conditional
+distributions $p(y|x)$ and the uniform distribution. This is the
+natural companion to Exercise 11.5: both the mutual information and
+the conditional entropy are relative entropies, the only
+subtlety being that the second argument of the conditional-entropy
+expression is unnormalized (of mass $|Y|$) unless one subtracts the
+$\log|Y|$ correction.
+
+For non-negativity and the equality conditions it is cleanest to
+unfold the same expression directly:
+\[
+H(Y|X) = \sum_x p(x)\, H\bigl(p(y|x)\bigr),
+\]
+and each Shannon entropy $H(p(y|x)) = -\sum_y p(y|x)\log p(y|x)$ is
+non-negative, since every probability $p(y|x)$ lies in $[0,1]$ and
+so $-\log p(y|x) \geq 0$, with $0\log 0 = 0$. Hence
+$H(Y|X) \geq 0$. Equality requires
+$\sum_y p(y|x)\log p(y|x) = 0$ for every $x$ with $p(x) > 0$; since
+$-t\log t = 0$ only for $t \in \{0,1\}$, the conditional
+distribution $p(y|x)$ must be a point mass: for each $x$ there is
+exactly one $y = f(x)$ with $p(y|x) = 1$. That is, $Y$ is a
+deterministic function of $X$, in agreement with Theorem 11.3(2).
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 11.8: (Mutual information is not always
+subadditive)}
+Let $X$ and $Y$ be independent identically distributed random
+variables taking the values 0 or 1 with probability $1/2$. Let
+$Z \equiv X \oplus Y$, where $\oplus$ denotes addition modulo 2.
+Show that the mutual information in this case is not subadditive,
+\[
+H(X,Y:Z) \not\leq H(X:Z) + H(Y:Z).
+\]
+\end{ncexercise}
+
+\begin{solutionbox}
+First, $Z = X \oplus Y$ is independent of $X$: for any values,
+$p(z|x) = 1/2$ (given $X = x$, $Y$ is a fair coin, so $Z$ is fair).
+Hence $H(X:Z) = 0$; by symmetry $H(Y:Z) = 0$, so the right side is
+0. On the other hand, $Z$ is a deterministic function of the pair
+$(X,Y)$, while $(X,Y)$ is uniform over $\{00,01,10,11\}$ and $Z$
+takes each value on exactly two of the four pairs; in particular
+$H(X,Y,Z) = H(X,Y) = 2$ and $H(Z) = 1$, so
+\[
+H(X,Y:Z) = H(X,Y) + H(Z) - H(X,Y,Z) = 2 + 1 - 2 = 1.
+\]
+Therefore
+\[
+H(X,Y:Z) = 1 > 0 = H(X:Z) + H(Y:Z),
+\]
+and the mutual information is not subadditive: the pair $(X,Y)$
+jointly reveals one bit about $Z$ (indeed determines it), while
+each variable alone reveals nothing.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 11.9: (Mutual information is not always
+superadditive)}
+Let $X_1$ be a random variable taking values 0 or 1 with respective
+probabilities of $1/2$ and $X_2 \equiv Y_1 \equiv Y_2 \equiv X_1$.
+Show that the mutual information in this case is not superadditive,
+\[
+H(X_1:Y_1) + H(X_2:Y_2) \not\leq H(X_1,X_2:Y_1,Y_2).
+\]
+\end{ncexercise}
+
+\begin{solutionbox}
+All four variables are copies of the same fair bit $X_1$. Each
+individual mutual information is maximal:
+\[
+H(X_1:Y_1) = H(X_2:Y_2) = H(X_1) = 1,
+\]
+so the left side equals 2. But the pair $(Y_1,Y_2)$ is a
+deterministic function of $(X_1,X_2)$ (both equal $X_1$), so
+\[
+H(X_1,X_2:Y_1,Y_2) = H(X_1,X_2) = H(X_1) = 1,
+\]
+(the joint variable is determined by $X_1$, so
+$H(X_1,X_2,Y_1,Y_2) = H(X_1,X_2) = 1$ and
+$H(Y_1,Y_2) = 1$). Hence
+\[
+H(X_1:Y_1) + H(X_2:Y_2) = 2 > 1 = H(X_1,X_2:Y_1,Y_2),
+\]
+and the mutual information is not superadditive: the two
+correlations are perfectly redundant, so the joint mutual
+information counts the shared bit only once.
+\end{solutionbox}
+
+\bigskip
+% ============================================================
+\begin{ncexercise}{Exercise 11.10}
+Show that if $X \to Y \to Z$ is a Markov chain then so is
+$Z \to Y \to X$.
+\end{ncexercise}
+
+\begin{solutionbox}
+Recall that $X \to Y \to Z$ being a Markov chain means that
+$Z$ is independent of $X$ given $Y$, i.e.\ (for $p(y) > 0$)
+\[
+p(x,z|y) = p(x|y)\,p(z|y) \quad \text{for all } x, z.
+\]
+The joint conditional distribution
+\[
+p(x,z|y) = \frac{p(x,y,z)}{p(y)}
+\]
+is manifestly symmetric under the exchange of $x$ and $z$ (the
+numerator $p(x,y,z)$ and denominator $p(y)$ do not care about
+the labels). Since
+\[
+p(x,z|y) = p(x|y)\,p(z|y)
+\]
+holds, swapping the roles of $x$ and $z$ gives
+\[
+p(z,x|y) = p(z|y)\,p(x|y),
+\]
+which is exactly the statement that $X$ is independent of $Z$
+given $Y$, i.e.\ that $Z \to Y \to X$ is a Markov chain.
+Equivalently, in the formulation via conditional probabilities,
+$p(z|x,y) = p(z|y)$ implies, by Bayes' rule and the symmetry
+just established, $p(x|y,z) = p(x|y)$ whenever $p(y,z) > 0$:
+\[
+p(x|y,z) = \frac{p(x,y,z)}{p(y,z)}
+= \frac{p(y)\,p(x|y)p(z|y)}{p(y)\,p(z|y)}
+= p(x|y).
+\]
+This symmetry is what allows the data processing inequality
+$H(X:Z) \leq H(X:Y)$ to be complemented by the data pipelining
+inequality (11.38), $H(Z:Y) \geq H(Z:X)$.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 11.11: (Example calculations of
+entropy)}
+Calculate $S(\rho)$ for
+\[
+\rho = \begin{bmatrix}1 & 0\\ 0 & 0\end{bmatrix}, \qquad
+\rho = \frac{1}{2}\begin{bmatrix}1 & 1\\ 1 & 1\end{bmatrix},
+\qquad
+\rho = \frac{1}{3}\begin{bmatrix}2 & 1\\ 1 & 1\end{bmatrix}.
+\]
+\end{ncexercise}
+
+\begin{solutionbox}
+For each matrix we find the eigenvalues and apply
+$S(\rho) = -\sum_x\lambda_x\log\lambda_x$.
+
+First matrix: the eigenvalues are $1$ and $0$, so
+\[
+S(\rho) = -1\log 1 - 0\log 0 = 0.
+\]
+(The matrix is the pure state $|0\rangle\langle 0|$; pure states
+carry no entropy.)
+
+Second matrix: this is
+$\frac{1}{2}(|0\rangle + |1\rangle)(\langle 0| + \langle 1|)
+= |+\rangle\langle +|$ with
+$|+\rangle = (|0\rangle + |1\rangle)/\sqrt{2}$, again a pure
+state with eigenvalues $1$ and $0$, so
+\[
+S(\rho) = 0.
+\]
+
+Third matrix: the eigenvalues $\lambda$ solve
+\[
+\det\left(\frac{1}{3}\begin{bmatrix}2-\lambda' &
+1\\ 1 & 1-\lambda'\end{bmatrix}\right) = 0
+\quad\text{with } \lambda = \tfrac{1}{3}\lambda',
+\]
+i.e.\ $(2-\lambda')(1-\lambda') - 1 = 0$, so
+$\lambda'^2 - 3\lambda' + 1 = 0$ and
+$\lambda' = (3 \pm \sqrt{5})/2$. Hence
+\[
+\lambda_{\max} = \frac{3+\sqrt{5}}{6} \approx 0.873,
+\qquad
+\lambda_{\min} = \frac{3-\sqrt{5}}{6} \approx 0.127,
+\]
+which sum to $1$ as they must. The entropy is the binary entropy
+of either eigenvalue:
+\[
+S(\rho)
+= H_{\mathrm{bin}}\!\left(\frac{3+\sqrt{5}}{6}\right)
+\approx -0.873\log 0.873 - 0.127\log 0.127
+\approx 0.549 \text{ bits}.
+\]
+Note the check: $S(\rho) \leq 1$ with room to spare, consistent
+with the mixed nature of the state.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 11.12: (Comparison of quantum and
+classical entropies)}
+Suppose
+\[
+\rho = p|0\rangle\langle 0|
++ (1-p)\frac{(|0\rangle + |1\rangle)(\langle 0| +
+\langle 1|)}{2}.
+\]
+Evaluate $S(\rho)$. Compare the value of $S(\rho)$ to
+$H(p, 1-p)$.
+\end{ncexercise}
+
+\begin{solutionbox}
+Write $|+\rangle = (|0\rangle+|1\rangle)/\sqrt{2}$, so the second
+state is $|+\rangle\langle +|$. In the $\{|0\rangle, |1\rangle\}$
+basis,
+\[
+\rho =
+\begin{bmatrix}
+p + \frac{1-p}{2} & \frac{1-p}{2}\\[2pt]
+\frac{1-p}{2} & \frac{1-p}{2}
+\end{bmatrix}.
+\]
+The trace is $1$ and the determinant is
+\[
+\Bigl(p + \tfrac{1-p}{2}\Bigr)\tfrac{1-p}{2}
+- \Bigl(\tfrac{1-p}{2}\Bigr)^2
+= \tfrac{p(1-p)}{2},
+\]
+so the eigenvalues are
+\[
+\lambda_\pm = \frac{1 \pm \sqrt{1 - 4\cdot\tfrac{p(1-p)}{2}}}{2}
+= \frac{1 \pm \sqrt{p^2 + (1-p)^2}}{2}.
+\]
+Hence
+\[
+S(\rho) = H_{\mathrm{bin}}\!\left(
+\frac{1 - \sqrt{p^2+(1-p)^2}}{2}\right).
+\]
+Numerically, for $p = 1/2$:
+$\lambda_\pm = (1 \pm \tfrac{1}{\sqrt 2})/2 \approx 0.854,
+0.146$, giving $S(\rho) \approx 0.600$ bits, while
+$H(1/2, 1/2) = 1$ bit.
+
+Comparison with $H(p, 1-p)$: by Theorem 11.10 applied to the
+mixture $\rho = p|0\rangle\langle 0| + (1-p)|+\rangle\langle +|$,
+\[
+S(\rho) \leq H(p, 1-p) + p\,S(|0\rangle\langle 0|)
++ (1-p)\,S(|+\rangle\langle +|)
+= H(p, 1-p),
+\]
+and the comparison is strict for $0 < p < 1$: equality in
+Theorem 11.10 holds iff the states being mixed have support on
+orthogonal subspaces, but $|0\rangle$ and $|+\rangle$ are not
+orthogonal, so their supports overlap and some of the classical
+uncertainty $H(p,1-p)$ about the index is \emph{hidden} in the
+quantum-mechanical non-orthogonality of the alternatives. The
+eigenvalue formula makes the same point analytically:
+$p^2 + (1-p)^2 > 2p(1-p)$, i.e.\
+$\sqrt{p^2+(1-p)^2} > \sqrt{2p(1-p)}$, so the gap
+$H(p,1-p) - S(\rho)$ is strictly positive on $(0,1)$ and
+vanishes only at $p = 0$ and $p = 1$, where the mixture is
+trivial and $S(\rho) = H(p,1-p) = 0$. Thus the quantum entropy of
+a mixture of non-orthogonal pure states is strictly smaller than
+the corresponding classical entropy, one of the fundamental
+differences between classical and quantum information.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 11.13: (Entropy of a tensor product)}
+Use the joint entropy theorem to show that
+$S(\rho\otimes\sigma) = S(\rho) + S(\sigma)$. Prove this result
+directly from the definition of the entropy.
+\end{ncexercise}
+
+\begin{solutionbox}
+Via the joint entropy theorem: let
+$\rho = \sum_i r_i|a_i\rangle\langle a_i|$ be a spectral
+decomposition of $\rho$, and write $\sigma$ in a spectral
+decomposition $\sigma = \sum_j s_j\rho_j^B$ over eigenstates
+(any decomposition works; take the eigenbasis). Then
+\[
+\rho\otimes\sigma
+= \sum_{i,j}r_i\,|a_i\rangle\langle a_i|\otimes s_j\rho_j^B
+\]
+has the form required by the joint entropy theorem with weights
+$p_{ij} = r_is_j$, orthogonal states $|a_i\rangle$ and component
+states $s_j\rho_j^B$, giving
+\[
+S(\rho\otimes\sigma)
+= H(r_is_j) + \sum_{i,j}r_is_jS(s_j\rho_j^B).
+\]
+Now $H(r_is_j) = H(r_i) + H(s_j)$ (the product distribution
+decomposes), and $s_j\rho_j^B$ is $\sigma$'s eigen-projector scaled
+by $s_j$, so $S(s_j\rho_j^B) = 0$ for each $j$ (each is a
+multiple of a rank-one projector... more precisely each
+$s_j\rho_j^B$ has a single non-zero eigenvalue $s_j$ and
+therefore zero entropy). Hence
+\[
+S(\rho\otimes\sigma) = H(r_i) + H(s_j) = S(\rho) + S(\sigma).
+\]
+
+Direct proof: if $\rho$ has eigenvalues $\{\lambda_i\}$ and
+$\sigma$ has eigenvalues $\{\mu_j\}$, then the eigenvalues of
+$\rho\otimes\sigma$ are exactly the products
+$\{\lambda_i\mu_j\}$ (with eigenvectors
+$|a_i\rangle\otimes|b_j\rangle$). Therefore, directly from the
+definition (11.40),
+\[
+\begin{aligned}
+S(\rho\otimes\sigma)
+&= -\sum_{i,j}\lambda_i\mu_j\log(\lambda_i\mu_j)\\
+&= -\sum_i\lambda_i\log\lambda_i\sum_j\mu_j
+-\sum_j\mu_j\log\mu_j\sum_i\lambda_i\\
+&= -\sum_i\lambda_i\log\lambda_i
+- \sum_j\mu_j\log\mu_j
+= S(\rho) + S(\sigma),
+\end{aligned}
+\]
+using $\sum_i\lambda_i = \sum_j\mu_j = 1$ and the convention
+$0\log 0 = 0$.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 11.14: (Entanglement and negative
+conditional entropy)}
+Suppose $|AB\rangle$ is a pure state of a composite system
+belonging to Alice and Bob. Show that $|AB\rangle$ is entangled
+if and only if $S(B|A) < 0$.
+\end{ncexercise}
+
+\begin{solutionbox}
+For a pure state of $AB$, the joint entropy vanishes,
+$S(A,B) = 0$, so
+\[
+S(B|A) = S(A,B) - S(A) = -S(A).
+\]
+Thus $S(B|A) < 0$ if and only if $S(A) > 0$. Now $S(A)$ is the
+entropy of the reduced density operator
+$\rho^A = \mathrm{tr}_B|AB\rangle\langle AB|$, and by the Schmidt
+decomposition $|AB\rangle = \sum_i\sqrt{p_i}|i_A\rangle|i_B\rangle$
+we have $\rho^A = \sum_ip_i|i_A\rangle\langle i_A|$, so
+\[
+S(A) = H(p_i).
+\]
+The state is entangled precisely when the Schmidt decomposition
+has at least two non-zero coefficients $p_i$ (a product state is
+exactly the case of Schmidt rank one). And $H(p_i) > 0$ if and
+only if at least two $p_i$ are non-zero (Theorem 11.2 and
+$0\log 0 = 0$). Therefore
+\[
+|AB\rangle \text{ entangled}
+\iff \text{Schmidt rank} \geq 2
+\iff S(A) > 0
+\iff S(B|A) = -S(A) < 0,
+\]
+which completes the proof. Note that the same argument with the
+roles of Alice and Bob exchanged gives $S(A|B) = -S(B)$; both
+conditional entropies of a pure bipartite state are negative
+simultaneously, and equal in magnitude to the entanglement
+entropy.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 11.15: (Generalized measurements can
+decrease entropy)}
+Suppose a qubit in the state $\rho$ is measured using the
+measurement operators $M_1 = |0\rangle\langle 0|$ and
+$M_2 = |0\rangle\langle 1|$. If the result of the measurement is
+unknown to us then the state of the system afterwards is
+$M_1\rho M_1^\dagger + M_2\rho M_2^\dagger$. Show that this
+procedure can decrease the entropy of the qubit.
+\end{ncexercise}
+
+\begin{solutionbox}
+Write $\rho = \begin{bmatrix}a & b\\ b^* & c\end{bmatrix}$ with
+$a, c \geq 0$, $a + c = 1$. Then
+\[
+M_1\rho M_1^\dagger = a\,|0\rangle\langle 0|,
+\qquad
+M_2\rho M_2^\dagger = |0\rangle\langle 1|\,\rho\,|1\rangle\langle 0|
+= c\,|0\rangle\langle 0|,
+\]
+so the post-measurement state is
+\[
+\rho' = (a+c)\,|0\rangle\langle 0| = |0\rangle\langle 0|,
+\]
+a pure state, for every input state $\rho$. Now take, for
+instance, $\rho = I/2$, which has entropy
+$S(\rho) = 1$ bit. The post-measurement state has entropy
+\[
+S(\rho') = S(|0\rangle\langle 0|) = 0 < 1 = S(\rho),
+\]
+so the procedure has strictly decreased the entropy.
+
+There is no contradiction with Theorem 11.9: the operators
+$M_1, M_2$ satisfy
+$M_1^\dagger M_1 + M_2^\dagger M_2 = |0\rangle\langle 0| \leq I$,
+i.e.\ they describe a generalized (POVM-type) measurement, not a
+complete set of orthogonal projectors. Theorem 11.9 states that
+complete projective measurements never decrease the entropy of
+the averaged (outcome-unknown) state; generalized measurements
+such as this one, which steer every state into a fixed pure
+state, can decrease it arbitrarily.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 11.16: (Equality conditions for
+$S(A,B) \geq S(B) - S(A)$)}
+Let $\rho^{AB} = \sum_i\lambda_i|i\rangle\langle i|$ be a spectral
+decomposition for $\rho^{AB}$. Show that $S(A,B) = S(B) - S(A)$ if
+and only if the operators
+$\rho_i^A \equiv \mathrm{tr}_B(|i\rangle\langle i|)$ have a
+common eigenbasis, and the
+$\rho_i^B \equiv \mathrm{tr}_A(|i\rangle\langle i|)$ have
+orthogonal support.
+\end{ncexercise}
+
+\begin{solutionbox}
+Purify: let $R$ purify $AB$, so
+$|\psi\rangle = \sum_i\sqrt{\lambda_i}\,|i\rangle^{AB}
+|i^R\rangle$ with $\{|i^R\rangle\}$ orthonormal. The triangle
+inequality was proved via subadditivity,
+$S(A) + S(R) \geq S(A,R) = S(B)$, so equality
+$S(A,B) = S(B) - S(A)$ holds iff equality holds in this
+subadditivity step, i.e.\ (by the equality conditions for
+subadditivity) iff
+\[
+\rho^{AR} = \rho^A\otimes\rho^R.
+\]
+Expanding $\rho^{AR}$ from the purification,
+\[
+\rho^{AR}
+= \sum_{i,j}\sqrt{\lambda_i\lambda_j}\,
+\mathrm{tr}_B\bigl(|i\rangle\langle j|\bigr)
+\otimes |i^R\rangle\langle j^R|
+= \sum_{i,j}\sqrt{\lambda_i\lambda_j}\,
+\rho^A_{ij}\otimes |i^R\rangle\langle j^R|,
+\]
+where $\rho^A_{ij} \equiv \mathrm{tr}_B(|i\rangle\langle j|)$,
+while $\rho^R = \sum_i\lambda_i|i^R\rangle\langle i^R|$ is
+diagonal in the $\{|i^R\rangle\}$ basis. Comparing blocks:
+the product condition forces all off-diagonal cross terms to
+vanish, $\rho^A_{ij} = 0$ for $i \neq j$, and each diagonal
+block to satisfy
+\[
+\lambda_i\,\rho^A_{ii} = \rho^A\,\lambda_i,
+\quad\text{i.e.}\quad
+\rho^A_i \equiv \mathrm{tr}_B(|i\rangle\langle i|)
+= \rho^A \quad \text{for every } i.
+\]
+So the exact equality condition is: the cross terms
+$\mathrm{tr}_B(|i\rangle\langle j|)$ vanish for $i \neq j$ and
+all the conditional states $\rho^A_i$ coincide with $\rho^A$.
+A sufficient condition for the vanishing of the cross terms is
+that the $\rho^B_i$ have orthogonal support: writing
+$|i\rangle = \sum_k |i^A_k\rangle|i^B_k\rangle$-type
+decompositions, orthogonal $B$-supports of the $|i\rangle$ give
+$\mathrm{tr}_B(|i\rangle\langle j|) = 0$ whenever $i \neq j$;
+and if all $\rho^A_i = \rho^A$ (which forces them to share an
+eigenbasis, as they are all the same operator) together with
+orthogonal $B$-supports, then indeed
+$\rho^{AR} = \rho^A\otimes\rho^R$ and equality holds, which
+proves the stated conditions are sufficient.
+
+A caution is in order, since the stated conditions are, as
+printed, not by themselves sufficient (a known erratum in this
+exercise): the \emph{common eigenbasis} requirement is weaker than
+what the proof needs, namely $\rho^A_i = \rho^A$ for all $i$.
+Counterexample to sufficiency of the printed conditions: let
+$B$ be two-dimensional and
+\[
+\rho^{AB} = p\,|0\rangle|0\rangle\langle 0|\langle 0|
++ (1-p)\,|1\rangle|1\rangle\langle 1|\langle 1|,
+\qquad 0 < p < 1.
+\]
+The eigenvectors of $\rho^{AB}$ are $|00\rangle, |11\rangle$ with
+eigenvalues $p, 1-p$, so $S(A,B) = H(p)$. The conditional states
+are $\rho^A_1 = |0\rangle\langle 0|$ and
+$\rho^A_2 = |1\rangle\langle 1|$: they share the eigenbasis
+$\{|0\rangle, |1\rangle\}$. And
+$\rho^B_1 = |0\rangle\langle 0|$,
+$\rho^B_2 = |1\rangle\langle 1|$ have orthogonal supports.
+Yet $S(A) = S(B) = H(p)$, so $S(B) - S(A) = 0 \neq H(p) =
+S(A,B)$: equality fails. The missing requirement is exactly
+$\rho^A_i = \rho^A$: here $\rho^A_1 \neq \rho^A_2$, the mixture
+is classical (diagonal), and the triangle inequality is strict.
+With the strengthened condition -- the conditional states
+$\rho^A_i$ all equal (to $\rho^A$) and the $\rho^B_i$ of
+orthogonal support -- the characterization is correct, and this
+is the form used, e.g., to construct examples in Exercise 11.17.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 11.17}
+Find an explicit non-trivial example of a mixed state $\rho$ for
+$AB$ such that $S(A, B) = S(B) - S(A)$.
+\end{ncexercise}
+
+\begin{solutionbox}
+Let $A$ be a qubit and $B$ a four-level system. Define the two
+pure states
+\[
+|\psi_1\rangle = \frac{|0\rangle|0\rangle
++ |1\rangle|1\rangle}{\sqrt 2},
+\qquad
+|\psi_2\rangle = \frac{|0\rangle|2\rangle
++ |1\rangle|3\rangle}{\sqrt 2},
+\]
+where the second slot denotes the level of $B$, and set
+\[
+\rho^{AB} = \frac{1}{2}|\psi_1\rangle\langle\psi_1|
++ \frac{1}{2}|\psi_2\rangle\langle\psi_2|.
+\]
+The two pure states are orthogonal: their $B$-supports are the
+orthogonal subspaces spanned by $\{|0\rangle, |1\rangle\}$ and
+$\{|2\rangle, |3\rangle\}$. Hence the eigenvalues of $\rho^{AB}$
+are $1/2, 1/2$, and
+\[
+S(A,B) = 1.
+\]
+The reduced states: each $|\psi_k\rangle$ has
+$\rho^A_k = I/2$ (each qubit of a Bell pair is maximally mixed),
+so
+\[
+\rho^A = \tfrac12 I \Rightarrow S(A) = 1.
+\]
+For $B$:
+\[
+\rho^B = \frac{1}{2}\cdot\frac{|0\rangle\langle 0|
++ |1\rangle\langle 1|}{2}
++ \frac{1}{2}\cdot\frac{|2\rangle\langle 2|
++ |3\rangle\langle 3|}{2}
+= \frac{I_4}{4},
+\]
+so $S(B) = \log 4 = 2$. Therefore
+\[
+S(B) - S(A) = 2 - 1 = 1 = S(A,B),
+\]
+and equality in the triangle inequality holds for this genuinely
+mixed, genuinely entangled-component state, as expected from the
+equality conditions of Exercise 11.16: the conditional states
+$\rho^A_1 = \rho^A_2 = I/2$ coincide with $\rho^A$, and the
+$\rho^B_k$ have orthogonal supports.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 11.18}
+Prove that equality holds in the concavity inequality (11.79) if
+and only if all the $\rho_i$s are the same.
+\end{ncexercise}
+
+\begin{solutionbox}
+Consider the proof of concavity via the auxiliary system
+$B$: with
+\[
+\rho^{AB} = \sum_ip_i\rho_i\otimes|i\rangle\langle i|,
+\]
+subadditivity gave
+$S(A) + S(B) \geq S(A,B)$, i.e.
+\[
+S\Bigl(\sum_ip_i\rho_i\Bigr) + H(p_i)
+\geq H(p_i) + \sum_ip_iS(\rho_i).
+\]
+Suppose equality holds. Then equality held in the subadditivity
+step, so by the equality conditions for subadditivity,
+\[
+\rho^{AB} = \rho^A\otimes\rho^B:
+\qquad
+\sum_ip_i\rho_i\otimes|i\rangle\langle i|
+= \rho^A\otimes\sum_ip_i|i\rangle\langle i|.
+\]
+Right-multiply both sides by $|k\rangle\langle k|$ (i.e.\ project
+onto the $|k\rangle$ block of $B$) and take the trace over $B$:
+the left side gives $p_k\rho_k$, while the right side gives
+$\rho^A\otimes\mathrm{tr}(p_k|k\rangle\langle k|) = p_k\rho^A$.
+Hence
+\[
+p_k\rho_k = p_k\rho^A \quad\text{for each } k,
+\]
+so $\rho_k = \rho^A = \sum_ip_i\rho_i$ for every $k$ with
+$p_k > 0$: all the states in the mixture are identical.
+
+Conversely, if all $\rho_i = \rho$ are the same, then
+$\sum_ip_i\rho_i = \rho$ and
+$\sum_ip_iS(\rho_i) = S(\rho)$, so both sides of (11.79) equal
+$S(\rho)$ and equality holds trivially.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 11.19}
+Show that there exists a set of unitary matrices $U_j$ and a
+probability distribution $p_j$ such that for any matrix $A$,
+\[
+\sum_ip_iU_iAU_i^\dagger = \mathrm{tr}(A)\frac{I}{d},
+\]
+where $d$ is the dimension of the Hilbert space $A$ lives in.
+Use this observation and the strict concavity of the entropy to
+give an alternate proof that the completely mixed state $I/d$ on
+a space of $d$ dimensions is the unique state of maximal
+entropy.
+\end{ncexercise}
+
+\begin{solutionbox}
+Take the $d^2$ generalized Pauli (Weyl) operators
+$U_{ab} = X^aZ^b$ for $a, b \in \{0, \dots, d-1\}$, where
+$Z|k\rangle = \omega^k|k\rangle$,
+$X|k\rangle = |k+1 \bmod d\rangle$ and
+$\omega = e^{2\pi i/d}$, each with probability $p_{ab} =
+1/d^2$. These are unitary since $X$ and $Z$ are. It suffices to
+verify the identity on the matrix units $E_{mn} =
+|m\rangle\langle n|$, which span all matrices. A direct
+computation gives
+\[
+Z^bX^a|m\rangle = \omega^{m+a}\,|m+a\rangle
+\quad\text{and}\quad
+X^aZ^b|m\rangle = \omega^m|{m+a}\rangle,
+\]
+so
+\[
+U_{ab}E_{mn}U_{ab}^\dagger
+= \omega^{b(n-m)}\,|m+a\rangle\langle n+a|.
+\]
+Averaging over $a$ at fixed $b$: the diagonal units
+($m = n$) are permuted transitively, so
+\[
+\frac{1}{d}\sum_aU_{ab}E_{mm}U_{ab}^\dagger
+= \frac{1}{d}\sum_a|{m+a}\rangle\langle{m+a}|
+= \frac{I}{d},
+\]
+independent of $b$ and $m$. For the off-diagonal units
+($m \neq n$), averaging over $b$ at fixed $a$ multiplies by
+\[
+\frac{1}{d}\sum_{b=0}^{d-1}\omega^{b(n-m)} = 0,
+\]
+since $\omega^{n-m} \neq 1$ is a non-trivial $d$-th root of
+unity. Hence
+\[
+\frac{1}{d^2}\sum_{a,b}U_{ab}E_{mn}U_{ab}^\dagger
+= \delta_{mn}\frac{I}{d} = \mathrm{tr}(E_{mn})\frac{I}{d},
+\]
+and by linearity
+$\frac{1}{d^2}\sum_{a,b}U_{ab}AU_{ab}^\dagger
+= \mathrm{tr}(A)I/d$ for every matrix $A$.
+
+Now let $\rho$ be any density operator. Applying the identity,
+\[
+\frac{I}{d} = \frac{1}{d^2}\sum_{a,b}U_{ab}\rho U_{ab}^\dagger.
+\]
+By concavity of the entropy (11.79),
+\[
+S(I/d)
+\geq \frac{1}{d^2}\sum_{a,b}S(U_{ab}\rho U_{ab}^\dagger)
+= \frac{1}{d^2}\sum_{a,b}S(\rho) = S(\rho),
+\]
+since the entropy is invariant under unitary conjugation. So
+$S(\rho) \leq S(I/d) = \log d$: the completely mixed state has
+maximal entropy. For uniqueness, use the equality condition of
+Exercise 11.18: equality in the concavity inequality holds only
+if all the states in the mixture are the same, i.e.\ iff
+$U_{ab}\rho U_{ab}^\dagger = \tau$ for all $a, b$ and some fixed
+state $\tau$. Averaging then gives
+$\tau = \frac{1}{d^2}\sum U_{ab}\rho U_{ab}^\dagger = I/d$, so
+$U_{ab}\rho U_{ab}^\dagger = I/d$ for all $a,b$; in particular
+(for $a=b=0$, $U_{00} = I$) $\rho = I/d$. Hence $I/d$ is the
+unique state of maximal entropy $\log d$.
+\end{solutionbox}
+
+\bigskip
+% ============================================================
+\begin{ncexercise}{Exercise 11.20}
+Let $P$ be a projector and $Q = I - P$ the complementary
+projector. Prove that there are unitary operators $U_1$ and
+$U_2$ and a probability $p$ such that for all $\rho$,
+\[
+P\rho P + Q\rho Q = pU_1\rho U_1^\dagger + (1-p)U_2\rho U_2^\dagger.
+\]
+Use this observation to give an alternate proof of Theorem 11.9
+based on concavity.
+\end{ncexercise}
+
+\begin{solutionbox}
+Take
+\[
+U_1 = P - Q, \qquad U_2 = I, \qquad p = \frac{1}{2}.
+\]
+Then $U_1$ is unitary (it is Hermitian and
+$U_1^2 = (P-Q)^2 = P + Q = I$), and for any $\rho$,
+\[
+\begin{aligned}
+\tfrac12U_1\rho U_1^\dagger + \tfrac12\rho
+&= \tfrac12(P-Q)\rho(P-Q) + \tfrac12(P+Q)\rho(P+Q)\\
+&= P\rho P + Q\rho Q,
+\end{aligned}
+\]
+since the cross terms
+$\pm\tfrac12(P\rho Q + Q\rho P)$ cancel between the two
+expansions (one appears with a minus sign from
+$(P-Q)\rho(P-Q) = P\rho P - P\rho Q - Q\rho P + Q\rho Q$, the
+other with a plus sign from
+$(P+Q)\rho(P+Q) = P\rho P + P\rho Q + Q\rho P + Q\rho Q$).
+
+Alternate proof of Theorem 11.9: for the two-projector
+measurement, the post-measurement state is
+\[
+\rho' = P\rho P + Q\rho Q = \tfrac12U_1\rho U_1^\dagger
++ \tfrac12U_2\rho U_2^\dagger,
+\]
+so by concavity of the entropy (11.79),
+\[
+S(\rho') \geq \tfrac12S(U_1\rho U_1^\dagger)
++ \tfrac12S(U_2\rho U_2^\dagger) = S(\rho),
+\]
+using unitary invariance of the entropy. A general projective
+measurement with $m$ projectors $P_1, \dots, P_m$ follows by
+induction: grouping, at each step merge two projector blocks
+$P, Q$ into one coarse block using the identity above (with $P$
+the sum of a chosen subset's blocks and $Q$ its complement),
+which shows that replacing $\rho$ by the dephased state across
+any bipartition of the blocks never decreases the entropy;
+iterating over the merges builds
+$\rho' = \sum_iP_i\rho P_i$ from $\rho$ through a sequence of
+entropy-nondecreasing steps. The equality condition follows
+from the strictness of concavity (Exercise 11.18): equality
+requires $U_1\rho U_1^\dagger = U_2\rho U_2^\dagger$, i.e.\
+$(P-Q)\rho(P-Q) = \rho$, which is equivalent to
+$[P, \rho] = 0$ (compute the commutator:
+$(P-Q)\rho(P-Q) - \rho = -P\rho Q - Q\rho P$, which vanishes
+iff $P\rho = P\rho P = \rho P$). At every merge this means the
+state was already block-diagonal, so overall
+$\rho' = \rho$, matching Theorem 11.9.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 11.21: (Concavity of the Shannon
+entropy)}
+Use the concavity of the von Neumann entropy to deduce that the
+Shannon entropy is concave in probability distributions.
+\end{ncexercise}
+
+\begin{solutionbox}
+Associate to any probability distribution
+$p = (p_1, \dots, p_n)$ the diagonal density operator
+\[
+\rho_p \equiv \mathrm{diag}(p_1, \dots, p_n).
+\]
+The eigenvalues of $\rho_p$ are the entries of $p$, so by
+(11.40),
+\[
+S(\rho_p) = -\sum_ip_i\log p_i = H(p).
+\]
+The map $p \mapsto \rho_p$ is affine:
+\[
+\rho_{\lambda p + (1-\lambda)q}
+= \lambda\rho_p + (1-\lambda)\rho_q.
+\]
+Therefore, for distributions $p, q$ and
+$\lambda \in [0, 1]$, concavity of the von Neumann entropy
+(11.79) gives
+\[
+\begin{aligned}
+H(\lambda p + (1-\lambda)q)
+&= S\bigl(\lambda\rho_p + (1-\lambda)\rho_q\bigr)\\
+&\geq \lambda S(\rho_p) + (1-\lambda)S(\rho_q)\\
+&= \lambda H(p) + (1-\lambda)H(q).
+\end{aligned}
+\]
+Hence the Shannon entropy is concave in the probability
+distribution, as a direct corollary of the quantum result: the
+classical theory sits inside the quantum theory as its
+commutative (diagonal) corner.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 11.22: (Alternate proof of
+concavity)}
+Define $f(p) \equiv S(p\rho + (1-p)\sigma)$. Argue that to show
+concavity it is sufficient to prove that $f''(p) \leq 0$. Prove
+that $f''(p) \leq 0$, first for the case where $\rho$ and
+$\sigma$ are invertible, and then for the case where they are
+not.
+\end{ncexercise}
+
+\begin{solutionbox}
+Sufficiency of $f'' \leq 0$: if $f''(p) \leq 0$ on $(0,1)$ and
+$f$ is continuous on $[0,1]$, then $f$ is concave on $[0,1]$: for
+$p, q \in [0,1]$ and $\lambda \in [0,1]$, Taylor expansion of
+$f$ around $t_0 = \lambda p + (1-\lambda)q$ with remainder gives
+$f(p) \leq f(t_0) + f'(t_0)(p - t_0)$ and
+$f(q) \leq f(t_0) + f'(t_0)(q - t_0)$ (the tangent line lies
+above a function with $f'' \leq 0$), and the convex combination
+$\lambda f(p) + (1-\lambda)f(q) \leq f(t_0)$ since the linear
+terms cancel. Thus
+$f(\lambda p + (1-\lambda)q) \geq \lambda f(p) + (1-\lambda)f(q)$,
+which for
+$f(p) = S(p\rho + (1-p)\sigma)$ is exactly concavity of the
+entropy in its inputs.
+
+Computation of $f''$: write
+$A(p) = p\rho + (1-p)\sigma$ and $\Delta = \rho - \sigma$, so
+$A' = \Delta$. Since
+$\frac{d}{dp}\mathrm{tr}(A) = \mathrm{tr}\Delta = 0$,
+\[
+f'(p) = -\mathrm{tr}\bigl(\Delta\log A(p)\bigr) - 0
+\quad\Longrightarrow\quad
+f''(p) = -\mathrm{tr}\Bigl(\Delta\,\frac{d}{dp}\log A(p)\Bigr).
+\]
+
+Invertible case: for $A(p)$ positive definite, the derivative of
+the operator logarithm has the integral representation
+\[
+\frac{d}{dp}\log A(p)
+= \int_0^\infty (A(p) + sI)^{-1}\,\Delta\,(A(p) + sI)^{-1}\,ds.
+\]
+Substituting,
+\[
+f''(p) = -\int_0^\infty
+\mathrm{tr}\bigl(\Delta(A+sI)^{-1}\Delta(A+sI)^{-1}\bigr)\,ds.
+\]
+Set $B_s \equiv (A+sI)^{-1/2}\Delta(A+sI)^{-1/2}$, which is
+Hermitian; then the integrand is
+\[
+\mathrm{tr}\bigl(\Delta(A+sI)^{-1}\Delta(A+sI)^{-1}\bigr)
+= \mathrm{tr}\bigl(B_s^2\bigr)
+= \sum_k\beta_k^2 \geq 0,
+\]
+where $\beta_k$ are the (real) eigenvalues of $B_s$. Hence the
+integrand is non-negative for every $s \geq 0$, so
+$f''(p) \leq 0$.
+
+Non-invertible case: suppose $\rho$ and/or $\sigma$ are
+singular. For $\epsilon > 0$ define
+$\rho_\epsilon = (1-\epsilon)\rho + \epsilon I/d$ and
+$\sigma_\epsilon = (1-\epsilon)\sigma + \epsilon I/d$
+(on a $d$-dimensional space), which are positive definite, so
+the previous case gives
+$f_\epsilon''(p) = \frac{d^2}{dp^2}S(p\rho_\epsilon
++ (1-p)\sigma_\epsilon) \leq 0$,
+hence each $f_\epsilon$ is concave on $[0,1]$. Moreover
+$\|\rho_\epsilon - \rho\|_1 \to 0$ and
+$\|\sigma_\epsilon - \sigma\|_1 \to 0$ as
+$\epsilon \to 0$, and the entropy is continuous in this sense:
+by Fannes' inequality (11.45), if
+$\|\rho - \sigma\|_1 \leq 1/2$ then
+$|S(\rho) - S(\sigma)| \leq \|\rho-\sigma\|_1\log d
++ \eta(\|\rho-\sigma\|_1)$ with $\eta$ continuous, $\eta(0)=0$.
+Hence $f_\epsilon(p) \to f(p)$ uniformly on $[0,1]$, and a
+pointwise (uniform) limit of concave functions is concave:
+for $p, q$, $\lambda$,
+\[
+f(\lambda p + (1-\lambda)q)
+= \lim_\epsilon f_\epsilon(\lambda p + (1-\lambda)q)
+\geq \lim_\epsilon\bigl[\lambda f_\epsilon(p)
++ (1-\lambda)f_\epsilon(q)\bigr]
+= \lambda f(p) + (1-\lambda)f(q).
+\]
+Thus $f'' \leq 0$ in the invertible case extends by
+continuity to arbitrary density matrices, proving concavity in
+full generality.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 11.23: (Joint concavity implies
+concavity in each input)}
+Let $f(A, B)$ be a jointly concave function. Show that $f(A, B)$
+is concave in $A$, with $B$ held fixed. Find a function of two
+variables that is concave in each of its inputs, but is not
+jointly concave.
+\end{ncexercise}
+
+\begin{solutionbox}
+Fix $B_0$ and let $A_1, A_2$ be arbitrary and
+$\lambda \in [0,1]$. Apply joint concavity to the pairs
+$(A_1, B_0)$ and $(A_2, B_0)$:
+\[
+\begin{aligned}
+f(\lambda A_1 + (1-\lambda)A_2, B_0)
+&= f(\lambda(A_1, B_0) + (1-\lambda)(A_2, B_0))\\
+&\geq \lambda f(A_1, B_0) + (1-\lambda)f(A_2, B_0),
+\end{aligned}
+\]
+since $\lambda B_0 + (1-\lambda)B_0 = B_0$. Hence the section
+$A \mapsto f(A, B_0)$ is concave, and symmetrically in $B$.
+
+Counterexample for the converse: on $[0,1]^2$ take
+\[
+f(x, y) = xy.
+\]
+For fixed $y$, $x \mapsto xy$ is affine (in particular concave),
+and for fixed $x$ likewise. But $f$ is not jointly concave:
+with $(x_1, y_1) = (1, 1)$, $(x_2, y_2) = (0, 0)$ and
+$\lambda = 1/2$,
+\[
+f\bigl(\tfrac12(1,1) + \tfrac12(0,0)\bigr)
+= f\bigl(\tfrac12, \tfrac12\bigr)
+= \tfrac14
+< \tfrac12 = \tfrac12f(1,1) + \tfrac12f(0,0),
+\]
+violating joint concavity. The example shows that separate
+concavity in each input does not control the behavior along
+diagonal directions of the joint domain.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 11.24}
+We obtained strong subadditivity as a consequence of the
+inequality $S(A) + S(B) \leq S(A, C) + S(B, C)$. Show that this
+inequality can be obtained as a consequence of strong
+subadditivity.
+\end{ncexercise}
+
+\begin{solutionbox}
+Let $R$ be a system purifying $ABC$, so that $ABCR$ is in a pure
+state. Apply the strong subadditivity inequality
+\[
+S(X, Y, Z) + S(Y) \leq S(X, Y) + S(Y, Z)
+\]
+to the triple $X = R$, $Y = B$, $Z = C$ (all entropies evaluated
+in the state on $ABCR$):
+\[
+S(R, B, C) + S(B) \leq S(R, B) + S(B, C).
+\]
+Because $ABCR$ is pure, the entropy of any subsystem equals the
+entropy of its complement:
+\[
+S(R, B, C) = S(A),
+\qquad
+S(R, B) = S(A, C).
+\]
+Substituting,
+\[
+S(A) + S(B) \leq S(A, C) + S(B, C),
+\]
+which is the desired inequality. So the two forms are
+equivalent, and either can serve as the starting point: strong
+subadditivity applied to complementary subsystems of a
+purification converts one form into the other. (The converse
+direction proven in the text is the same trick run in reverse:
+strong subadditivity for $ABC$ in the purified space yields
+(11.108) from (11.107).)
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 11.25}
+We obtained strong subadditivity as a consequence of the
+concavity of the conditional information, $S(A|B)$. Show that
+the concavity of the conditional entropy may be deduced from
+strong subadditivity. (Hint: You may need to introduce an
+auxiliary system into the problem.)
+\end{ncexercise}
+
+\begin{solutionbox}
+We must show $S(A|B)$ is concave as a function of the joint
+state $\rho^{AB}$: for states $\rho_i^{AB}$ and probabilities
+$p_i$,
+\[
+S(A|B)_{\rho} \geq \sum_ip_i\,S(A|B)_{\rho_i},
+\qquad
+\rho^{AB} = \sum_ip_i\rho_i^{AB}.
+\]
+Introduce an auxiliary (classical) system $R$ with orthonormal
+basis $\{|i\rangle\}$ and define
+\[
+\rho^{ABR} \equiv \sum_ip_i\,\rho_i^{AB}\otimes|i\rangle\langle i|.
+\]
+The marginals are $\rho^{AB} = \sum_ip_i\rho_i^{AB}$ (so
+$S(A|B)_\rho$ is the conditional entropy of this state) and
+$\rho^R = \sum_ip_i|i\rangle\langle i|$.
+
+Step 1: $S(A|B, R) = \sum_ip_iS(A|B)_{\rho_i}$. Conditioning on
+$R$ means working within each block
+$\rho_i^{AB}\otimes|i\rangle\langle i|$; formally,
+$S(A,B,R) = H(p_i) + \sum_ip_iS(\rho_i^{AB})$ and
+$S(B,R) = H(p_i) + \sum_ip_iS(B)_{\rho_i}$ by the joint entropy
+theorem (applied twice, once to $ABR$, once to $BR$, whose
+blocks $\rho_i^B\otimes|i\rangle\langle i|$ are likewise
+orthogonal), so
+\[
+S(A|B,R) = S(A,B,R) - S(B,R)
+= \sum_ip_i\bigl[S(\rho_i^{AB}) - S(B)_{\rho_i}\bigr]
+= \sum_ip_iS(A|B)_{\rho_i}.
+\]
+
+Step 2: conditioning reduces entropy. By Theorem 11.15(1) --
+which is equivalent to strong subadditivity --
+$S(A|B) \geq S(A|B, R)$.
+
+Combining,
+\[
+S(A|B)_\rho \geq S(A|B,R)
+= \sum_ip_iS(A|B)_{\rho_i},
+\]
+which is concavity of the conditional entropy. Thus the chain
+of implications closes: strong subadditivity is equivalent to
+the concavity of $S(A|B)$, and both are equivalent to the
+monotonicity of conditional entropy under conditioning.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 11.26}
+Prove that $S(A:B) + S(A:C) \leq 2S(A)$. Note that the
+corresponding inequality for Shannon entropies holds since
+$H(A:B) \leq H(A)$. Find an example where $S(A:B) > S(A)$.
+\end{ncexercise}
+
+\begin{solutionbox}
+Expanding both mutual informations,
+\[
+\begin{aligned}
+S(A:B) + S(A:C)
+&= \bigl[S(A) + S(B) - S(A,B)\bigr]
++ \bigl[S(A) + S(C) - S(A,C)\bigr]\\
+&= 2S(A) + S(B) + S(C) - S(A,B) - S(A,C).
+\end{aligned}
+\]
+So the claim is equivalent to
+\[
+S(B) + S(C) \leq S(A,B) + S(A,C).
+\]
+But this is the first strong subadditivity consequence (11.107),
+$S(X) + S(Y) \leq S(X,Z) + S(Y,Z)$, applied with $X = B$,
+$Y = C$, $Z = A$:
+\[
+S(B) + S(C) \leq S(B,A) + S(C,A) = S(A,B) + S(A,C),
+\]
+which proves $S(A:B) + S(A:C) \leq 2S(A)$. Classically the same
+bound is immediate because the Shannon mutual information never
+exceeds either marginal entropy, $H(A:B) \leq H(A)$; the
+quantum proof must instead route through strong subadditivity,
+because individually $S(A:B)$ can exceed $S(A)$.
+
+Example with $S(A:B) > S(A)$: let $A$ and $B$ be a qubit pair in
+the EPR state
+$|\Phi^+\rangle = (|00\rangle + |11\rangle)/\sqrt 2$ and let $C$
+be any system in a pure state, so the joint state is
+$\rho^{ABC} = |\Phi^+\rangle\langle\Phi^+|^ {AB}
+\otimes|0\rangle\langle 0|^C$. Then $S(A) = S(B) = 1$,
+$S(A,B) = 0$, so
+\[
+S(A:B) = S(A) + S(B) - S(A,B) = 2 > 1 = S(A).
+\]
+Indeed here also $S(A:C) = 0$ and the inequality of the first
+part reads $2 + 0 \leq 2$, tight. The interpretation is that
+quantum correlations (entanglement) allow a system to share
+more mutual information with a partner than the entropy it
+contains, something impossible classically.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncproblem}{Problem 11.1: (Generalized Klein's inequality)}
+Suppose $f(\cdot)$ is a convex function from real numbers to
+real numbers. Then $f$ induces a natural function $f(\cdot)$ on
+Hermitian operators, as described in Section 2.1.8 on page 75.
+Prove that
+\[
+\mathrm{tr}(f(A) - f(B)) \geq \mathrm{tr}((A - B)f'(B)).
+\]
+Use this result to show that the relative entropy is
+non-negative.
+\end{ncproblem}
+
+\begin{solutionbox}
+Let $B = \sum_j\beta_j|b_j\rangle\langle b_j|$ be a spectral
+decomposition. We prove the chain
+\[
+\mathrm{tr}\,f(A)
+\;\geq\; \sum_jf\bigl(\langle b_j|A|b_j\rangle\bigr)
+\;\geq\; \mathrm{tr}\,f(B) + \mathrm{tr}\bigl((A-B)f'(B)\bigr).
+\]
+
+First inequality (Peierls / Jensen): let
+$A = \sum_k\alpha_k|a_k\rangle\langle a_k|$. For any unit vector
+$|\psi\rangle$,
+\[
+\langle\psi|f(A)|\psi\rangle
+= \sum_kf(\alpha_k)\,|\langle\psi|a_k\rangle|^2
+\geq f\Bigl(\sum_k\alpha_k|\langle\psi|a_k\rangle|^2\Bigr)
+= f\bigl(\langle\psi|A|\psi\rangle\bigr),
+\]
+where the inequality is ordinary convexity of $f$ applied to the
+spectral probability distribution
+$|\langle\psi|a_k\rangle|^2$. Summing over the orthonormal basis
+$\{|b_j\rangle\}$,
+\[
+\mathrm{tr}\,f(A)
+= \sum_j\langle b_j|f(A)|b_j\rangle
+\geq \sum_jf\bigl(\langle b_j|A|b_j\rangle\bigr).
+\]
+
+Second inequality: by convexity, for real $x, y$,
+\[
+f(x) \geq f(y) + f'(y)(x - y).
+\]
+Apply this with $x = \langle b_j|A|b_j\rangle$ and
+$y = \beta_j$, and sum over $j$:
+\[
+\sum_jf\bigl(\langle b_j|A|b_j\rangle\bigr)
+\geq \sum_jf(\beta_j)
++ \sum_jf'(\beta_j)\bigl(\langle b_j|A|b_j\rangle
+- \beta_j\bigr)
+= \mathrm{tr}\,f(B) + \mathrm{tr}\bigl((A-B)f'(B)\bigr),
+\]
+since $f(B) = \sum_jf(\beta_j)|b_j\rangle\langle b_j|$ and
+$f'(B) = \sum_jf'(\beta_j)|b_j\rangle\langle b_j|$ act
+diagonally in the $\{|b_j\rangle\}$ basis. Combining the two
+inequalities gives the claim.
+
+Non-negativity of the relative entropy: take
+$f(x) = x\log x$ (convex on $[0, \infty)$, with
+$f'(x) = \log x + 1$, using the same logarithm base as the
+entropy), $A = \rho$ and $B = \sigma$ density matrices. Then
+\[
+\mathrm{tr}\bigl(f(\rho) - f(\sigma)\bigr)
+\geq \mathrm{tr}\bigl((\rho-\sigma)(\log\sigma + I)\bigr)
+= \mathrm{tr}(\rho\log\sigma)
+- \mathrm{tr}(\sigma\log\sigma),
+\]
+using $\mathrm{tr}(\rho - \sigma) = 0$ to kill the identity
+term. The left side is
+$\mathrm{tr}(\rho\log\rho) - \mathrm{tr}(\sigma\log\sigma)$,
+so cancelling the common term
+$-\mathrm{tr}(\sigma\log\sigma)$ from both sides leaves
+\[
+\mathrm{tr}(\rho\log\rho) \geq \mathrm{tr}(\rho\log\sigma).
+\]
+Therefore
+\[
+S(\rho\|\sigma)
+= \mathrm{tr}(\rho\log\rho) - \mathrm{tr}(\rho\log\sigma)
+\geq 0,
+\]
+the non-negativity of the relative entropy (Theorem 11.7).
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncproblem}{Problem 11.2: (Generalized relative entropy)}
+The definition of the relative entropy may be extended to apply
+to any two positive operators $r$ and $s$,
+$S(r\|s) \equiv \mathrm{tr}(r\log r) - \mathrm{tr}(r\log s)$.
+The earlier argument proving joint convexity of the relative
+entropy goes directly through for this generalized definition:
+(1) For $\alpha, \beta > 0$ show that
+$S(\alpha r\|\beta s) = \alpha S(r\|s)
++ \alpha\mathrm{tr}(r)\log(\alpha/\beta)$.
+(2) Prove that the joint convexity of the relative entropy
+implies the subadditivity of the relative entropy,
+$S(r_1 + r_2\|s_1 + s_2) \leq S(r_1\|s_1) + S(r_2\|s_2)$.
+(3) Prove that subadditivity of the relative entropy implies
+joint convexity of the relative entropy.
+(4) Let $p_i$ and $q_i$ be probability distributions over the
+same set of indices. Show that
+\[
+S\Bigl(\sum_ip_ir_i\,\Bigl\|\,\sum_iq_is_i\Bigr)
+\leq \sum_ip_iS(r_i\|s_i)
++ \sum_ip_i\mathrm{tr}(r_i)\log(p_i/q_i),
+\]
+reducing, when the $r_i$ are density operators, to
+$S(\sum_ip_ir_i\|\sum_iq_is_i) \leq
+\sum_ip_iS(r_i\|s_i) + H(p_i\|q_i)$.
+\end{ncproblem}
+
+\begin{solutionbox}
+(1) Direct computation:
+\[
+\begin{aligned}
+S(\alpha r\|\beta s)
+&= \mathrm{tr}(\alpha r\log(\alpha r))
+- \mathrm{tr}(\alpha r\log(\beta s))\\
+&= \alpha\,\mathrm{tr}(r\log r)
++ \alpha\log\alpha\,\mathrm{tr}(r)
+- \alpha\,\mathrm{tr}(r\log s)
+- \alpha\log\beta\,\mathrm{tr}(r)\\
+&= \alpha S(r\|s) + \alpha\,\mathrm{tr}(r)\log\frac{\alpha}{\beta},
+\end{aligned}
+\]
+using $\log(\alpha r) = \log\alpha\,I + \log r$ for $\alpha > 0$.
+
+(2) Assume joint convexity. Then
+\[
+S\bigl(\tfrac12r_1 + \tfrac12r_2\,\big\|\,
+\tfrac12s_1 + \tfrac12s_2\bigr)
+\leq \tfrac12S(r_1\|s_1) + \tfrac12S(r_2\|s_2).
+\]
+By part (1) with $\alpha = \beta = \tfrac12$ (so the correction
+term $\log(\alpha/\beta) = \log 1 = 0$),
+\[
+S\bigl(\tfrac12(r_1+r_2)\,\big\|\,\tfrac12(s_1+s_2)\bigr)
+= \tfrac12S(r_1+r_2\|s_1+s_2).
+\]
+Combining and multiplying by 2:
+\[
+S(r_1+r_2\|s_1+s_2)
+\leq S(r_1\|s_1) + S(r_2\|s_2),
+\]
+the subadditivity of the relative entropy.
+
+(3) Assume subadditivity. Let $r_i, s_i > 0$ be positive
+operators, $\lambda \in (0,1)$. Scaling the pairs by the weights
+and applying part (1) inside subadditivity:
+\[
+\begin{aligned}
+S\bigl(\lambda r_1 + (1-\lambda)r_2\,\big\|\,
+\lambda s_1 + (1-\lambda)s_2\bigr)
+&\leq S(\lambda r_1\|\lambda s_1)
++ S\bigl((1-\lambda)r_2\|(1-\lambda)s_2\bigr)\\
+&= \lambda S(r_1\|s_1)
++ \lambda\,\mathrm{tr}(r_1)\log\tfrac{\lambda}{\lambda}\\
+&\quad + (1-\lambda)S(r_2\|s_2)
++ (1-\lambda)\mathrm{tr}(r_2)\log\tfrac{1-\lambda}{1-\lambda}\\
+&= \lambda S(r_1\|s_1) + (1-\lambda)S(r_2\|s_2),
+\end{aligned}
+\]
+where the logarithmic correction terms vanish because the scale
+factors in the two slots agree within each pair
+($\alpha = \beta$). Hence subadditivity implies joint convexity,
+and by (2) the two properties are equivalent for the generalized
+relative entropy. (Note the structural reason the reduction
+works: the generalized relative entropy is homogeneous of
+degree 1 up to the trace correction of part (1), and the
+correction vanishes exactly when both arguments are scaled by
+the same factor, which is how weighted averages appear in the
+convexity inequality.)
+
+(4) Iterate subadditivity over the index set: writing
+$\sum_ip_ir_i$ as the telescoping sum of partial sums and
+applying (2) repeatedly, or directly applying the two-term
+result to the partition $\{1\}$ vs.\ its complement and
+proceeding by induction, gives
+\[
+S\Bigl(\sum_ip_ir_i\,\Big\|\,\sum_iq_is_i\Bigr)
+\leq \sum_iS(p_ir_i\|q_is_i).
+\]
+By part (1), each term simplifies:
+\[
+S(p_ir_i\|q_is_i)
+= p_iS(r_i\|s_i) + p_i\,\mathrm{tr}(r_i)\log\frac{p_i}{q_i}.
+\]
+Summing,
+\[
+S\Bigl(\sum_ip_ir_i\,\Big\|\,\sum_iq_is_i\Bigr)
+\leq \sum_ip_iS(r_i\|s_i)
++ \sum_ip_i\,\mathrm{tr}(r_i)\log(p_i/q_i),
+\]
+which is (11.134). When the $r_i$ are density operators,
+$\mathrm{tr}(r_i) = 1$, and the correction term becomes
+$\sum_ip_i\log(p_i/q_i) = H(p_i\|q_i)$, the Shannon relative
+entropy of the distributions, giving the compact form (11.135):
+\[
+S\Bigl(\sum_ip_ir_i\,\Big\|\,\sum_iq_is_i\Bigr)
+\leq \sum_ip_iS(r_i\|s_i) + H(p_i\|q_i).
+\]
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncproblem}{Problem 11.3: (Analogue of the triangle
+inequality for conditional entropy)}
+(1) Show that $H(X, Y|Z) \geq H(X|Z)$.
+(2) Show that it is not always true that
+$S(A, B|C) \geq S(A|C)$.
+(3) Prove the conditional version of the triangle inequality,
+$S(A, B|C) \geq S(A|C) - S(B|C)$.
+\end{ncproblem}
+
+\begin{solutionbox}
+(1) By the chain rule for conditional entropy,
+\[
+H(X, Y|Z) = H(X|Z) + H(Y|X, Z),
+\]
+and $H(Y|X, Z) \geq 0$ since conditional Shannon entropy is a
+non-negative average of ordinary entropies
+(Theorem 11.3(2)). Hence $H(X,Y|Z) \geq H(X|Z)$.
+
+(2) Quantum conditional entropies can be negative, so the
+analogous quantum inequality can fail. Counterexample: let $A$
+be a qubit in the pure state $|0\rangle$ and let $BC$ share an
+EPR pair,
+\[
+\rho^{ABC} = |0\rangle\langle 0|^A\otimes
+|\Phi^+\rangle\langle\Phi^+|^ {BC}.
+\]
+Then $\rho^{ABC}$ is pure, so $S(A,B,C) = 0$, while $S(C) = 1$;
+therefore
+\[
+S(A,B|C) = S(A,B,C) - S(C) = -1.
+\]
+On the other hand $\rho^{AC} = |0\rangle\langle 0|\otimes I/2$
+has $S(A,C) = 1$, so
+\[
+S(A|C) = S(A,C) - S(C) = 1 - 1 = 0.
+\]
+Hence $S(A,B|C) = -1 < 0 = S(A|C)$: adding the system $B$ to
+the left side lowered the conditional entropy, and the
+inequality fails. (The inequality that does hold in general is
+the weak monotonicity $S(A,B|C) \geq S(A|B,C)$; the present
+counterexample is the standard one showing the naive analogue
+of (1) is false.)
+
+(3) The inequality as printed, $S(A,B|C) \geq S(A|C) - S(B|C)$,
+does not in fact hold for arbitrary quantum states -- this
+appears to be an erratum in the exercise. To see it, evaluate
+the same counterexample: there,
+\[
+S(A|C) = 0,
+\qquad
+S(B|C) = S(B,C) - S(C) = 0 - 1 = -1,
+\]
+since $\rho^{BC}$ is pure. The claimed right side is
+$0 - (-1) = 1$, while the left side is
+$S(A,B|C) = -1$, and $-1 \geq 1$ is false. (Classically the
+printed inequality does hold: by part (1) applied twice,
+$H(X,Y|Z) \geq H(X|Z)$, and since $H(Y|Z) \geq 0$, subtracting
+it preserves the inequality,
+$H(X,Y|Z) \geq H(X|Z) - H(Y|Z)$.)
+
+The correct quantum statement replaces the conditional entropy
+of $B$ by the unconditional one:
+\[
+S(A,B|C) \geq S(A|C) - S(B).
+\]
+Proof: expand the conditional entropies,
+\[
+S(A,B|C) = S(A,B,C) - S(C),
+\qquad
+S(A|C) = S(A,C) - S(C),
+\]
+so the claim is equivalent to
+\[
+S(A,B,C) \geq S(A,C) - S(B)
+\quad\Longleftrightarrow\quad
+S(A,C) \leq S(A,B,C) + S(B),
+\]
+which is precisely the Araki--Lieb triangle inequality
+(Theorem 11.11, $|S(X) - S(Y)| \leq S(X,Y)$) applied to the
+bipartition $X = AC$, $Y = B$ of the system $ABC$. This is the
+natural conditional form of the triangle inequality; the
+classical-looking refinement with $S(B|C)$ in place of $S(B)$ is
+exactly what fails, because its classical proof relies on the
+non-negativity $H(Y|Z) \geq 0$, which has no quantum analogue
+by part (2).
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncproblem}{Problem 11.4: (Conditional forms of strong
+subadditivity)}
+(1) Prove that
+\[
+S(A, B, C|D) + S(B|D) \leq S(A,B|D) + S(B,C|D).
+\]
+(2) Show by explicit example that it is not always true that
+\[
+H(D|A,B,C) + H(D|B) \leq H(D|A,B) + H(D|B,C).
+\]
+\end{ncproblem}
+
+\begin{solutionbox}
+(1) Expand every conditional entropy as
+$S(X|D) = S(X,D) - S(D)$. The inequality becomes
+\[
+S(A,B,C,D) + S(B,D) \leq S(A,B,D) + S(B,C,D)
+\]
+(the four $-S(D)$ terms cancel pairwise, one on each side). Now
+observe that this is exactly the strong subadditivity
+inequality (11.95),
+$S(X,Y,Z) + S(Y) \leq S(X,Y) + S(Y,Z)$, applied to the
+regrouped tripartite split
+\[
+X = A, \qquad Y = BD, \qquad Z = C
+\]
+of the four-system state:
+\[
+S(A, BD, C) + S(BD) \leq S(A, BD) + S(BD, C),
+\]
+i.e.\ $S(A,B,C,D) + S(B,D) \leq S(A,B,D) + S(B,C,D)$, as
+required. Since strong subadditivity holds for arbitrary
+systems, the conditional form follows for all states, with
+equality iff $C \to (BD) \to A$ forms a quantum Markov chain in
+the sense of the equality conditions of strong subadditivity.
+
+(2) Counterexample: let $A$, $C$ and $D$ be one and the same
+fair bit -- i.e.\ a single random variable $X$ taking values 0
+and 1 with probability $1/2$, observed three times as
+$A = C = D = X$ -- and let $B$ be trivial (a one-point random
+variable). Then:
+\[
+H(D|A,B,C) = H(X|X) = 0
+\quad(D \text{ is a function of } A \text{ and } C),
+\]
+\[
+H(D|B) = H(D) = 1
+\quad(B \text{ carries no information}),
+\]
+\[
+H(D|A,B) = H(X|X) = 0,
+\qquad
+H(D|B,C) = H(X|X) = 0.
+\]
+Hence the left side of the claimed inequality is $0 + 1 = 1$,
+while the right side is $0 + 0 = 0$, and $1 \leq 0$ fails. The
+asymmetry with part (1) is instructive: in the quantum
+conditional form the conditioning system $D$ appears in the
+joint entropies, and the grouping argument still works because
+$D$ rides along inside the $Y = BD$ block; in the classical
+variant of part (2) the conditioned variable $D$ has been
+moved into the conditional slot, which destroys the grouping
+and with it the inequality.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncproblem}{Problem 11.5: (Strong subadditivity --
+research)}
+Find a simple proof of the strong subadditivity inequality for
+quantum entropies.
+\end{ncproblem}
+
+\begin{solutionbox}
+This is an open research problem, and we record the state of
+knowledge rather than a solution. The classical proof
+(Exercise 11.6) is two lines: define
+$q(x,y,z) = p(x,y)p(y,z)/p(y)$ and note
+$H(p\|q) \geq 0$ expands exactly to strong subadditivity. No
+comparably elementary quantum proof is known: the direct
+quantum analogue of the distribution $q$ is not a positive
+operator in general, and locating the substitute for this
+failure is precisely where the deep analytic content enters.
+
+All known proofs route through a substantial analytic theorem.
+The proof in the text goes through Lieb's theorem on the joint
+concavity of
+$\mathrm{tr}(K^\dagger A^tK B^{1-t})$, which yields joint
+convexity of the relative entropy, from which strong
+subadditivity follows by combining the monotonicity of
+relative entropy with the identity
+$S(A|B) = \log d - S(\rho^{AB}\|I/d\otimes\rho^B)$. Alternative
+routes include: Lieb's three-matrix inequality and its operator
+extensions (used by Kim and others to give simplified
+derivations); proofs based on the monotonicity of the relative
+entropy under partial trace or under general completely
+positive trace-preserving maps (Lindblad), which however
+themselves rest on Lieb-type results; analytic interpolation
+proofs (Ruskai); proofs via the quantum Stein lemma or
+hypothesis-testing perspectives developed much later; and
+proofs for special classes of states (e.g.\ via the
+Golden--Thompson inequality or majorization) that do not
+generalize. A convincing \emph{simple} proof would need either a
+new elementary inequality that circumvents Lieb's theorem, or
+an information-theoretic argument (for instance a quantum
+analogue of the distribution $q$ above) that makes the result
+combinatorial rather than analytic; after fifty years this
+remains elusive, which is evidence that strong subadditivity is
+a genuinely deep property of the von Neumann entropy.
+\end{solutionbox}
+
+\bigskip
+
+\end{document}
