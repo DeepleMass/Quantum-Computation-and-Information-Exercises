@@ -1,0 +1,221 @@
+% ============================================================
+% Quantum Computation and Quantum Information (Nielsen & Chuang)
+% Chapter 1: Introduction and Overview -- Exercises
+%
+% Structure per problem:
+%   1. Problem statement (verbatim from the book)
+%   2. "Your solution" placeholder box for the reader
+%   3. Sample solution / proof sketch (where available)
+% ============================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tcolorbox}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+% ------------------------------------------------------------
+% Custom environments
+% ------------------------------------------------------------
+\newtcolorbox{problembox}{colback=gray!8,colframe=gray!50,title={}}
+\newtcolorbox{readerbox}{colback=yellow!10,colframe=orange!70,
+  title={Deine Bearbeitung}}
+\newtcolorbox{solutionbox}{colback=green!6,colframe=green!45!black,
+  title={Musterlösung / Beweisskizze}}
+
+\newcounter{problem}[chapter]
+\renewcommand{\theproblem}{\arabic{chapter}.\arabic{problem}}
+
+\newenvironment{ncproblem}[1]{%
+  \refstepcounter{problem}%
+  \begin{problembox}
+  \textbf{Problem \theproblem\ (#1)}\itshape
+}{\end{problembox}}
+
+\title{Quantum Computation and Quantum Information\\
+\large Nielsen \& Chuang -- Kapitel 1: Introduction and Overview\\
+Exercises with Workspace and Sample Solutions}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Exercises}
+
+% ============================================================
+% Exercise 1.1
+% ============================================================
+\begin{ncproblem}{Exercise 1.1: (Probabilistic classical algorithm)}
+Suppose that the problem is not to distinguish between the constant and
+balanced functions with certainty, but rather, with some probability of
+error $\epsilon < 1/2$. What is the performance of the best classical
+algorithm for this problem?
+\end{ncproblem}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Beste klassische Strategie: $k$ zufällige Eingaben testen. Erhält man zwei
+verschiedene Ausgaben, ist $f$ sicher balanciert (Fehler 0). Sind alle $k$
+Ausgaben gleich, tippe auf \emph{konstant}: richtig mit Wahrscheinlichkeit
+$1-2^{-k+1}$ im Balanciert-Fall (Wahrscheinlichkeit, dass $k$ zufällige
+Eingaben nur aus einer der beiden Hälften stammen: $2\cdot2^{-k}$), sicher
+richtig im Konstant-Fall. Für Fehlerwahrscheinlichkeit $\le\epsilon$ genügen
+also $k\ge1+\log_2(1/\epsilon)$ Abfragen: $\Theta(\log(1/\epsilon))$ viele
+Queries. Der Punkt des Buches: mit Fehlertoleranz wird der Unterschied zum
+Quantenalgorithmus quantitativ ($1$ vs.\ $k$ Queries), nicht mehr
+qualitativ.
+\end{solutionbox}
+
+% ============================================================
+% Exercise 1.2
+% ============================================================
+\begin{ncproblem}{Exercise 1.2}
+Explain how a device which, upon input of one of two non-orthogonal quantum
+states $|\psi\rangle$ or $|\varphi\rangle$, correctly identified the state,
+could be used to build a device which cloned the states $|\psi\rangle$ and
+$|\varphi\rangle$, in violation of the no-cloning theorem. Conversely,
+explain how a device for cloning could be used to distinguish non-orthogonal
+quantum states.
+\end{ncproblem}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Identifizieren $\Rightarrow$ Klonen: Habe ein Messgerät $D$, das
+$|\psi\rangle$ von $|\varphi\rangle$ sicher unterscheidet. Zum Klonen von
+$|\chi\rangle\in\{|\psi\rangle,|\varphi\rangle\}$: (1) messe mit $D$;
+(2) kenne nun den Zustand namentlich; (3) bereite auf einem zweiten System
+denselben Zustand deterministisch (das ist für \emph{bekannte} Zustände
+möglich). Ergebnis: $|\chi\rangle|\chi\rangle$ -- ein Kloner, im
+Widerspruch zum No-Cloning-Theorem, das genau dieses für
+nichtorthogonale Zustände verbietet. Klonen $\Rightarrow$
+Identifizieren: Habe einen Kloner $C$ mit
+$C|\chi\rangle|0\rangle=|\chi\rangle|\chi\rangle$. Wende $C$ mehrfach
+kaskadiert an (jede Runde verdoppelt die Kopien): $2^m$ Kopien von
+$|\chi\rangle$. Mit vielen Kopien lässt sich jede nichtorthogonale
+Paarung statistisch unterscheiden: miss z.\,B. in der Basis, in der
+$|\psi\rangle$ ein Basiszustand ist; bei Eingabe $|\psi\rangle$ fallen alle
+Ergebnisse gleich aus, bei $|\varphi\rangle$ (nicht orthogonal, also
+kein Basiszustand) mit von 0 verschiedener Wahrscheinlichkeit auch das
+andere Ergebnis -- bei hinreichend vielen Kopien mit beliebiger
+Sicherheit unterscheidbar. Beide Richtungen zusammen zeigen:
+No-Cloning und Nicht-Unterscheidbarkeit nichtorthogonaler
+Zustände sind äquivalent.
+\end{solutionbox}
+
+\section{Chapter Problems}
+
+% ============================================================
+% Problem 1.1
+% ============================================================
+\begin{ncproblem}{Feynman--Gates conversation}
+Construct a friendly imaginary discussion of about 2000 words between
+Bill Gates and Richard Feynman, set in the present, on the future of
+computation. \textup{(\emph{Comment:} You might like to try waiting until
+you've read the rest of the book before attempting this question. See the
+"History and further reading" section for pointers to one possible answer
+for this question.)}
+\end{ncproblem}
+
+\begin{readerbox}
+% ================================================================
+% HIER ARBEITEN: Schreibe hier dein Gespräch zwischen Feynman und
+% Gates (ca. 2000 Wörter). Mögliche Gliederung:
+%   - Mooresches Gesetz und physikalische Grenzen der Miniaturisierung
+%   - Feynmans "There's plenty of room at the bottom" (1959)
+%   - Reversible computation, Landauer-Prinzip
+%   - Quantencomputer als Ausweg? Fehlertoleranz, Dekohärenz
+% ================================================================
+
+\end{readerbox}
+
+\begin{solutionbox}
+\textbf{Skizze einer möglichen Lösung.} Es existiert keine \emph{richtige}
+Lösung; bewertet werden Aufbau, Sachhalt und Ausgewogenheit. Ein
+tragfähiges Gespräch sollte die folgenden Punkte berühren:
+\begin{itemize}
+  \item \emph{Skalierung:} Gates vertritt die Ingenieursperspektive --
+        exponentielles Wachstum der Chipdichte (Mooresches Gesetz),
+        Wirtschaftlichkeit, Software als Treiber. Feynman vertritt die
+        Physikperspektive: jede physikalische Rechenmaschine unterliegt
+        fundamentalen Grenzen (Energieverbrauch, Rauschen,
+        Atomgröße der Bauelemente).
+  \item \emph{Irreversibilität:} Feynman kann das Landauer-Prinzip
+        (Löschen eines Bits kostet $kT\ln 2$) und Bennetts Resultat
+        einbringen, dass jede Berechnung im Prinzip reversibel sein
+        kann -- die Brücke zur Quantenmechanik, deren Dynamik
+        unitär und damit reversibel ist.
+  \item \emph{Quantenparallelität vs.\ Messung:} Gates kann skeptisch
+        fragen, warum Superposition nützlich sein soll, wenn die
+        Messung nur ein Ergebnis liefert; Feynman antwortet mit
+        Interferenz (vgl.\ Deutsch--Jozsa, Kapitel~1.4 des Buches).
+  \item \emph{Fehlertoleranz:} Beide können sich einig sein, dass ohne
+        Quantenfehlerkorrektur (Kapitel~10) keine praktische Maschine
+        entstehen wird -- eine im Jahr 2000 offene, heute etablierte
+        Frage (Schwellwertsatz).
+  \item \emph{Realismus heute:} Dekohärenzzeiten, Ionennischen,
+        supraleitende Qubits als konkrete Umsetzungen (Kapitel~7).
+\end{itemize}
+Eine gute Arbeit führt diese Fäden zu einer These zusammen, etwa:
+klassische Skalierung stößt an physikalische Grenzen;
+Quanteninformationstheorie zeigt, welche Ressourcen jenseits dieser Grenzen
+noch nutzbar sind.
+\end{solutionbox}
+
+% ============================================================
+% Problem 1.2
+% ============================================================
+\begin{ncproblem}{}
+What is the most significant discovery yet made in quantum computation
+and quantum information? Write an essay of about 2000 words for an
+educated lay audience about the discovery. \textup{(\emph{Comment:} As for
+the previous problem, you might like to try waiting until you've read the
+rest of the book before attempting this question.)}
+\end{ncproblem}
+
+\begin{readerbox}
+% ================================================================
+% HIER ARBEITEN: Wähle eine Entdeckung (z. B. Shor-Algorithmus,
+% Quantenfehlerkorrektur, No-Cloning-Theorem, Quantenkryptographie)
+% und argumentiere in ca. 2000 Wörtern für ihre Bedeutung.
+% ================================================================
+
+\end{readerbox}
+
+\begin{solutionbox}
+\textbf{Skizze einer möglichen Lösung.} Auch hier ist die Bewertung
+argumentativ. Starke Kandidaten mit je vertretbarer Begründung:
+\begin{itemize}
+  \item \emph{Shors Faktorisierungsalgorithmus (1994):} exponentielle
+        Beschleunigung für ein praxisrelevantes Problem; zeigte
+        erstmals das disruptive Potenzial (Kryptographie-Risiko)
+        und die mathematische Tiefe (QFT, Phasenschätzung,
+        Kapitel~5).
+  \item \emph{Quantenfehlerkorrektur (Shor 1995, Steane 1996):} widerlegte
+        die Intuition, dass Messen und Kopieren quantale Information
+        zerstört; Syndrom-Messung und diskrete Fehler machen
+        fehlertolerantes Rechnen möglich -- die eigentliche
+        Voraussetzung jeder Technologie (Kapitel~10).
+  \item \emph{No-Cloning-Theorem (Wootters--Zurek 1982):} das
+        \emph{einfachste} und folgenreichste Resultat; begründet
+        Quantenkryptographie (QKD) und strukturiert die gesamte
+        Quanteninformationstheorie (Kapitel~1.6, 12).
+\end{itemize}
+Ein überzeugendes Essay definiert zuerst das Kriterium \emph{signifikant}
+(z. B.\ konzeptuelle vs.\ praktische Folgen), wählt dann eine Entdeckung,
+erklärt sie laienverständlich mit Analogie statt Formeln, und diskutiert
+konkurrierende Kandidaten fair. Die Einbettung in den historischen
+Bogen (Bohm--Aharonov 1957, Feynman 1982, Deutsch 1985, Shor 1994)
+zeigt Sachkenntnis.
+\end{solutionbox}
+
+\end{document}
