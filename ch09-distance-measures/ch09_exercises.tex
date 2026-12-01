@@ -1,0 +1,933 @@
+% ============================================================
+% Quantum Computation and Quantum Information (Nielsen & Chuang)
+% Chapter 9: Distance Measures for Quantum Information
+% -- Exercises
+%
+% Structure per exercise:
+%   1. Exercise statement (verbatim from the book)
+%   2. Sample solution / proof sketch
+% ============================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{tcolorbox}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+\newtcolorbox{problembox}{colback=gray!8,colframe=gray!50,title={}}
+\newtcolorbox{solutionbox}{colback=green!6,colframe=green!45!black,
+  title={Sample solution / proof sketch}}
+
+\newenvironment{ncexercise}[1]{%
+  \begin{problembox}\textbf{#1}\itshape
+}{\end{problembox}}
+
+\newenvironment{ncproblem}[1]{%
+  \begin{problembox}\textbf{#1}\itshape
+}{\end{problembox}}
+
+\title{Quantum Computation and Quantum Information\\
+\large Nielsen \& Chuang -- Chapter 9: Distance Measures for Quantum Information\\
+Exercises with Sample Solutions}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Exercises}
+
+% ============================================================
+\begin{ncexercise}{Exercise 9.1}
+What is the trace distance between the probability distribution
+$(1, 0)$ and the probability distribution $(1/2, 1/2)$? Between
+$(1/2, 1/3, 1/6)$ and $(3/4, 1/8, 1/8)$?
+\end{ncexercise}
+
+\begin{solutionbox}
+For the first pair,
+\[
+D = \frac{1}{2}\left(|1 - \tfrac{1}{2}| + |0 - \tfrac{1}{2}|\right)
+  = \frac{1}{2}\left(\tfrac{1}{2} + \tfrac{1}{2}\right) = \frac{1}{2}.
+\]
+For the second pair, the differences are
+$\frac{1}{2} - \frac{3}{4} = -\frac{1}{4}$,
+$\frac{1}{3} - \frac{1}{8} = \frac{5}{24}$ and
+$\frac{1}{6} - \frac{1}{8} = \frac{1}{24}$, so
+\[
+D = \frac{1}{2}\left(\tfrac{1}{4} + \tfrac{5}{24} + \tfrac{1}{24}\right)
+  = \frac{1}{2} \cdot \frac{12}{24} = \frac{1}{4}.
+\]
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 9.2}
+Show that the trace distance between probability distributions
+$(p, 1 - p)$ and $(q, 1 - q)$ is $|p - q|$.
+\end{ncexercise}
+
+\begin{solutionbox}
+By definition,
+\[
+D = \frac{1}{2}\left(|p - q| + |(1-p) - (1-q)|\right)
+  = \frac{1}{2}\left(|p - q| + |q - p|\right) = |p - q|.
+\]
+The two absolute values always coincide, so no case analysis on the
+ordering of $p$ and $q$ is needed.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 9.3}
+What is the fidelity of the probability distributions $(1, 0)$ and
+$(1/2, 1/2)$? Of $(1/2, 1/3, 1/6)$ and $(3/4, 1/8, 1/8)$?
+\end{ncexercise}
+
+\begin{solutionbox}
+For the first pair,
+\[
+F = \sqrt{1 \cdot \tfrac{1}{2}} + \sqrt{0 \cdot \tfrac{1}{2}}
+  = \frac{1}{\sqrt{2}}.
+\]
+For the second pair,
+\[
+F = \sqrt{\tfrac{1}{2}\cdot\tfrac{3}{4}}
+  + \sqrt{\tfrac{1}{3}\cdot\tfrac{1}{8}}
+  + \sqrt{\tfrac{1}{6}\cdot\tfrac{1}{8}}
+  = \frac{\sqrt{6}}{4} + \frac{\sqrt{6}}{12} + \frac{\sqrt{3}}{12}
+  = \frac{4\sqrt{6} + \sqrt{3}}{12} \approx 0.96.
+\]
+Note that, as expected from Inequality (9.110) specialized to
+commuting states, both fidelities are large precisely where the
+corresponding trace distances (Exercise 9.1) are small.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 9.4}
+Prove (9.3): $D(p_x, q_x) = \max_S |p(S) - q(S)|$.
+\end{ncexercise}
+
+\begin{solutionbox}
+Let $S^* \equiv \{x : p_x \geq q_x\}$. Then
+\[
+p(S^*) - q(S^*) = \sum_{x \in S^*}(p_x - q_x)
+= \sum_{x : p_x \geq q_x} |p_x - q_x|
+= \frac{1}{2}\sum_x |p_x - q_x| = D(p_x, q_x),
+\]
+where the last equality holds because
+$\sum_x (p_x - q_x) = 0$ implies that the total positive part and
+the total negative part of $p_x - q_x$ are both equal to
+$\frac{1}{2}\sum_x |p_x - q_x|$. Hence the maximum is at least $D$.
+
+Conversely, for any subset $S$,
+\[
+|p(S) - q(S)| = \left|\sum_{x \in S}(p_x - q_x)\right|
+\leq \sum_{x \in S} |p_x - q_x|
+\leq \sum_{x \in S^*} |p_x - q_x| = D,
+\]
+since the terms with $p_x \geq q_x$ are precisely the positive
+contributions. Hence the maximum over all $S$ equals $D$, and it is
+attained by $S^*$ (or by its complement, which gives the same
+absolute value).
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 9.5}
+Show that the absolute value signs may be removed from Equation
+(9.3), that is,
+\[
+D(p_x, q_x) = \max_S (p(S) - q(S))
+= \max_S \left( \sum_{x \in S} p_x - \sum_{x \in S} q_x \right).
+\]
+\end{ncexercise}
+
+\begin{solutionbox}
+For any subset $S$, the complement $S^c$ satisfies
+\[
+p(S^c) - q(S^c) = (1 - p(S)) - (1 - q(S)) = q(S) - p(S),
+\]
+so the set of values attained by $p(S) - q(S)$ is symmetric about
+zero. Therefore
+\[
+\max_S |p(S) - q(S)| = \max\{ \max_S (p(S) - q(S)),\;
+\max_S (q(S) - p(S)) \} = \max_S (p(S) - q(S)),
+\]
+since $\max_S (q(S) - p(S)) = \max_S (p(S) - q(S))$ by the symmetry
+just established. Combined with (9.3) this gives (9.4).
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 9.6}
+What is the trace distance between the density operators
+\[
+\frac{3}{4}|0\rangle\langle 0| + \frac{1}{4}|1\rangle\langle 1|;
+\quad \frac{2}{3}|0\rangle\langle 0| + \frac{1}{3}|1\rangle\langle 1|?
+\]
+Between:
+\[
+\frac{3}{4}|0\rangle\langle 0| + \frac{1}{4}|1\rangle\langle 1|;
+\quad \frac{2}{3}|+\rangle\langle +| + \frac{1}{3}|-\rangle\langle -|?
+\]
+(Recall that $|\pm\rangle \equiv (|0\rangle \pm |1\rangle)/\sqrt{2}$.)
+\end{ncexercise}
+
+\begin{solutionbox}
+For the first pair both operators are diagonal in the same basis,
+so by (9.13)--(9.14) the quantum trace distance equals the classical
+trace distance between the eigenvalue distributions:
+\[
+D = \frac{1}{2}\left(\left|\tfrac{3}{4} - \tfrac{2}{3}\right| +
+\left|\tfrac{1}{4} - \tfrac{1}{3}\right|\right)
+= \frac{1}{2}\left(\tfrac{1}{12} + \tfrac{1}{12}\right)
+= \frac{1}{12}.
+\]
+For the second pair we use the Bloch representation (9.20). The
+first state has Bloch vector $\vec{r} = (0, 0, 1/2)$. Since
+$|\pm\rangle\langle\pm| = (I \pm X)/2$, the second state is
+\[
+\sigma = \frac{2}{3}\frac{I + X}{2} + \frac{1}{3}\frac{I - X}{2}
+= \frac{1}{2}I + \frac{1}{6}X,
+\]
+which corresponds to $\vec{s} = (1/3, 0, 0)$. By (9.20),
+\[
+D(\rho, \sigma) = \frac{|\vec{r} - \vec{s}|}{2}
+= \frac{1}{2}\sqrt{\left(\tfrac{1}{3}\right)^2 + \left(\tfrac{1}{2}\right)^2}
+= \frac{1}{2}\sqrt{\tfrac{13}{36}} = \frac{\sqrt{13}}{12} \approx 0.30.
+\]
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 9.7}
+Show that for any states $\rho$ and $\sigma$, one may write
+$\rho - \sigma = Q - S$, where $Q$ and $S$ are positive operators
+with support on orthogonal vector spaces. (Hint: use the spectral
+decomposition $\rho - \sigma = UDU^{\dagger}$, and split the
+diagonal matrix $D$ into positive and negative parts.)
+\end{ncexercise}
+
+\begin{solutionbox}
+Since $\rho - \sigma$ is Hermitian, it has a spectral decomposition
+$\rho - \sigma = UDU^{\dagger}$ with $D$ real diagonal and $U$
+unitary. Write $D = D_+ - D_-$, where
+$(D_+)_{ii} = \max(D_{ii}, 0)$ and $(D_-)_{ii} = \max(-D_{ii}, 0)$.
+Both $D_+$ and $D_-$ are positive diagonal matrices, and they have
+disjoint support: whenever $(D_+)_{ii} > 0$ we have $(D_-)_{ii} = 0$,
+and vice versa. Define
+\[
+Q \equiv U D_+ U^{\dagger}, \qquad S \equiv U D_- U^{\dagger}.
+\]
+Then $Q, S \geq 0$, $\rho - \sigma = Q - S$, and $QS = U D_+ D_- U^{\dagger} = 0$,
+which means the support of $Q$ is orthogonal to the support of $S$
+(the supports are spanned by disjoint sets of eigenvectors of
+$\rho - \sigma$). Note also that
+$\operatorname{tr}(Q) = \operatorname{tr}(S)$ because
+$\operatorname{tr}(\rho - \sigma) = 0$.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 9.8: (Convexity of the trace distance)}
+Show that the trace distance is convex in its first input,
+\[
+D\left(\sum_i p_i \rho_i, \sigma\right) \leq \sum_i p_i D(\rho_i, \sigma).
+\]
+By symmetry convexity in the second entry follows from convexity in
+the first.
+\end{ncexercise}
+
+\begin{solutionbox}
+Using the characterization (9.22), let $P$ be the projector
+attaining the maximum for the pair
+$(\sum_i p_i \rho_i, \sigma)$:
+\[
+D\left(\sum_i p_i \rho_i, \sigma\right)
+= \operatorname{tr}\left(P\left(\sum_i p_i \rho_i - \sigma\right)\right)
+= \sum_i p_i \operatorname{tr}(P(\rho_i - \sigma)),
+\]
+using $\sum_i p_i = 1$ in the second step. For each $i$,
+$\operatorname{tr}(P(\rho_i - \sigma)) \leq D(\rho_i, \sigma)$
+by (9.22), since the trace distance is the maximum over all
+projectors. Hence
+\[
+D\left(\sum_i p_i \rho_i, \sigma\right) \leq \sum_i p_i D(\rho_i, \sigma),
+\]
+as claimed. Convexity in the second entry follows from the symmetry
+$D(\rho, \sigma) = D(\sigma, \rho)$.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 9.9: (Existence of fixed points)}
+Schauder's fixed point theorem is a classic result from mathematics
+that implies that any continuous map on a convex, compact subset of
+a Hilbert space has a fixed point. Use Schauder's fixed point
+theorem to prove that any trace-preserving quantum operation
+$\mathcal{E}$ has a fixed point, that is, $\rho$ such that
+$\mathcal{E}(\rho) = \rho$.
+\end{ncexercise}
+
+\begin{solutionbox}
+The set $D$ of density operators on a finite-dimensional Hilbert
+space is convex ($\lambda \rho_1 + (1-\lambda)\rho_2$ is again a
+density operator for $0 \leq \lambda \leq 1$) and compact (it is
+closed and bounded in the finite-dimensional space of Hermitian
+matrices). A trace-preserving quantum operation is a linear, hence
+continuous, map, and it maps density operators to density operators:
+positivity gives $\mathcal{E}(\rho) \geq 0$ and trace preservation
+gives $\operatorname{tr}(\mathcal{E}(\rho)) = 1$. Thus
+$\mathcal{E}|_D : D \to D$ is a continuous self-map of a convex
+compact set, and Schauder's fixed point theorem guarantees a
+$\rho \in D$ with $\mathcal{E}(\rho) = \rho$.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 9.10}
+Suppose $\mathcal{E}$ is a strictly contractive trace-preserving
+quantum operation, that is, for any $\rho$ and $\sigma$,
+$D(\mathcal{E}(\rho), \mathcal{E}(\sigma)) < D(\rho, \sigma)$.
+Show that $\mathcal{E}$ has a unique fixed point.
+\end{ncexercise}
+
+\begin{solutionbox}
+Existence follows from Exercise 9.9. Suppose $\rho$ and $\sigma$
+were two distinct fixed points, $\mathcal{E}(\rho) = \rho$ and
+$\mathcal{E}(\sigma) = \sigma$ with $\rho \neq \sigma$. Then
+$D(\rho, \sigma) > 0$, and strict contractivity gives
+\[
+D(\rho, \sigma) = D(\mathcal{E}(\rho), \mathcal{E}(\sigma))
+< D(\rho, \sigma),
+\]
+a contradiction. Hence the fixed point is unique.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 9.11}
+Suppose $\mathcal{E}$ is a trace-preserving quantum operation for
+which there exists a density operator $\rho_0$ and a
+trace-preserving quantum operation $\mathcal{E}'$ such that
+\[
+\mathcal{E}(\rho) = p\rho_0 + (1 - p)\mathcal{E}'(\rho),
+\]
+for some $p$, $0 < p \leq 1$. Physically, this means that with
+probability $p$ the input state is thrown out and replaced with the
+fixed state $\rho_0$, while with probability $1 - p$ the operation
+$\mathcal{E}'$ occurs. Use joint convexity to show that
+$\mathcal{E}$ is a strictly contractive quantum operation, and thus
+has a unique fixed point.
+\end{ncexercise}
+
+\begin{solutionbox}
+Apply joint convexity (9.50) with weights $p$ and $1 - p$, where the
+first pair of inputs is $(\rho_0, \rho_0)$:
+\[
+D(\mathcal{E}(\rho), \mathcal{E}(\sigma))
+= D\bigl(p\rho_0 + (1-p)\mathcal{E}'(\rho),\;
+p\rho_0 + (1-p)\mathcal{E}'(\sigma)\bigr)
+\leq (1-p)\, D(\mathcal{E}'(\rho), \mathcal{E}'(\sigma)).
+\]
+Since trace distance never increases under a trace-preserving
+quantum operation,
+\[
+D(\mathcal{E}'(\rho), \mathcal{E}'(\sigma)) \leq D(\rho, \sigma),
+\]
+and therefore
+\[
+D(\mathcal{E}(\rho), \mathcal{E}(\sigma)) \leq (1-p) D(\rho, \sigma)
+< D(\rho, \sigma)
+\]
+whenever $\rho \neq \sigma$ (so that $D(\rho, \sigma) > 0$), because
+$0 < p \leq 1$ makes $1 - p < 1$. Hence $\mathcal{E}$ is strictly
+contractive, and by Exercises 9.9 and 9.10 it has a unique fixed
+point (which is $\rho_0$ itself).
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 9.12}
+Consider the depolarizing channel introduced in Section 8.3.4 on
+page 378, $\mathcal{E}(\rho) = pI/2 + (1 - p)\rho$. For arbitrary
+$\rho$ and $\sigma$ find $D(\mathcal{E}(\rho), \mathcal{E}(\sigma))$
+using the Bloch representation, and prove explicitly that the map
+$\mathcal{E}$ is strictly contractive, that is,
+$D(\mathcal{E}(\rho), \mathcal{E}(\sigma)) < D(\rho, \sigma)$.
+\end{ncexercise}
+
+\begin{solutionbox}
+In the Bloch representation $\rho = (I + \vec{r} \cdot \vec{\sigma})/2$
+the depolarizing channel acts as
+\[
+\mathcal{E}(\rho) = \frac{pI}{2} + (1-p)\frac{I + \vec{r}\cdot\vec{\sigma}}{2}
+= \frac{I + (1-p)\vec{r}\cdot\vec{\sigma}}{2},
+\]
+since $pI/2 + (1-p)I/2 = I/2$. So the Bloch vector is scaled,
+$\vec{r} \mapsto (1-p)\vec{r}$. Using (9.20),
+\[
+D(\mathcal{E}(\rho), \mathcal{E}(\sigma))
+= \frac{|(1-p)\vec{r} - (1-p)\vec{s}|}{2}
+= (1-p)\,\frac{|\vec{r} - \vec{s}|}{2}
+= (1-p)\, D(\rho, \sigma).
+\]
+For $p > 0$ and $\rho \neq \sigma$ we have
+$(1-p)D(\rho, \sigma) < D(\rho, \sigma)$, so the channel is strictly
+contractive. (If $\rho = \sigma$ both distances vanish and the
+inequality holds trivially.)
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 9.13}
+Show that the bit flip channel (Section 8.3.3) is contractive but
+not strictly contractive. Find the set of fixed points for the bit
+flip channel.
+\end{ncexercise}
+
+\begin{solutionbox}
+The bit flip channel is
+$\mathcal{E}(\rho) = (1-q)\rho + qX\rho X$ with $0 < q \leq 1$.
+Conjugation by $X$ leaves the $x$ component of the Bloch vector
+invariant and flips the $y$ and $z$ components,
+$X(\vec{r}\cdot\vec{\sigma})X = r_x X - r_y Y - r_z Z$. Hence
+\[
+(x, y, z) \mapsto \bigl((1-q)x + qx,\; (1-2q)y,\; (1-2q)z\bigr)
+= \bigl(x,\; (1-2q)y,\; (1-2q)z\bigr).
+\]
+For two states with Bloch vectors $\vec{r}, \vec{s}$,
+\[
+D(\mathcal{E}(\rho), \mathcal{E}(\sigma))
+= \frac{1}{2}\sqrt{(r_x - s_x)^2 + (1-2q)^2\bigl[(r_y-s_y)^2 + (r_z-s_z)^2\bigr]}
+\leq \frac{|\vec{r} - \vec{s}|}{2} = D(\rho, \sigma),
+\]
+since $|1 - 2q| \leq 1$ for $q \in [0, 1]$: the channel is
+contractive. It is not strictly contractive: for two states whose
+Bloch vectors differ only in the $x$ component (for example
+$|+\rangle$ and $|-\rangle$), the distance is unchanged,
+$D(\mathcal{E}(\rho), \mathcal{E}(\sigma)) = D(\rho, \sigma)$.
+
+The fixed points satisfy $y = (1-2q)y$ and $z = (1-2q)z$. For
+$q \neq 0$ and $q \neq 1/2$ this forces $y = z = 0$ with $x$
+arbitrary in $[-1, 1]$: the fixed points are precisely the states
+\[
+\rho = \frac{1}{2}(I + xX) = \lambda|+\rangle\langle+| + (1-\lambda)|-\rangle\langle-|,
+\qquad \lambda = \frac{1+x}{2},
+\]
+that is, the density operators diagonal in the $|\pm\rangle$ basis,
+equivalently the states commuting with $X$. (For $q = 1/2$ the fixed
+points are the same set; for $q = 0$ the channel is the identity and
+every state is fixed.)
+\end{solutionbox}
+
+\bigskip
+% ============================================================
+\begin{ncexercise}{Exercise 9.14: (Invariance of fidelity under unitary transforms)}
+Prove (9.61) by using the fact that for any positive operator $A$,
+$\sqrt{UAU^{\dagger}} = U\sqrt{A}\,U^{\dagger}$.
+\end{ncexercise}
+
+\begin{solutionbox}
+Using the hint with $A = \rho^{1/2}\sigma\rho^{1/2}$, so that
+$\sqrt{\rho^{1/2}\sigma\rho^{1/2}}$ transforms as
+\[
+\sqrt{(U\rho U^{\dagger})^{1/2}\, U\sigma U^{\dagger}\, (U\rho U^{\dagger})^{1/2}}
+= \sqrt{U\rho^{1/2}\sigma\rho^{1/2}U^{\dagger}}
+= U\sqrt{\rho^{1/2}\sigma\rho^{1/2}}\,U^{\dagger},
+\]
+where we also used $(U\rho U^{\dagger})^{1/2} = U\rho^{1/2}U^{\dagger}$.
+Therefore
+\[
+F(U\rho U^{\dagger}, U\sigma U^{\dagger})
+= \operatorname{tr}\left(U\sqrt{\rho^{1/2}\sigma\rho^{1/2}}\,U^{\dagger}\right)
+= \operatorname{tr}\sqrt{\rho^{1/2}\sigma\rho^{1/2}}
+= F(\rho, \sigma),
+\]
+since the trace is invariant under conjugation by a unitary.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 9.15}
+Show that
+\[
+F(\rho, \sigma) = \max_{|\varphi\rangle} |\langle\psi|\varphi\rangle|,
+\]
+where $|\psi\rangle$ is any fixed purification of $\rho$, and the
+maximization is over all purifications of $\sigma$.
+\end{ncexercise}
+
+\begin{solutionbox}
+By Uhlmann's theorem (9.62),
+$F(\rho, \sigma) = \max_{|\psi\rangle, |\varphi\rangle}|\langle\psi|\varphi\rangle|$,
+where the maximum is over all purifications of $\rho$ and $\sigma$
+into $RQ$. Let $|\psi_0\rangle$ be the fixed purification of $\rho$.
+We show the two maxima coincide.
+
+First, $\max_{|\varphi\rangle}|\langle\psi_0|\varphi\rangle| \leq F(\rho, \sigma)$
+since it is a restriction of the full maximization. Conversely, let
+$(|\psi\rangle, |\varphi\rangle)$ be any pair of purifications.
+Any two purifications of the same state differ by a unitary acting
+on the reference system $R$: $|\psi\rangle = (W \otimes I)|\psi_0\rangle$
+for some unitary $W$ on $R$. Then
+$|\varphi'\rangle \equiv (W \otimes I)|\varphi\rangle$ is again a
+purification of $\sigma$, and
+\[
+|\langle\psi_0|\varphi'\rangle|
+= |\langle\psi_0|(W \otimes I)|\varphi\rangle|
+= |\langle\psi|\varphi\rangle|.
+\]
+So every value attained in the full maximization is also attained in
+the restricted one with $|\psi_0\rangle$ fixed, and the two maxima
+are equal.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 9.16: (The Hilbert--Schmidt inner product and entanglement)}
+Suppose $R$ and $Q$ are two quantum systems with the same Hilbert
+space. Let $|i_R\rangle$ and $|i_Q\rangle$ be orthonormal basis sets
+for $R$ and $Q$. Let $A$ be an operator on $R$ and $B$ an operator
+on $Q$. Define $|m\rangle \equiv \sum_i |i_R\rangle|i_Q\rangle$.
+Show that
+\[
+\operatorname{tr}(A^{\dagger}B) = \langle m|(A \otimes B)|m\rangle,
+\]
+where the multiplication on the left hand side is of matrices, and it
+is understood that the matrix elements of $A$ are taken with respect
+to the basis $|i_R\rangle$ and those for $B$ with respect to the
+basis $|i_Q\rangle$.
+\end{ncexercise}
+
+\begin{solutionbox}
+Expanding the right hand side using
+$\langle i_R|A|j_R\rangle = A_{ij}$ and
+$\langle i_Q|B|j_Q\rangle = B_{ij}$,
+\[
+\langle m|(A \otimes B)|m\rangle
+= \sum_{i,j} \langle i_R|A|j_R\rangle\,\langle i_Q|B|j_Q\rangle
+= \sum_{i,j} A_{ij} B_{ij}.
+\]
+On the other hand,
+\[
+\operatorname{tr}(A^{T}B) = \sum_i (A^TB)_{ii}
+= \sum_{i,j} (A^{T})_{ij} B_{ji}
+= \sum_{i,j} A_{ji} B_{ji}
+= \sum_{i,j} A_{ij} B_{ij},
+\]
+so $\langle m|(A \otimes B)|m\rangle = \operatorname{tr}(A^{T}B)$,
+which is the form in which the identity is used in the proof of
+Uhlmann's theorem. Moreover, since
+$\operatorname{tr}(A^{\dagger}B) = \sum_{i,j} \overline{A_{ij}}B_{ij}$,
+the two expressions agree whenever the matrix elements of $A$ in the
+chosen basis are real; in the general (complex) case they differ only
+by complex conjugation of the $A$-matrix elements, which is
+immaterial after taking the modulus, as is done in (9.68)--(9.70).
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 9.17}
+Show that $0 \leq A(\rho, \sigma) \leq \pi/2$, with equality in the
+first inequality if and only if $\rho = \sigma$.
+\end{ncexercise}
+
+\begin{solutionbox}
+Since $0 \leq F(\rho, \sigma) \leq 1$ and $\arccos$ is a decreasing
+function mapping $[0, 1]$ onto $[\pi/2, 0]$, we get
+$0 \leq A(\rho, \sigma) \leq \pi/2$. Equality $A(\rho,\sigma) = 0$
+holds iff $F(\rho, \sigma) = 1$, which is the case iff
+$\rho = \sigma$: by Uhlmann's formula, $F(\rho, \sigma) = 1$ means
+some purifications $|\psi\rangle$ of $\rho$ and $|\varphi\rangle$ of
+$\sigma$ satisfy $|\langle\psi|\varphi\rangle| = 1$, so
+$|\psi\rangle$ and $|\varphi\rangle$ differ at most by a phase,
+whence their reduced density matrices on $Q$ coincide,
+$\rho = \sigma$. Conversely $\rho = \sigma$ clearly gives $F = 1$
+and $A = 0$.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 9.18: (Contractivity of the angle)}
+Let $\mathcal{E}$ be a trace-preserving quantum operation. Show that
+\[
+A(\mathcal{E}(\rho), \mathcal{E}(\sigma)) \leq A(\rho, \sigma).
+\]
+\end{ncexercise}
+
+\begin{solutionbox}
+By the monotonicity of the fidelity under trace-preserving quantum
+operations, Theorem 9.6,
+\[
+F(\mathcal{E}(\rho), \mathcal{E}(\sigma)) \geq F(\rho, \sigma).
+\]
+Since $\arccos$ is decreasing on $[0,1]$ and both fidelities lie in
+$[0, 1]$, the inequality reverses under $\arccos$:
+\[
+A(\mathcal{E}(\rho), \mathcal{E}(\sigma))
+= \arccos F(\mathcal{E}(\rho), \mathcal{E}(\sigma))
+\leq \arccos F(\rho, \sigma)
+= A(\rho, \sigma).
+\]
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 9.19: (Joint concavity of fidelity)}
+Prove that the fidelity is jointly concave,
+\[
+F\left(\sum_i p_i \rho_i, \sum_i p_i \sigma_i\right)
+\geq \sum_i p_i F(\rho_i, \sigma_i).
+\]
+\end{ncexercise}
+
+\begin{solutionbox}
+This is the special case of strong concavity, (9.92), in which the
+two probability distributions coincide, $q_i = p_i$. Substituting
+$q_i = p_i$ in (9.92) gives
+\[
+F\left(\sum_i p_i \rho_i, \sum_i p_i \sigma_i\right)
+\geq \sum_i \sqrt{p_i p_i}\, F(\rho_i, \sigma_i)
+= \sum_i p_i F(\rho_i, \sigma_i).
+\]
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 9.20: (Concavity of fidelity)}
+Prove that the fidelity is concave in the first entry,
+\[
+F\left(\sum_i p_i \rho_i, \sigma\right) \geq \sum_i p_i F(\rho_i, \sigma).
+\]
+By symmetry the fidelity is also concave in the second entry.
+\end{ncexercise}
+
+\begin{solutionbox}
+Apply strong concavity (9.92) with $q_i = p_i$, $\rho_i$ as given,
+and $\sigma_i = \sigma$ for all $i$:
+\[
+F\left(\sum_i p_i \rho_i, \sum_i p_i \sigma\right)
+\geq \sum_i \sqrt{p_i p_i}\, F(\rho_i, \sigma)
+= \sum_i p_i F(\rho_i, \sigma).
+\]
+Since $\sum_i p_i \sigma = \sigma$ (the $p_i$ sum to one), the left
+hand side is $F(\sum_i p_i \rho_i, \sigma)$. Concavity in the second
+entry follows from the symmetry $F(\rho, \sigma) = F(\sigma, \rho)$.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 9.21}
+When comparing pure states and mixed states it is possible to make a
+stronger statement than (9.110) about the relationship between trace
+distance and fidelity. Prove that
+\[
+1 - F(|\psi\rangle, \sigma)^2 \leq D(|\psi\rangle, \sigma).
+\]
+\end{ncexercise}
+
+\begin{solutionbox}
+Recall from (9.60) that
+$F(|\psi\rangle, \sigma) = \sqrt{\langle\psi|\sigma|\psi\rangle}$, so
+the claim reads
+$1 - \langle\psi|\sigma|\psi\rangle \leq D(|\psi\rangle, \sigma)$.
+Let $A \equiv |\psi\rangle\langle\psi| - \sigma$, so that
+$\operatorname{tr}|A| = 2D(|\psi\rangle, \sigma)$, and note
+$\operatorname{tr} A = 0$. The operator
+$U \equiv 2|\psi\rangle\langle\psi| - I$ is unitary (its eigenvalues
+are $+1$ on $|\psi\rangle$ and $-1$ on the orthogonal complement).
+Apply Lemma 9.5 with this $U$:
+\[
+|\operatorname{tr}(AU)|
+= \left|2\langle\psi|A|\psi\rangle - \operatorname{tr} A\right|
+= 2\left|\langle\psi|\bigl(|\psi\rangle\langle\psi| - \sigma\bigr)|\psi\rangle\right|
+= 2\left(1 - \langle\psi|\sigma|\psi\rangle\right),
+\]
+where the inner expression is real and non-negative because
+$\langle\psi|\sigma|\psi\rangle \leq \operatorname{tr}\sigma = 1$.
+Lemma 9.5 gives $|\operatorname{tr}(AU)| \leq \operatorname{tr}|A| = 2D$, so
+\[
+2\left(1 - \langle\psi|\sigma|\psi\rangle\right) \leq 2D(|\psi\rangle, \sigma),
+\]
+that is, $1 - F(|\psi\rangle, \sigma)^2 \leq D(|\psi\rangle, \sigma)$.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 9.22: (Chaining property for fidelity measures)}
+Suppose $U$ and $V$ are unitary operators, and $\mathcal{E}$ and
+$\mathcal{F}$ are trace-preserving quantum operations meant to
+approximate $U$ and $V$. Letting $d(\cdot, \cdot)$ be any metric on
+the space of density matrices satisfying
+$d(U\rho U^{\dagger}, U\sigma U^{\dagger}) = d(\rho, \sigma)$ for all
+density matrices $\rho$ and $\sigma$ and unitary $U$ (such as the
+angle $\arccos(F(\rho, \sigma))$), define the corresponding error
+$E(U, \mathcal{E})$ by
+\[
+E(U, \mathcal{E}) \equiv \max_{\rho} d(U\rho U^{\dagger}, \mathcal{E}(\rho)),
+\]
+and show that $E(VU, \mathcal{F} \circ \mathcal{E}) \leq E(U, \mathcal{E}) + E(V, \mathcal{F})$.
+\end{ncexercise}
+
+\begin{solutionbox}
+For any density matrix $\rho$, insert
+$V\mathcal{E}(\rho)V^{\dagger}$ using the triangle inequality and
+the unitary invariance of $d$:
+\[
+\begin{aligned}
+d(VU\rho U^{\dagger}V^{\dagger},\; \mathcal{F}(\mathcal{E}(\rho)))
+&\leq d(VU\rho U^{\dagger}V^{\dagger},\; V\mathcal{E}(\rho)V^{\dagger})
+   + d(V\mathcal{E}(\rho)V^{\dagger},\; \mathcal{F}(\mathcal{E}(\rho))) \\
+&= d(U\rho U^{\dagger},\; \mathcal{E}(\rho))
+   + d(V\mathcal{E}(\rho)V^{\dagger},\; \mathcal{F}(\mathcal{E}(\rho))).
+\end{aligned}
+\]
+The first term is at most $E(U, \mathcal{E})$ by definition. For the
+second term, as $\rho$ ranges over all density matrices, so does
+$\mathcal{E}(\rho)$ (in general it ranges over a subset, which only
+makes the maximum smaller), so it is bounded by $E(V, \mathcal{F})$.
+Maximizing the left hand side over $\rho$ gives
+\[
+E(VU, \mathcal{F} \circ \mathcal{E}) \leq E(U, \mathcal{E}) + E(V, \mathcal{F}).
+\]
+Thus the total error of a sequence of gates is at most the sum of
+the individual errors, and performing each step of a quantum
+computation with high fidelity suffices to perform the whole
+computation with high fidelity.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 9.23}
+Show that $\bar{F} = 1$ if and only if
+$\mathcal{E}(\rho_j) = \rho_j$ for all $j$ such that $p_j > 0$.
+\end{ncexercise}
+
+\begin{solutionbox}
+The ensemble average fidelity is
+$\bar{F} = \sum_j p_j F(\rho_j, \mathcal{E}(\rho_j))^2$.
+
+If $\mathcal{E}(\rho_j) = \rho_j$ for every $j$ with $p_j > 0$, then
+$F(\rho_j, \mathcal{E}(\rho_j)) = F(\rho_j, \rho_j) = 1$ for each such
+$j$, so $\bar{F} = \sum_j p_j = 1$.
+
+Conversely, suppose $\bar{F} = 1$. Every term in the sum satisfies
+$0 \leq p_j F(\rho_j, \mathcal{E}(\rho_j))^2 \leq p_j$, so the only
+way a convex combination of numbers, each bounded by the
+corresponding $p_j$, can reach $\sum_j p_j = 1$ is that each term
+with $p_j > 0$ be exactly $p_j$, i.e.
+$F(\rho_j, \mathcal{E}(\rho_j))^2 = 1$, hence
+$F(\rho_j, \mathcal{E}(\rho_j)) = 1$. Since $F(\rho, \sigma) = 1$
+holds if and only if $\rho = \sigma$ (compare Exercise 9.17), we
+conclude $\mathcal{E}(\rho_j) = \rho_j$ for all $j$ with $p_j > 0$.
+\end{solutionbox}
+
+\bigskip
+
+\newpage
+\clearpage
+\section{Chapter Problems}
+
+% ============================================================
+\begin{ncproblem}{Problem 9.1: (Alternate characterization of the fidelity)}
+Show that
+\[
+F(\rho, \sigma) = \inf_P \operatorname{tr}(\rho P)\operatorname{tr}(\sigma P^{-1}),
+\]
+where the infimum is taken over all invertible positive matrices $P$.
+\end{ncproblem}
+
+\begin{solutionbox}
+Note first that the infimum actually equals $F(\rho, \sigma)^2$ (a
+known correction to the printed statement; the square is missing in
+the book, as the commuting example below shows). We prove
+\[
+\inf_P \operatorname{tr}(\rho P)\,\operatorname{tr}(\sigma P^{-1}) = F(\rho, \sigma)^2.
+\]
+
+Lower bound: let $P$ be positive and invertible, and let
+$\sqrt{\rho}\sqrt{\sigma} = |\sqrt{\rho}\sqrt{\sigma}|\,V$ be the
+polar decomposition, so that by Lemma 9.5
+$F(\rho, \sigma) = \operatorname{tr}|\sqrt{\rho}\sqrt{\sigma}| = \operatorname{tr}(\sqrt{\rho}\sqrt{\sigma}V^{\dagger})$.
+Using the Cauchy--Schwarz inequality for
+the Hilbert--Schmidt inner product with
+$A = \rho^{1/2}P^{1/2}$ and $B = P^{-1/2}\sigma^{1/2}V^{\dagger}$,
+whose Hilbert--Schmidt norms are
+$\operatorname{tr}(AA^{\dagger}) = \operatorname{tr}(\rho P)$ and
+$\operatorname{tr}(BB^{\dagger}) = \operatorname{tr}(\sigma P^{-1})$
+(the $V^{\dagger}$ drops out because $V^{\dagger}V = I$), and
+\[
+\operatorname{tr}(AB)
+= \operatorname{tr}(\rho^{1/2}P^{1/2}P^{-1/2}\sigma^{1/2}V^{\dagger})
+= \operatorname{tr}(\sqrt{\rho}\sqrt{\sigma}\,V^{\dagger})
+= F(\rho, \sigma),
+\]
+we obtain
+\[
+F(\rho, \sigma)^2 = |\operatorname{tr}(AB)|^2
+\leq \operatorname{tr}(\rho P)\,\operatorname{tr}(\sigma P^{-1})
+\]
+for every admissible $P$.
+
+Attainment: when $\rho$ is invertible, take
+\[
+P = \rho^{-1/2}\left(\rho^{1/2}\sigma\rho^{1/2}\right)^{1/2}\rho^{-1/2},
+\]
+which is positive. Then, with
+$M \equiv (\rho^{1/2}\sigma\rho^{1/2})^{1/2}$,
+\[
+\operatorname{tr}(\rho P) = \operatorname{tr}(M) = F(\rho, \sigma),
+\qquad
+P^{-1} = \rho^{1/2}M^{-1}\rho^{1/2},\quad
+\operatorname{tr}(\sigma P^{-1}) = \operatorname{tr}(M^{-1}\rho^{1/2}\sigma\rho^{1/2}) = \operatorname{tr}(M) = F(\rho, \sigma),
+\]
+so the product equals $F(\rho, \sigma)^2$. For singular $\rho$ the
+same value is approached by the limiting argument
+$P_\epsilon = (\rho + \epsilon I)^{-1/2}\bigl((\rho+\epsilon I)^{1/2}\sigma(\rho+\epsilon I)^{1/2}\bigr)^{1/2}(\rho + \epsilon I)^{-1/2}$
+as $\epsilon \to 0$. In the commuting case this reduces to the
+elementary minimization
+$(\sum_i r_i p_i)(\sum_i s_i/p_i) \geq (\sum_i \sqrt{r_i s_i})^2$
+with equality at $p_i \propto \sqrt{s_i/r_i}$, i.e. the classical
+Cauchy--Schwarz inequality. This characterization is due to
+Alberti.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncproblem}{Problem 9.2}
+Let $\mathcal{E}$ be a trace-preserving quantum operation. Show that
+for each $\rho$ there is a set of operation elements $\{E_i\}$ for
+$\mathcal{E}$ such that
+\[
+F(\rho, \mathcal{E}) = |\operatorname{tr}(\rho E_1)|^2.
+\]
+\end{ncproblem}
+
+\begin{solutionbox}
+Recall from (9.135) that for any set of operation elements,
+$F(\rho, \mathcal{E}) = \sum_i |\operatorname{tr}(\rho E_i)|^2$.
+The freedom in the choice of operation elements is the usual
+unitary mixing $E_i \to E_i' = \sum_j u_{ij} E_j$ with $u$ unitary,
+which leaves the channel and hence $F(\rho, \mathcal{E})$ unchanged.
+
+Fix any set $\{E_i\}_{i=1}^{m}$ and define the vector
+$v \in \mathbb{C}^m$ with components
+$v_i \equiv \operatorname{tr}(\rho E_i)$, so that
+$\|v\|^2 = \sum_i |v_i|^2 = F(\rho, \mathcal{E})$. If $v = 0$ the
+claim holds trivially (any operation element set gives
+$|\operatorname{tr}(\rho E_1)|^2 = 0$). Otherwise, choose a unitary
+$u$ whose first row is $v^{\dagger}/\|v\|$ and whose remaining rows
+complete $v/\|v\|$ to an orthonormal basis; that is,
+$(uv)_1 = \sum_j u_{1j}v_j = \|v\|$ and $(uv)_i = 0$ for $i \geq 2$.
+For the transformed operation elements $E_i'$,
+\[
+\operatorname{tr}(\rho E_i') = \sum_j u_{ij}\operatorname{tr}(\rho E_j) = (uv)_i,
+\]
+so $\operatorname{tr}(\rho E_1') = \|v\| = \sqrt{F(\rho, \mathcal{E})}$
+(up to a phase) and $\operatorname{tr}(\rho E_i') = 0$ for $i \geq 2$.
+Then
+\[
+F(\rho, \mathcal{E}) = \sum_i |\operatorname{tr}(\rho E_i')|^2
+= |\operatorname{tr}(\rho E_1')|^2,
+\]
+which is the desired representation.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncproblem}{Problem 9.3}
+Prove fact (5) on page 423: Suppose that
+$\langle\psi|\mathcal{E}(|\psi\rangle\langle\psi|)|\psi\rangle
+\geq 1 - \eta$ for all $|\psi\rangle$ in the support of $\rho$, for
+some $\eta$. Then $F(\rho, \mathcal{E}) \geq 1 - (3\eta/2)$.
+\end{ncproblem}
+
+\begin{solutionbox}
+This result was established by Barnum, Knill and Nielsen [BKN98];
+we give the main line of the argument and fill in the elementary
+estimates.
+
+Write $\rho = \sum_k \lambda_k|k\rangle\langle k|$ with all $|k\rangle$
+in the support $S$, and let $\{E_i\}$ be operation elements for
+$\mathcal{E}$, so by (9.135)
+\[
+F(\rho, \mathcal{E}) = \sum_i \left|\operatorname{tr}(\rho E_i)\right|^2
+= \sum_i \left|\sum_k \lambda_k a_{ik}\right|^2,
+\qquad a_{ik} \equiv \langle k|E_i|k\rangle.
+\]
+
+Step 1: pointwise estimates. Taking $|\psi\rangle = |k\rangle$ in the
+hypothesis gives
+$\sum_i |a_{ik}|^2 = \langle k|\mathcal{E}(|k\rangle\langle k|)|k\rangle \geq 1 - \eta$
+for each $k$. Trace preservation gives
+$\sum_i \langle k|E_i^{\dagger}E_i|k\rangle = 1$, and since
+$|a_{ik}|^2 \leq \langle k|E_i^{\dagger}E_i|k\rangle$ (Cauchy--Schwarz),
+$\sum_i |a_{ik}|^2 \leq 1$ and the off-diagonal column norms satisfy
+$\sum_i |\langle k|E_i|l\rangle|^2 \leq \eta$ for $k \neq l$.
+
+Step 2: coherence estimates. Applying the hypothesis to the
+superpositions $(|k\rangle \pm |l\rangle)/\sqrt{2}$ (and the
+phase-rotated versions $(|k\rangle \pm i|l\rangle)/\sqrt{2}$) and
+combining with the column bounds of Step 1 shows that the diagonal
+elements $a_{ik}$ are nearly independent of $k$: explicitly one
+obtains $\sum_i |a_{ik} - a_{il}|^2 \leq 6\eta$ for $k \neq l$,
+because the cross terms involving
+$\langle k|E_i|l\rangle$ contribute only $O(\eta)$ while the
+hypothesis forces $\sum_i |a_{ik} + a_{il}|^2 \geq 4(1 - \eta) - O(\eta)$.
+
+Step 3: combination. Using the variance identity
+\[
+\left|\sum_k \lambda_k a_{ik}\right|^2
+= \sum_k \lambda_k |a_{ik}|^2
+- \frac{1}{2}\sum_{k,l}\lambda_k\lambda_l |a_{ik} - a_{il}|^2,
+\]
+summing over $i$, and inserting the estimates of Steps 1 and 2 yields
+\[
+F(\rho, \mathcal{E}) \geq (1 - \eta) - 3\eta = 1 - 4\eta.
+\]
+The fully elementary argument thus gives the desired statement with
+the constant $4$ in place of $3/2$; it already establishes the
+qualitative content: if the channel acts near-identity on every pure
+state in the support of $\rho$, then it also preserves the
+entanglement fidelity of $\rho$. The sharp constant $3/2$ requires
+a more careful treatment of the off-diagonal corrections, in which
+each of the three error sources (the diagonal deficit, the
+off-diagonal column norms, and the coherence loss) contributes at
+most $\eta/2$; the complete proof is given in Barnum, Knill and
+Nielsen [BKN98]. The interpretation is that the entanglement fidelity
+degrades at most $3/2$ times as fast as the worst-case pure-state
+fidelity over the support.
+\end{solutionbox}
+
+\bigskip
+
+\end{document}
