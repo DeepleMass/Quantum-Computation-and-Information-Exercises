@@ -619,27 +619,39 @@ $\Omega = \sqrt{g^2+\delta^2}$.
 
 % ============================================================
 \begin{ncexercise}{Exercise 7.19: (Lorentzian absorption profile)}
-The absorption probability of a photon by an atom initially in its ground
-state is $\chi_r = \frac{g^2}{g^2+\delta^2}\sin^2\Omega t$ with
-$\Omega = \sqrt{g^2+\delta^2}$ (Equation (7.79)). Describe its behavior as
-a function of the detuning $\delta$, for $t = 1$, $g = 1.2$. What are the
+Plot (7.79),
+\[
+\chi_r = \frac{g^2}{g^2+\delta^2}\sin^2\Omega t,
+\qquad \Omega = \sqrt{g^2+\delta^2},
+\tag{7.79}
+\]
+for $t = 1$ and $g = 1.2$, as a function of the detuning $\delta$, and
+(if you know it) the corresponding classical result. What are the
 oscillations due to?
 \end{ncexercise}
 
 \begin{solutionbox}
-$\chi_r(\delta)$ is the product of a Lorentzian envelope
-$g^2/(g^2+\delta^2)$, peaked at resonance $\delta = 0$ where
-$\chi_r = \sin^2 gt$, and the oscillatory factor
-$\sin^2(\sqrt{g^2+\delta^2}\,t)$, which wiggles faster and faster as
-$|\delta|$ grows. For $t=1$, $g=1.2$ the envelope falls to half its
-maximum at $|\delta| = g = 1.2$, while the oscillation period in
-$\delta$ is $\pi/t$-scaled through $\Omega(\delta)$. The oscillations
-are Rabi oscillations: the excitation coherently sloshes back and forth
-between field and atom at the detuned Rabi frequency $\Omega$, rather
-than being irreversibly absorbed; a classical saturable absorber shows
-no such oscillations (classically one would see a smooth Lorentzian),
-because the classical description ignores the coherent, reversible
-exchange of a single quantum.
+$\chi_r(\delta)$ is an even function of $\delta$, the product of a
+Lorentzian envelope $g^2/(g^2+\delta^2)$ and the oscillatory factor
+$\sin^2(\sqrt{g^2+\delta^2}\,t)$. For $t = 1$, $g = 1.2$: at resonance
+$\chi_r(0) = \sin^2(1.2) \approx 0.87$; the envelope falls to half its
+peak value at $|\delta| = g = 1.2$; and the curve touches zero wherever
+$\sqrt{1.44+\delta^2} = m\pi$, i.e.\ at $\delta^2 = m^2\pi^2 - 1.44$,
+first at $|\delta| \approx 2.90$ (and further zeros at $6.20, 12.53,
+\ldots$). Between zeros the oscillations become increasingly rapid as
+$|\delta|$ grows, since the oscillation frequency $\Omega(\delta) =
+\sqrt{g^2+\delta^2}$ increases with the detuning, while their envelope
+shrinks as $g^2/(g^2+\delta^2)$.
+
+The corresponding classical result is a smooth Lorentzian absorption
+profile: for a classical field the time-averaged absorbed power goes as
+$g^2/(g^2+\delta^2)$ with no oscillations. The oscillations are Rabi
+oscillations: the excitation coherently sloshes back and forth between
+the single photon and the atom at the detuned frequency $\Omega$,
+rather than being irreversibly absorbed. They are absent in the
+classical (time-averaged, many-photon) description because there the
+reversible exchange of a single quantum is averaged out, leaving only
+the Lorentzian envelope.
 \end{solutionbox}
 
 \bigskip
