@@ -1334,36 +1334,45 @@ smaller than the $11.8$ tesla static field.
 \bigskip
 
 % ============================================================
-\begin{ncexercise}{Exercise 7.35: (Dipolar coupling averages out in liquid)}
-The dipole--dipole interaction between two spins is
+\begin{ncexercise}{Exercise 7.35: (Motional narrowing)}
+Show that the spherical average of $H^{\mathrm D}_{1,2}$ over $\hat n$
+is zero, where the through-space dipolar coupling is
 \[
-H_D = \frac{1}{4\pi}\frac{\mu^2}{r^3}[\sigma_1\cdot\sigma_2 -
-3\sigma_1\cdot\hat n\,\sigma_2\cdot\hat n]
-\tag{7.137}
+H^{\mathrm D}_{1,2} = \frac{\gamma_1\gamma_2\hbar}{4r^3}
+\left[\vec\sigma_1\cdot\vec\sigma_2 -
+3(\vec\sigma_1\cdot\hat n)(\vec\sigma_2\cdot\hat n)\right],
+\tag{7.136}
 \]
-where $\hat n$ is the unit vector along the line joining the two spins.
-Molecules in a liquid tumble rapidly and randomly, so $\hat n$ averages
-over all directions. Perform this spherical average of $H_D$ over $\hat n$
-and show that the net interaction vanishes.
+$\hat n$ is the unit vector in the direction joining the two nuclei,
+and $r$ is their separation. (In a low viscosity liquid the molecules
+tumble rapidly, so the coupling samples all directions of $\hat n$.)
 \end{ncexercise}
 
 \begin{solutionbox}
-The only $\hat n$-dependent factor is
-$(\sigma_1\cdot\hat n)(\sigma_2\cdot\hat n) = \sigma_{1i}\sigma_{2j}
-n_in_j$. Using the standard spherical integral
+The only $\hat n$ dependence is in
+$(\vec\sigma_1\cdot\hat n)(\vec\sigma_2\cdot\hat n) =
+\sigma_{1i}\sigma_{2j}n_in_j$ (Einstein summation). For $\hat n$
+uniform on the unit sphere,
 \[
-\frac{1}{4\pi}\int n_in_j\,d\Omega = \frac{1}{3}\delta_{ij},
+\overline{n_in_j} = \frac{1}{4\pi}\int n_in_j\,d\Omega
+= \frac{1}{3}\delta_{ij},
 \]
-the average of the second term is
-$3\sigma_{1i}\sigma_{2j}\frac{\delta_{ij}}{3} = \sigma_1\cdot\sigma_2$.
+so the spherical average of the second term is
+\[
+\overline{3(\vec\sigma_1\cdot\hat n)(\vec\sigma_2\cdot\hat n)}
+= 3\,\sigma_{1i}\sigma_{2j}\,\overline{n_in_j}
+= \sigma_{1i}\sigma_{2j}\delta_{ij} = \vec\sigma_1\cdot\vec\sigma_2.
+\]
 Hence
 \[
-\overline{H_D} = \frac{1}{4\pi}\frac{\mu^2}{r^3}
-\left[\sigma_1\cdot\sigma_2 - \sigma_1\cdot\sigma_2\right] = 0:
+\overline{H^{\mathrm D}_{1,2}} =
+\frac{\gamma_1\gamma_2\hbar}{4r^3}
+\left[\vec\sigma_1\cdot\vec\sigma_2 -
+\vec\sigma_1\cdot\vec\sigma_2\right] = 0:
 \]
-in a liquid the dipolar coupling averages to zero, which is why NMR in
-solution sees sharp lines governed only by the scalar $J$ coupling
-(7.138).
+in a liquid the dipolar coupling is averaged away by the rapid tumbling
+of the molecules (motional narrowing), which is why NMR in solution
+shows sharp lines governed only by the scalar $J$ coupling (7.138).
 \end{solutionbox}
 
 \bigskip
