@@ -1753,37 +1753,63 @@ exactly.
 \bigskip
 
 % ============================================================
-\begin{ncexercise}{Exercise 7.42: (Temporal labeling)}
-Suppose a two spin system has a thermal equilibrium density matrix
-$\rho_1 = \mathrm{diag}(a,b,c,d)$, and a unitary circuit $P$ transforms
-this to $\rho_2 = \mathrm{diag}(a,c,d,b)$. Describe a quantum circuit
-which realizes $P$ using single qubit operations and CNOT gates, and
-give the circuit for $P^\dagger$.
+% ============================================================
+\begin{ncexercise}{Exercise 7.42: (Permutations for temporal
+labeling)}
+Give a quantum circuit to accomplish the permutations $P$ and
+$P^\dagger$ necessary to transform $\rho_1$ of (7.153) to
+$\rho_2$ of (7.154).
 \end{ncexercise}
 
 \begin{solutionbox}
-$P$ cyclically permutes the last three basis states,
-$|01\rangle \to |10\rangle \to |11\rangle \to |01\rangle$, fixing
-$|00\rangle$. This three-cycle factors as $P = \mathrm{SWAP}\cdot
-\mathrm{CNOT}_{1\to2}$ (apply the CNOT first):
-$|01\rangle \xrightarrow{\mathrm{CNOT}} |01\rangle
-\xrightarrow{\mathrm{SWAP}} |10\rangle$;
-$|10\rangle \to |11\rangle \to |11\rangle$;
-$|11\rangle \to |10\rangle \to |01\rangle$;
-and $|00\rangle$ is fixed by both gates.
-The SWAP decomposes into three CNOTs (Figure 1.7), so $P$ is realized by
-four CNOT gates total:
+With $\rho_1 = \mathrm{diag}(a,b,c,d)$ in the basis
+$|00\rangle,|01\rangle,|10\rangle,|11\rangle$, the desired
+permutation $\rho_2 = P\rho_1P^\dagger = \mathrm{diag}(a,c,d,b)$
+must move the population of $|01\rangle$ to $|11\rangle$, that
+of $|11\rangle$ to $|10\rangle$, and that of $|10\rangle$ to
+$|01\rangle$, while $|00\rangle$ is fixed. $P$ is thus the
+three-cycle
 \[
-P = \mathrm{CNOT}_{2\to1}\,\mathrm{CNOT}_{1\to2}\,
-\mathrm{CNOT}_{2\to1}\,\mathrm{CNOT}_{1\to2},
+|01\rangle \mapsto |11\rangle \mapsto |10\rangle \mapsto
+|01\rangle, \qquad |00\rangle \mapsto |00\rangle.
 \]
-where each CNOT is implemented as in Exercise 7.41. $P^\dagger$ is the
-inverse cycle, realized by the same circuit in reverse order with all
-gates inverted, equivalently
-$P^\dagger = \mathrm{CNOT}_{1\to2}^{-1}\cdots = P^{-1}$
-(CNOT is self-inverse, so simply run the four CNOTs backwards:
-$P^\dagger = \mathrm{CNOT}_{1\to2}\,\mathrm{CNOT}_{2\to1}\,
-\mathrm{CNOT}_{1\to2}\,\mathrm{CNOT}_{1\to2}$).
+
+This cycle is accomplished with just two controlled-NOT gates.
+Label the bits of a basis state as $(b_1b_0)$, with $b_1$ the
+first spin and $b_0$ the second. Applying
+$\mathrm{CNOT}_{1\to2}$ (control spin 1, target spin 2) maps
+$(b_1,b_0)\mapsto(b_1,b_0\oplus b_1)$, and a subsequent
+$\mathrm{CNOT}_{2\to1}$ maps $(b_1,b_0)\mapsto(b_1\oplus
+b_0,b_0)$. Together,
+\[
+(b_1,b_0)\;\longmapsto\;
+\bigl(b_0,\;b_0\oplus b_1\bigr),
+\]
+and therefore
+$|01\rangle\mapsto|11\rangle$,
+$|11\rangle\mapsto|10\rangle$,
+$|10\rangle\mapsto|01\rangle$,
+$|00\rangle\mapsto|00\rangle$,
+as required. In matrix form,
+\[
+P = \mathrm{CNOT}_{2\to1}\,\mathrm{CNOT}_{1\to2},
+\]
+where the rightmost gate is applied first; each CNOT is
+realized as in Exercise 7.41 from one Ising evolution period
+plus four single qubit rotations. Direct multiplication confirms
+$P\rho_1P^\dagger = \mathrm{diag}(a,c,d,b)$.
+
+The inverse permutation is obtained by running the two gates in
+the opposite order,
+\[
+P^\dagger = P^{-1} =
+\mathrm{CNOT}_{1\to2}\,\mathrm{CNOT}_{2\to1},
+\]
+which cyclically permutes $|01\rangle\mapsto|10\rangle$,
+$|10\rangle\mapsto|11\rangle$, $|11\rangle\mapsto|01\rangle$.
+Since $P$ is a three-cycle, $P^3 = I$ and hence
+$P^\dagger = P^2$; equivalently, $P^\dagger$ can be realized by
+applying the $P$ circuit twice.
 \end{solutionbox}
 
 \bigskip
