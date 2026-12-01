@@ -1898,33 +1898,83 @@ it, thus emulates a pure state input.
 \bigskip
 
 % ============================================================
-\begin{ncexercise}{Exercise 7.44}
-What is the largest effective pure state that can be constructed using
-logical labeling, from an $n$ spin system at high temperature, where the
-deviation density matrix has diagonal entries $2^n/2^n$-fold degenerate
-(roughly, entry $\propto (-1)^{\mathrm{wt}(x)}$ with magnitude scaling as
-described in Section 7.7.4)?
+% ============================================================
+\begin{ncexercise}{Exercise 7.44: (Logical labeling for $n$
+spins)}
+Suppose we have a system of $n$ nearly identical spins of Zeeman
+frequency $\hbar\omega$ in thermal equilibrium at temperature
+$T$ with state $\rho$. What is the largest effective pure state
+that you can construct from $\rho$ using logical labeling?
+(Hint: take advantage of states whose labels have Hamming weight
+of $n/2$.)
 \end{ncexercise}
 
 \begin{solutionbox}
-The high-temperature deviation density matrix of $n$ spins is (up to
-scaling) the $n$-fold tensor power of
-$\mathrm{diag}(2,-2)/2$-type single spin deviations, so its diagonal
-entries are grouped by Hamming weight $w$: entry $\propto
-(-1)^w$ times magnitude decreasing with $w$. The largest degenerate
-block is the set of states with Hamming weight $w = n/2$: it contains
+At high temperature the thermal state of the $n$ spins is, to
+leading order in $\hbar\omega/k_{\mathrm{B}}T$
+(compare (7.141)),
 \[
-\binom{n}{n/2} \approx \frac{2^n}{\sqrt{\pi n/2}}
+\rho \;\approx\; I -
+\frac{\hbar\omega}{2k_{\mathrm{B}}T}\sum_{k=1}^{n} Z_k,
 \]
-states. By applying CNOT-based logical labeling permutations, the
-population spectrum can be reshaped so that one such weight class
-occupies the computational subspace and everything else is shifted
-outside it. Since the deviation matrix is unit trace by construction,
-the effective pure state so obtained carries a fraction
-$\binom{n}{n/2}/2^n \approx \sqrt{2/\pi n}$ of the total deviation
-signal: this decreases only as $1/\sqrt n$, so logical labeling
-grants an exponentially large state space but a polynomially
-vanishing effective purity.
+so the deviation density matrix is proportional to
+$D = \sum_k Z_k$, and its value on a product basis state
+$|x\rangle$ with Hamming weight
+$w = \mathrm{wt}(x)$ is $n - 2w$: all states of the same weight
+are degenerate, and the weight $n/2$ states have zero deviation.
+
+Logical labeling can permute the populations of basis states
+arbitrarily (Exercise 7.43), so an effective pure state is
+constructed by choosing a manifold
+$\mathcal{S}$ of basis states on which the deviation is
+proportional to a single pure state projector plus a constant
+background, $\rho|_{\mathcal{S}} = \delta I_{\mathcal{S}} +
+\epsilon\,|\psi\rangle\langle\psi|$. Since the background must
+be proportional to the identity on $\mathcal{S}$ (otherwise it
+would be observable with the traceless NMR observables), the
+manifold may contain, besides the one state which carries the
+pure component, only states which all share the same deviation
+value, i.e.\ states of a single weight class. The largest
+weight class is the one with $w = n/2$ (or
+$w = (n\pm1)/2$ when $n$ is odd), which contains
+$\binom{n}{\lfloor n/2\rfloor}$ states.
+
+Take
+\[
+\mathcal{S} \;=\; \{|0^n\rangle\}\,\cup\,
+\{x : \mathrm{wt}(x) = n/2\},
+\qquad
+\dim\mathcal{S} = 1 + \binom{n}{n/2},
+\]
+for even $n$. The deviation on $|0^n\rangle$ is $n$ and on the
+weight $n/2$ states it vanishes, so
+\[
+\rho|_{\mathcal{S}} = \delta I_{\mathcal{S}} +
+\frac{\hbar\omega}{2k_{\mathrm{B}}T}\,n\,
+|0^n\rangle\langle 0^n|,
+\]
+which is an effective pure state with the maximum possible
+purity amplitude $\epsilon \propto n$. For odd $n$ the
+analogous choice is the weight $(n-1)/2$ (or $(n+1)/2$) class,
+whose members all have deviation $\pm1$, giving
+$\rho|_{\mathcal{S}} = \delta'I_{\mathcal{S}} +
+\epsilon'|\psi\rangle\langle\psi|$ with
+$\dim\mathcal{S} = 1 + \binom{n}{(n-1)/2}$; this is exactly
+the construction of the three spin example (7.162)--(7.164),
+where $\mathcal{S}$ is the four dimensional
+$|000\rangle,|001\rangle,|010\rangle,|011\rangle$ manifold.
+
+No larger effective pure state is possible, because a manifold
+may contain at most one full degeneracy class as background,
+and $\binom{n}{\lfloor n/2\rfloor}$ is the largest binomial
+coefficient. The manifold so obtained spans a fraction
+\[
+\frac{1+\binom{n}{n/2}}{2^n} \;\approx\;
+\sqrt{\frac{2}{\pi n}}
+\]
+of the whole Hilbert space: exponentially many states in
+absolute terms, but a polynomially vanishing fraction, which
+is the fundamental price of logical labeling.
 \end{solutionbox}
 
 \bigskip
