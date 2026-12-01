@@ -1285,35 +1285,50 @@ by the rotating wave approximation as described in the text).
 
 \bigskip
 % ============================================================
-\begin{ncexercise}{Exercise 7.34: (Spin precession and pulses)}
-A proton is placed in a magnetic field of strength $10$ tesla, pointing in
-the $+\hat z$ direction, and thermalizes. The proton's gyromagnetic ratio
-is $\gamma_p/2\pi = 42.58$ MHz/T.
-(1) Explain and compute the nuclear magnetic resonance frequency.
-(2) Assume a weak $B_1$ field is added, orthogonal to $\hat z$ and rotating
-at the same frequency. If a 10 microsecond pulse is used to rotate the
-proton by 90 degrees, how strong must $B_1$ be?
+\begin{ncexercise}{Exercise 7.34: (NMR frequencies)}
+Starting with the nuclear Bohr magneton, compute the precession
+frequency of a proton in a magnetic field of $11.8$ tesla. How many
+gauss should $B_1$ be to accomplish a $90^{\circ}$ rotation in
+$10$ microseconds?
 \end{ncexercise}
 
 \begin{solutionbox}
-(1) In the static field the Hamiltonian is $H = -\mu B_0 Z/\hbar$-type,
-and the spin precesses about $\hat z$ at the Larmor frequency
-$f = (\gamma_p/2\pi)B_0 = 42.58\times10 = 425.8\ \mathrm{MHz} \approx
-500\ \mathrm{MHz}$ (for the book's 11.8 T example: $42.58\times11.8
-\approx 502$ MHz). This is the frequency at which the transverse
-magnetization and the induced RF signal oscillate. (2) On resonance, the
-rotating frame Hamiltonian is $H = \frac{\gamma_p B_1}{2}X$-type, and the
-tip angle accumulates at rate $\omega_1 = \gamma_p B_1$. Requiring
-$\gamma_p B_1 t = \pi/2$ with $t = 10^{-5}$ s:
+The nuclear Bohr magneton is
+\[
+\mu_N = \frac{e\hbar}{2m_p} = 5.05\times10^{-27}\ \mathrm{J/T},
+\]
+and the proton's magnetic moment is $\mu_p = 2.79\,\mu_N$ (the proton
+is a spin-$1/2$ particle, so its $g$ factor is $g_p \approx 5.59$ and
+$\mu_p = (g_p/2)\mu_N$). The gyromagnetic ratio follows from
+$\mu_p = \gamma_p\hbar/2$:
+\[
+\gamma_p = \frac{2\mu_p}{\hbar}
+= \frac{2\times2.79\times5.05\times10^{-27}}{1.05\times10^{-34}}
+\approx 2.68\times10^{8}\ \mathrm{rad/s/T},
+\]
+i.e.\ $\gamma_p/2\pi = 42.6\ \mathrm{MHz/T}$. In a static field
+$B_0 = 11.8$ T the proton precesses about $\hat z$ at the Larmor
+frequency
+\[
+\omega_0 = \gamma_p B_0 = 2\pi \times 42.6 \times 11.8
+\approx 2\pi\times 502\ \mathrm{MHz},
+\]
+the nuclear magnetic resonance frequency (about $500$ MHz, as stated
+in Section 7.7.4 for the proton in chloroform at $11.8$ tesla).
+
+On resonance, the rotating frame Hamiltonian is
+$H = (\gamma_p B_1/2)X$, so the spin tips at rate
+$\omega_1 = \gamma_p B_1$ (the derivation of Section 7.7.1: a
+$90^{\circ}$ rotation requires $\gamma_p B_1 t = \pi/2$). With
+$t = 10\ \mu\mathrm{s} = 10^{-5}$ s,
 \[
 B_1 = \frac{\pi}{2\gamma_p t}
-= \frac{\pi}{2\times2\pi\times42.58\times10^6\times10^{-5}}
-\approx 6\times10^{-4}\ \mathrm{T} \approx 6\ \mathrm{gauss},
+= \frac{\pi}{2\times2.68\times10^{8}\times10^{-5}}
+\approx 5.9\times10^{-4}\ \mathrm{T}
+= 5.9\ \mathrm{gauss},
 \]
-about four orders of magnitude weaker than the static field, since the
-pulse is applied transversely and only has to tip the spin by
-$\pi/2$ (compare $\gamma_p B_1 t = \pi/2$ against
-$\omega_0 t \sim 2\pi\times5\times10^6$ radians over the same pulse).
+i.e.\ $B_1$ should be about $6$ gauss, four orders of magnitude
+smaller than the $11.8$ tesla static field.
 \end{solutionbox}
 
 \bigskip
