@@ -2675,54 +2675,45 @@ the $\sqrt{\mathrm{SWAP}}$ gate is universal.
 \section{Chapter Problems}
 
 % ============================================================
+% ============================================================
 \begin{ncproblem}{Problem 7.1: (Efficient temporal labeling)}
-Efficient temporal labeling might be possible by replacing the
-permutation of the diagonal elements of the deviation density matrix
-with a unitary transform which cyclically permutes all diagonal
-elements except $|0^n\rangle\langle0^n|$. That is,
-\[
-\rho_1 = \mathrm{diag}(\lambda_1, \lambda_2, \dots, \lambda_{2^n-1},
-\lambda_0)
-\]
-can be transformed to
-\[
-\rho_2 = \mathrm{diag}(\lambda_0, \lambda_1, \dots,
-\lambda_{2^n-1})
-\]
-if a circuit can be constructed to cyclically permute all the diagonal
-elements except $|0^n\rangle\langle 0^n|$ in the manner
-\[
-|001\rangle \leftrightarrow |010\rangle,\quad \dots
-\]
-Construct efficient circuits to perform this operation, i.e.\ circuits
-whose size is polynomial in $n$.
+Can you construct efficient circuits (which require only
+$O(\mathrm{poly}(n))$ gates) to cyclically permute all
+diagonal elements in a $2^n\times 2^n$ diagonal density matrix
+except the $|0^n\rangle\langle 0^n|$ term?
 \end{ncproblem}
 
 \begin{solutionbox}
 The required permutation is the cycle
 $(1\,2\,3\,\dots\,2^n-1)$ on all basis states except
-$|0^n\rangle$, i.e.\ the map $x \mapsto x+1 \bmod (2^n-1)$ on the
-nonzero states. Although not a linear (CNOT-only) permutation, this is
-an instance of reversible arithmetic, and reversible adders have
-polynomial size: an incrementer modulo $2^n-1$ can be built from a
-standard reversible ripple-carry adder (CNOT and Toffoli gates,
-$O(n^2)$ or $O(n)$ gates depending on the construction) in four steps:
-(1) reversibly add 1 to the $n$-bit register $x$ (increment circuit:
-a chain of $O(n)$ Toffoli/CNOT gates computing the carry chain);
-(2) compute, into an ancilla, whether the input was $x = 2^n-1$
-(a single $n$-input AND, $O(n)$ Toffolis);
-(3) conditioned on that flag, reversibly subtract $2^n-1$ (i.e.\ add
-1 again), so that $2^n - 1 \mapsto 1$;
-(4) compute the analogous flag for $x = 0$ and conditionally undo the
-increment, so $0 \mapsto 0$ (equivalently: apply the map
-$x \mapsto ((x - 1) \bmod (2^n-1)) + 1$ computed by a modular
-adder). Each step is a reversible circuit of $O(\mathrm{poly}(n))$
-gates, so the total size is polynomial in $n$. Applying this circuit
-$2^n-1$ times (once per experiment) cycles every diagonal deviation
-through the $|0^n\rangle$ slot: the full temporal labeling average
-synthesizes the effective pure state
-$\rho_{\Delta} \propto \mathrm{diag}(\lambda_0, 0, \dots, 0)$. The
-number of experiments remains exponential, but each circuit, and thus
+$|0^n\rangle$, i.e.\ the map
+\[
+x \mapsto
+\begin{cases}
+1 + \bigl((x-1) \bmod (2^n-1)\bigr) & x \neq 0,\\
+0 & x = 0,
+\end{cases}
+\]
+an increment modulo $2^n-1$ on the nonzero states. Although
+this is not a linear (CNOT-only) permutation, it is an
+instance of reversible arithmetic, and reversible adders have
+polynomial size. One explicit construction runs a reversible
+ripple-carry incrementer in four stages, each built from
+CNOT and Toffoli gates: (1) reversibly add 1 to the $n$-bit
+register (an $O(n)$-gate carry chain); (2) compute, into an
+ancilla, whether the result overflowed the range
+$1,\dots,2^n-1$, i.e.\ whether the input was $x = 0$ or
+$x = 2^n-1$; (3) conditioned on that flag, reversibly subtract
+$2^n-1$, so that $2^n-1 \mapsto 1$; (4) conditioned on the
+$x = 0$ part of the flag, undo the increment, so $0 \mapsto
+0$. Each stage has $O(n)$ gates, so the whole circuit has
+$O(\mathrm{poly}(n))$ size. Applying this circuit $2^n-1$
+times (once per experiment) cycles every diagonal deviation
+element through the $|0^n\rangle$ slot, so the temporal
+labeling average synthesizes the effective pure state
+$\rho_\Delta \propto
+\mathrm{diag}(\lambda_0,0,\dots,0)$: the number of
+experiments remains exponential, but each circuit, and thus
 each experiment, is efficient.
 \end{solutionbox}
 
