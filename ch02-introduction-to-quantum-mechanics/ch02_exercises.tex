@@ -1,0 +1,1896 @@
+% ============================================================
+% Quantum Computation and Quantum Information (Nielsen & Chuang)
+% Chapter 2: Introduction to Quantum Mechanics -- Exercises
+%
+% Structure per exercise:
+%   1. Exercise statement (verbatim from the book)
+%   2. "Deine Bearbeitung" placeholder box for the reader
+%   3. Sample solution / proof sketch
+% ============================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{tcolorbox}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+% ------------------------------------------------------------
+% Custom environments
+% ------------------------------------------------------------
+\newtcolorbox{problembox}{colback=gray!8,colframe=gray!50,title={}}
+\newtcolorbox{readerbox}{colback=yellow!10,colframe=orange!70,
+  title={Deine Bearbeitung}}
+\newtcolorbox{solutionbox}{colback=green!6,colframe=green!45!black,
+  title={Musterlösung / Beweisskizze}}
+
+\newenvironment{ncexercise}[1]{%
+  \begin{problembox}\textbf{#1}\itshape
+}{\end{problembox}}
+
+\newenvironment{ncproblem}[1]{%
+  \begin{problembox}\textbf{#1}\itshape
+}{\end{problembox}}
+
+\title{Quantum Computation and Quantum Information\\
+\large Nielsen \& Chuang -- Kapitel 2: Introduction to Quantum Mechanics\\
+Exercises with Workspace and Sample Solutions}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+\section{Exercises}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.1: (Linear dependence: example)}
+Show that $(1, -1), (1, 2)$ and $(2, 1)$ are linearly dependent.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Man benötigt Skalare $\alpha,\beta,\gamma$, nicht alle null, mit
+$\alpha(1,-1)+\beta(1,2)+\gamma(2,1)=0$. Das lineare System lautet
+$\alpha+\beta+2\gamma=0$ und $-\alpha+2\beta+\gamma=0$. Wähle
+$\gamma=3$: dann $\alpha+\beta=-6$ und $-\alpha+2\beta=-3$, also
+$\beta=1$, $\alpha=-7$. Probe:
+$-7\cdot(1,-1)+(1,2)+3\cdot(2,1)=(-7+1+6,\,7+2+3)=(0,0)$.
+Da eine nichttriviale Lösung existiert, sind die Vektoren linear abhängig.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.2: (Matrix representations: example)}
+Suppose $V$ is a vector space with basis vectors $|0\rangle$ and $|1\rangle$, and
+$A$ is a linear operator from $V$ to $V$ such that $A|0\rangle = |1\rangle$ and
+$A|1\rangle = |0\rangle$. Give a matrix representation for $A$, with respect to
+the input basis $|0\rangle, |1\rangle$, and the output basis $|0\rangle, |1\rangle$.
+Find input and output bases which give rise to a different matrix representation of $A$.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Bezuglich der Basis $\{|0\rangle,|1\rangle\}$: Spalten sind die Bilder der
+Basisvektoren, also $A \sim \begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$
+(das Pauli-$X$). Andere Darstellung: wahle input Basis $\{|0\rangle,|1\rangle\}$,
+output Basis $\{|1\rangle,|0\rangle\}$ (Vertauschung); dann lautet die Matrix
+$\begin{psmallmatrix}1&0\\0&1\end{psmallmatrix}=I$, denn $A|0\rangle=|1\rangle$
+ist der erste Output-Basisvektor. Da die Matrixdarstellung von den gewahlten
+Basen abhangt, zeigt dies eine davon verschiedene Darstellung.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.3: (Matrix representation for operator products)}
+Suppose $A$ is a linear operator from vector space $V$ to vector space $W$, and
+$B$ is a linear operator from vector space $W$ to vector space $X$. Let
+$|v_i\rangle, |w_j\rangle$, and $|x_k\rangle$ be bases for the vector spaces
+$V, W$, and $X$, respectively. Show that the matrix representation for the
+linear transformation $BA$ is the matrix product of the matrix representations
+for $B$ and $A$, with respect to the appropriate bases.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Sei $[A]_{ij}=\langle w_j|A|v_i\rangle$ und $[B]_{kj}=\langle x_k|B|w_j\rangle$.
+Dann gilt mit der Vollständigkeitsrelation $\sum_j |w_j\rangle\langle w_j|=I_W$:
+\[
+\langle x_k|BA|v_i\rangle
+= \sum_j \langle x_k|B|w_j\rangle\langle w_j|A|v_i\rangle
+= \sum_j [B]_{kj}[A]_{ji},
+\]
+also ist $[BA]=[B][A]$ das übliche Matrixprodukt.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.4: (Matrix representation for identity)}
+Show that the identity operator on a vector space $V$ has a matrix
+representation which is one along the diagonal and zero everywhere else, if the
+matrix representation is taken with respect to the same input and output bases.
+This matrix is known as the identity matrix.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Sei $|v_i\rangle$ die gemeinsame Input- und Output-Basis. Das Matrixelement ist
+$I_{ji}=\langle v_j|I|v_i\rangle=\langle v_j|v_i\rangle=\delta_{ji}$, also die
+Einsmatrix.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.5}
+Verify that $(\cdot,\cdot)$ just defined is an inner product on $\mathbf{C}^n$.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Zu prufen sind die Axiome für $(|v\rangle,|w\rangle)\equiv\sum_i v_i^*w_i$:
+(1) Linearität im zweiten Argument folgt direkt aus der Summenformel;
+(2) konjugierte Symmetrie: $(|v\rangle,|w\rangle)=(|w\rangle,|v\rangle)^*$, da
+$\sum v_i^* w_i = (\sum w_i^* v_i)^*$; (3) positive Definitheit:
+$(|v\rangle,|v\rangle)=\sum_i |v_i|^2\ge0$ mit Gleichheit nur für $v_i=0$ für alle $i$.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.6}
+Show that any inner product $(\cdot,\cdot)$ is conjugate-linear in the first argument,
+\[
+\left( \sum_i \lambda_i |w_i\rangle, |v\rangle \right)
+= \sum_i \lambda_i^* (|w_i\rangle, |v\rangle).
+\]
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Folgt aus Symmetrie und Linearität im zweiten Argument:
+\[
+\left(\sum_i \lambda_i |w_i\rangle,|v\rangle\right)
+= \left(|v\rangle,\sum_i\lambda_i|w_i\rangle\right)^*
+= \left(\sum_i \lambda_i^* (|w_i\rangle,|v\rangle)\right),
+\]
+denn die konjugierte Linearität im ersten Argument ist gerade das konjugierte
+Gegenstuck zur Linearität im zweiten.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.7}
+Verify that $|w\rangle \equiv (1, 1)$ and $|v\rangle \equiv (1, -1)$ are
+orthogonal. What are the normalized forms of these vectors?
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+$\langle w|v\rangle = 1\cdot1 + 1^*\cdot(-1) = 1-1=0$, also orthogonal.
+Normen: $\sqrt{1+1}=\sqrt2$ für beide; normalisiert: $(1,1)/\sqrt2$ und
+$(1,-1)/\sqrt2$.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.8}
+Prove that the Gram-Schmidt procedure produces an orthonormal basis for $V$.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Per Induktion über $k$: $|v_1\rangle$ ist Einheitsvektor. Der Schritt
+\[
+|v_{k+1}\rangle \propto |w_{k+1}\rangle - \sum_{i=1}^{k}\langle v_i|w_{k+1}\rangle|v_i\rangle
+\]
+subtrahiert genau die Projektionen auf die bisherigen $|v_i\rangle$, also ist
+$\langle v_i|v_{k+1}\rangle=\langle v_i|w_{k+1}\rangle-\langle v_i|w_{k+1}\rangle=0$
+für alle $i\le k$ (Induktionsvoraussetzung: $\langle v_i|v_j\rangle=\delta_{ij}$).
+Die Normierung macht $|v_{k+1}\rangle$ zum Einheitsvektor. Da jedes $|w_j\rangle$
+sich aus $|v_1\rangle,\dots,|v_j\rangle$ kombinieren lasst, spannen die $|v_i\rangle$
+$V$ auf.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.9: (Pauli operators and the outer product)}
+The Pauli matrices can be considered as operators with respect to an orthonormal
+basis $|0\rangle$, $|1\rangle$ for a two-dimensional Hilbert space. Express each
+of the Pauli operators in the outer product notation.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Ablesen aus den Spalten der Matrizen ($X|0\rangle=|1\rangle$ usw.):
+\[
+I=|0\rangle\langle0|+|1\rangle\langle1|,\quad
+X=|0\rangle\langle1|+|1\rangle\langle0|,\quad
+Y=-i|0\rangle\langle1|+i|1\rangle\langle0|,\quad
+Z=|0\rangle\langle0|-|1\rangle\langle1|.
+\]
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.10}
+Suppose $|v_i\rangle$ is an orthonormal basis for an inner product space $V$.
+What is the matrix representation for the operator $|v_j\rangle\langle v_k|$,
+with respect to the $|v_i\rangle$ basis?
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Das Matrixelement an Position $(m,n)$ ist
+$\langle v_m|v_j\rangle\langle v_k|v_n\rangle=\delta_{mj}\delta_{kn}$, also
+eine Matrix, die überall null ist bis auf eine 1 in Zeile $j$, Spalte $k$
+(Elementarmatrix $E_{jk}$).
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.11: (Eigendecomposition of the Pauli matrices)}
+Find the eigenvalues and eigenvectors of the Pauli matrices.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Alle Pauli-Matrizen sind hermitesch und unitar, also sind die Eigenwerte $\pm1$.
+\[
+X:\ \tfrac{|0\rangle\pm|1\rangle}{\sqrt2};\qquad
+Z:\ |0\rangle\ (+1),\ |1\rangle\ (-1);\qquad
+Y:\ \tfrac{|0\rangle\pm i|1\rangle}{\sqrt2}\ \text{zu}\ \pm1.
+\]
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.12}
+Prove that the matrix
+\[
+\left[ \begin{array}{cc} 1 & 0 \\ 1 & 1 \end{array} \right]
+\]
+is not diagonalizable.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Charakteristisches Polynom: $(1-\lambda)^2$, also Eigenwert $\lambda=1$ mit
+algebraischer Vielfachheit 2. Der Eigenraum zu $A-I=\begin{psmallmatrix}0&0\\1&0\end{psmallmatrix}$
+hat nur Dimension 1 (Lösung $x=0$, Eigenvektor $(0,1)$). Geometrische Vielfachheit (1)
+kleiner als algebraische (2), also nicht diagonalisierbar.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.13}
+If $|w\rangle$ and $|v\rangle$ are any two vectors, show that
+$(|w\rangle\langle v|)^{\dagger} = |v\rangle\langle w|$.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Uber das Matrixargument: $(|w\rangle\langle v|)_{ij}=w_i v_j^*$; Adjungieren
+heißt transponieren und konjugieren, also Eintrag $(i,j)$ des Adjungierten
+$= (w_j v_i^*)^* = w_j^* v_i = (|v\rangle\langle w|)_{ij}$. Alternativ per
+Definition über innere Produkte: $\langle\varphi|(|w\rangle\langle v|)^{\dagger}|\psi\rangle
+= \langle(|w\rangle\langle v|)\varphi|\psi\rangle^*$ und ausmultiplizieren.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.14: (Anti-linearity of the adjoint)}
+Show that the adjoint operation is anti-linear,
+\[
+\left(\sum_{i} a_{i} A_{i}\right)^{\dagger} = \sum_{i} a_{i}^{*} A_{i}^{\dagger}.
+\]
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Matrixargument: die Transposition ist linear, die Konjugation wirkt auf die
+Koeffizienten mit $a_i\mapsto a_i^*$; beides zusammen ergibt $(\sum_i a_iA_i)^\dagger
+=\left(\sum_i a_i A_i\right)^{*T}=\sum_i a_i^* A_i^{*T}=\sum_i a_i^*A_i^\dagger$.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.15}
+Show that $(A^{\dagger})^{\dagger} = A$.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Zweimal konjugieren und zweimal transponieren ist die Identitat:
+$((A^{*})^{T})^{*T}=A$. Operatorargument:
+$\langle\varphi|(A^\dagger)^\dagger|\psi\rangle
+=\langle A^\dagger\varphi|\psi\rangle=\overline{\langle\psi|A^\dagger\varphi\rangle}
+=\overline{\overline{\langle A\psi|\varphi\rangle}}=\langle\varphi|A|\psi\rangle$.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.16}
+Show that any projector $P$ satisfies the equation $P^{2} = P$.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Mit $P=\sum_{i=1}^{k}|i\rangle\langle i|$ und Orthonormalität:
+$P^2=\sum_{ij}|i\rangle\langle i|j\rangle\langle j|
+=\sum_{ij}\delta_{ij}|i\rangle\langle j|=P$.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.17}
+Show that a normal matrix is Hermitian if and only if it has real eigenvalues.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Eine normale Matrix hat Spektralzerlegung $A=\sum_i\lambda_i|i\rangle\langle i|$
+mit Orthonormalbasis $|i\rangle$. Dann: $A^\dagger=\sum_i\lambda_i^*|i\rangle\langle i|$,
+also $A=A^\dagger$ genau dann, wenn $\lambda_i=\lambda_i^*$ für alle $i$, d.\,h.
+alle Eigenwerte reell.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.18}
+Show that all eigenvalues of a unitary matrix have modulus 1, that is, can be
+written in the form $e^{i\theta}$ for some real $\theta$.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Sei $U|v\rangle=\lambda|v\rangle$ mit $\|v\|=1$. Unitaritat erhault Normen:
+$1=\langle v|v\rangle=\langle Uv|Uv\rangle=|\lambda|^2\langle v|v\rangle=|\lambda|^2$,
+also $|\lambda|=1$ und $\lambda=e^{i\theta}$.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.19: (Pauli matrices: Hermitian and unitary)}
+Show that the Pauli matrices are Hermitian and unitary.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Direkte Rechnung: $X=X^\dagger$, $Y=Y^\dagger$, $Z=Z^\dagger$ (Eintrage
+konjugieren und transponieren liefert die Matrix selbst, da die Diagonale reell
+und die Nebendiagonaleintrage konjugiert-symmetrisch sind). Wegen
+$X^2=Y^2=Z^2=I$ (nachrechnen) folgt mit Hermitizität
+$X^\dagger X=X^2=I$ usw., also Unitaritat. Ein Operator mit $A^\dagger=A$
+und $A^2=I$ ist automatisch unitar.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.20: (Basis changes)}
+Suppose $A'$ and $A''$ are matrix representations of an operator $A$ on a vector
+space $V$ with respect to two different orthonormal bases, $|v_i\rangle$ and
+$|w_i\rangle$. Then the elements of $A'$ and $A''$ are $A'_{ij} = \langle v_i|A|v_j\rangle$
+and $A''_{ij} = \langle w_i|A|w_j\rangle$. Characterize the relationship between
+$A'$ and $A''$.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Definiere die unitare Matrix $U$ durch $U_{ij}=\langle w_i|v_j\rangle$ (Basiswechsel).
+Dann gilt $A''=UA'U^\dagger$: die Matrixdarstellungen sind ahnlich via einer
+unitaren Ahnlichkeitstransformation. Beweis durch dreifaches Einsetzen der
+Vollständigkeitsrelation $I=\sum_k|v_k\rangle\langle v_k|$ in
+$\langle w_i|A|w_j\rangle$.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.21}
+Repeat the proof of the spectral decomposition in Box 2.2 for the case when $M$
+is Hermitian, simplifying the proof wherever possible.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Für hermitesche $M$ entfallt die Konjugation $M|\psi\rangle=\lambda|\psi\rangle
+\Leftrightarrow M^\dagger|\psi\rangle=\lambda^*|\psi\rangle$: Eigenwerte sind
+automatisch reell ($\lambda=\lambda^*$), und Eigenvektoren zu verschiedenen
+Eigenwerten sind orthogonal (Standardargument:
+$\lambda_1\langle\psi_2|\psi_1\rangle=\langle\psi_2|M|\psi_1\rangle
+=\lambda_2\langle\psi_2|\psi_1\rangle$ mit $\lambda_1\ne\lambda_2$).
+Der Beweis verlauft dann per Induktion über die Dimension: ein Eigenvektor
+existiert (Fundamentallemma), sein orthogonales Komplement ist invariant unter
+$M$, und die Einschrankung von $M$ ist wieder hermitesch.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.22}
+Prove that two eigenvectors of a Hermitian operator with different eigenvalues
+are necessarily orthogonal.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Sei $M|\psi_1\rangle=\lambda_1|\psi_1\rangle$, $M|\psi_2\rangle=\lambda_2|\psi_2\rangle$,
+$\lambda_1\ne\lambda_2$, $\lambda_i$ reell (hermitesch). Dann
+$\lambda_1\langle\psi_2|\psi_1\rangle=\langle\psi_2|M|\psi_1\rangle
+=\langle M\psi_2|\psi_1\rangle=\lambda_2\langle\psi_2|\psi_1\rangle$,
+also $(\lambda_1-\lambda_2)\langle\psi_2|\psi_1\rangle=0$ und damit
+$\langle\psi_2|\psi_1\rangle=0$.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.23}
+Show that the eigenvalues of a projector $P$ are all either 0 or 1.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Sei $P|\psi\rangle=\lambda|\psi\rangle$, $|\psi\rangle\ne0$. Dann
+$\lambda|\psi\rangle=P|\psi\rangle=P^2|\psi\rangle=\lambda^2|\psi\rangle$,
+also $\lambda^2=\lambda$, d.\,h.\ $\lambda\in\{0,1\}$. (Umgekehrt: jede Matrix
+mit Eigenwerten in $\{0,1\}$ und Diagonalisierbarkeit ist ein Projektor.)
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.24: (Hermiticity of positive operators)}
+Show that a positive operator is necessarily Hermitian. (Hint: Show that an
+arbitrary operator $A$ can be written $A = B + iC$ where $B$ and $C$ are Hermitian.)
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Zerlege $A=B+iC$ mit $B=\tfrac{A+A^\dagger}{2}$, $C=\tfrac{A-A^\dagger}{2i}$
+(beides hermitesch, nachrechnen). Positivität von $A$ heißt
+$\langle v|A|v\rangle\ge0$ reell für alle $|v\rangle$. Da $\langle v|A|v\rangle$
+reell ist, gilt $\langle v|A|v\rangle=\langle v|A|v\rangle^*=\langle v|A^\dagger|v\rangle$,
+also $\langle v|(A-A^\dagger)|v\rangle=0$ für alle $|v\rangle$, d.\,h.\
+$\langle v|2iC|v\rangle=0$ für alle $|v\rangle$. Mit $C$ hermitesch und
+Polarisationsidentitat folgt $C=0$, also $A=B$ hermitesch.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.25}
+Show that for any operator $A$, $A^{\dagger}A$ is positive.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+$\langle v|A^\dagger A|v\rangle=\langle Av|Av\rangle=\|Av\|^2\ge0$ für alle
+$|v\rangle$; Hermitizität gilt wegen $(A^\dagger A)^\dagger=A^\dagger A$. Also
+ist $A^\dagger A$ positiv (sogar positiv definit, wenn $A$ vollen Rang hat).
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.26}
+Let $|\psi\rangle = (|0\rangle + |1\rangle) / \sqrt{2}$. Write out
+$|\psi\rangle^{\otimes 2}$ and $|\psi\rangle^{\otimes 3}$ explicitly, both in
+terms of tensor products like $|0\rangle|1\rangle$, and using the Kronecker product.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+\[
+|\psi\rangle^{\otimes2}=\tfrac12\bigl(|00\rangle+|01\rangle+|10\rangle+|11\rangle\bigr),
+\quad
+|\psi\rangle^{\otimes3}=\tfrac{1}{2\sqrt2}\sum_{x\in\{0,1\}^3}|x\rangle.
+\]
+Als Spaltenvektoren: $\tfrac12(1,1,1,1)^T$ bzw.\ $\tfrac1{2\sqrt2}(1,\dots,1)^T$
+mit 8 Einsen (Kronecker-Produkt der Koordinatenvektoren).
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.27}
+Calculate the matrix representation of the tensor products of the Pauli operators
+(a) $X$ and $Z$; (b) $I$ and $X$; (c) $X$ and $I$. Is the tensor product commutative?
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+\[
+X\otimes Z=\begin{psmallmatrix}0&0&1&0\\0&0&0&-1\\1&0&0&0\\0&-1&0&0\end{psmallmatrix},\quad
+I\otimes X=\begin{psmallmatrix}0&1&0&0\\1&0&0&0\\0&0&0&1\\0&0&1&0\end{psmallmatrix},\quad
+X\otimes I=\begin{psmallmatrix}0&0&1&0\\0&0&0&1\\1&0&0&0\\0&1&0&0\end{psmallmatrix}.
+\]
+$X\otimes I\ne I\otimes X$ (bis auf Permutation der Basis), also ist das
+Tensorprodukt nicht kommutativ; $A\otimes B$ und $B\otimes A$ sind aber
+ahnlich (gleiche Eigenwerte).
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.28}
+Show that the transpose, complex conjugation, and adjoint operations distribute
+over the tensor product,
+\[
+(A \otimes B)^{*} = A^{*} \otimes B^{*};\qquad
+(A \otimes B)^{T} = A^{T} \otimes B^{T};\qquad
+(A \otimes B)^{\dagger} = A^{\dagger} \otimes B^{\dagger}.
+\]
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Blockmatrix-Darstellung: $(A\otimes B)_{(i,k),(j,l)}=A_{ij}B_{kl}$ mit
+Indexpaaren. Konjugation und Transposition wirken separat auf beide Indizes:
+$[(A\otimes B)^*]_{(i,k),(j,l)}=A_{ij}^*B_{kl}^*$ usw.; die Transposition
+vertauscht $(i,k)\leftrightarrow(j,l)$, was zwei separate Transpositionen
+$A^T\otimes B^T$ ergibt; das Adjungierte ist Kombination beider.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.29}
+Show that the tensor product of two unitary operators is unitary.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+$(A\otimes B)^\dagger(A\otimes B)=A^\dagger A\otimes B^\dagger B
+=I\otimes I=I$ mit Aufgabe 2.28 und $A^\dagger A=I$, $B^\dagger B=I$.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.30}
+Show that the tensor product of two Hermitian operators is Hermitian.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+$(A\otimes B)^\dagger=A^\dagger\otimes B^\dagger=A\otimes B$ nach Aufgabe 2.28,
+da $A,B$ hermitesch.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.31}
+Show that the tensor product of two positive operators is positive.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Seien $A,B$ positiv, also $A=\sum_i a_i|i\rangle\langle i|$,
+$B=\sum_j b_j|j\rangle\langle j|$ mit $a_i,b_j\ge0$ (Spektralzerlegung). Dann
+\[
+A\otimes B=\sum_{ij}a_ib_j\,|i\rangle\langle i|\otimes|j\rangle\langle j|
+=\sum_{ij}a_ib_j\,|ij\rangle\langle ij|
+\]
+mit nichtnegativen Koeffizienten $a_ib_j\ge0$, also positiv. (Spektralzerlegung
+des Tensorprodukts: Eigenwerte sind Produkte der Eigenwerte.)
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.32}
+Show that the tensor product of two projectors is a projector.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Seien $P,Q$ Projektoren ($P^2=P$, $Q^2=Q$). Dann
+$(P\otimes Q)^2=P^2\otimes Q^2=P\otimes Q$; Hermitizität nach Aufgabe 2.28/2.30.
+Also ist $P\otimes Q$ ein Projektor (auf den Tensorproduktraum der
+Projektionsraume).
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.33}
+The Hadamard operator on one qubit may be written as
+\[
+H = \frac{1}{\sqrt{2}}\left[(|0\rangle + |1\rangle)\langle 0| + (|0\rangle - |1\rangle)\langle 1|\right].
+\]
+Show explicitly that the Hadamard transform on $n$ qubits, $H^{\otimes n}$, may
+be written as
+\[
+H^{\otimes n} = \frac{1}{\sqrt{2^n}} \sum_{x,y} (-1)^{x \cdot y} |x\rangle\langle y|.
+\]
+Write out an explicit matrix representation for $H^{\otimes 2}$.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Induktion: für $n=1$ ist $H=\tfrac1{\sqrt2}(|0\rangle+|1\rangle)\langle0|
++\tfrac1{\sqrt2}(|0\rangle-|1\rangle)\langle1|
+=\tfrac1{\sqrt2}\sum_{x,y}(-1)^{xy}|x\rangle\langle y|$.
+Schritt: $H^{\otimes(n+1)}=H^{\otimes n}\otimes H$; das Matrixelement zwischen
+$|x x'\rangle$ und $|y y'\rangle$ (mit Bit $x'$ als erstes Qubit bzw.\ letztem)
+faktorisiert zu $(-1)^{x\cdot y}(-1)^{x'y'}=(-1)^{x\cdot y+x'y'}$, und das
+Skalarprodukt von $n+1$-Bit-Strings ist gerade $\tilde x\cdot\tilde y$
+mit $\tilde x=(x,x')$. Normanisierung $\tfrac1{\sqrt{2^{n+1}}}$. Explizit:
+\[
+H^{\otimes2}=\frac12\begin{psmallmatrix}1&1&1&1\\1&-1&1&-1\\1&1&-1&-1\\1&-1&-1&1\end{psmallmatrix}.
+\]
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.34}
+Find the square root and logarithm of the matrix
+\[
+\left[ \begin{array}{cc} 4 & 3 \\ 3 & 4 \end{array} \right].
+\]
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Eigenwerte $\lambda_\pm=7,1$ mit Eigenvektoren $(1,1)/\sqrt2$ und $(1,-1)/\sqrt2$.
+Funktionen wirken eigenwertweise: also
+$\sqrt{A}=U\,\mathrm{diag}(\sqrt7,1)\,U^\dagger$ mit
+$U=\tfrac1{\sqrt2}\begin{psmallmatrix}1&1\\1&-1\end{psmallmatrix}$, ausmultipliziert
+\[
+\sqrt{A}=\frac12\begin{psmallmatrix}\sqrt7+1&\sqrt7-1\\ \sqrt7-1&\sqrt7+1\end{psmallmatrix};
+\]
+$\log A=\tfrac12\begin{psmallmatrix}\log 7&\log 7\\\log 7&\log 7\end{psmallmatrix}
+-\ldots$ genauer $\log A=U\,\mathrm{diag}(\log7,0)\,U^\dagger
+=\tfrac{\log7}{2}\begin{psmallmatrix}1&1\\1&1\end{psmallmatrix}$.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.35: (Exponential of the Pauli matrices)}
+Let $\vec{v}$ be any real, three-dimensional unit vector and $\theta$ a real
+number. Prove that
+\[
+\exp(i\theta\vec{v} \cdot \vec{\sigma}) = \cos(\theta)I + i\sin(\theta)\vec{v} \cdot \vec{\sigma},
+\]
+where $\vec{v} \cdot \vec{\sigma} \equiv \sum_{i=1}^3 v_i \sigma_i$.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Es gilt $(\vec v\cdot\vec\sigma)^2=\|\vec v\|^2 I=I$ (mit Aufgabe 2.43:
+$\sigma_j\sigma_k=\delta_{jk}I+i\sum_l\epsilon_{jkl}\sigma_l$ und Summation;
+fur Einheitsvektor $\vec v$ heben sich die $\epsilon$-Terme weg). Die
+Taylor-Reihe spaltet daher in gerade und ungrade Potenzen:
+\[
+\exp(i\theta\,\vec v\cdot\vec\sigma)=\sum_k\tfrac{(i\theta)^k(\vec v\cdot\vec\sigma)^k}{k!}
+=\cos\theta\,I+i\sin\theta\,\vec v\cdot\vec\sigma.
+\]
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.36}
+Show that the Pauli matrices except for $I$ have trace zero.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+$\operatorname{tr}X=0+0=0$, $\operatorname{tr}Y=0+0=0$,
+$\operatorname{tr}Z=1+(-1)=0$; direkt aus den Diagonaleintragen
+$\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$,
+$\begin{psmallmatrix}0&-i\\i&0\end{psmallmatrix}$,
+$\begin{psmallmatrix}1&0\\0&-1\end{psmallmatrix}$.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.37: (Cyclic property of the trace)}
+If $A$ and $B$ are two linear operators show that
+\[
+\operatorname{tr}(AB) = \operatorname{tr}(BA).
+\]
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Matrixargument in einer Orthonormalbasis $|i\rangle$:
+\[
+\operatorname{tr}(AB)=\sum_i\langle i|AB|i\rangle
+=\sum_{ij}\langle i|A|j\rangle\langle j|B|i\rangle
+=\sum_{ij}\langle j|B|i\rangle\langle i|A|j\rangle
+=\operatorname{tr}(BA).
+\]
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.38: (Linearity of the trace)}
+If $A$ and $B$ are two linear operators, show that
+\[
+\operatorname{tr}(A + B) = \operatorname{tr}(A) + \operatorname{tr}(B)
+\]
+and if $z$ is an arbitrary complex number show that
+\[
+\operatorname{tr}(zA) = z\operatorname{tr}(A).
+\]
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Folgt sofort aus der Definition $\operatorname{tr}(A)\equiv\sum_iA_{ii}$:
+Diagonaleintrage addieren sich bzw.\ werden mit $z$ multipliziert:
+$\sum_i(A+B)_{ii}=\sum_iA_{ii}+\sum_iB_{ii}$ und
+$\sum_i(zA)_{ii}=z\sum_iA_{ii}$.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.39: (The Hilbert-Schmidt inner product on operators)}
+The set $L_V$ of linear operators on a Hilbert space $V$ is obviously a vector
+space. An important additional result is that the vector space $L_V$ can be
+given a natural inner product structure, turning it into a Hilbert space.
+\begin{enumerate}
+\item Show that the function $(\cdot, \cdot)$ on $L_V \times L_V$ defined by
+\[
+(A, B) \equiv \operatorname{tr}(A^{\dagger}B)
+\]
+is an inner product function. This inner product is known as the Hilbert-Schmidt
+or trace inner product.
+\item If $V$ has $d$ dimensions show that $L_V$ has dimension $d^2$.
+\end{enumerate}
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+(1) Axiome: Linearität im zweiten Argument folgt aus Spur-Linearität;
+Konjugiert-Symmetrie $(A,B)=(B,A)^*$ aus Spur-Zyklizität
+$\operatorname{tr}(A^\dagger B)=\operatorname{tr}((B^\dagger A)^*)=(\operatorname{tr}(B^\dagger A))^*$;
+Positive Definitheit $\operatorname{tr}(A^\dagger A)=\sum_{ij}|A_{ij}|^2\ge0$
+mit Gleichheit nur für $A=0$. (2) Die Matrizen $E_{ij}=|i\rangle\langle j|$
+bilden eine Basis von $L_V$: $d^2$ Stuck, linear unabhangig.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.40: (Commutation relations for the Pauli matrices)}
+Verify the commutation relations
+\[
+[X, Y] = 2iZ; \qquad [Y, Z] = 2iX; \qquad [Z, X] = 2iY.
+\]
+There is an elegant way of writing this using $\epsilon_{jkl}$, the antisymmetric
+tensor on three indices:
+\[
+[\sigma_j, \sigma_k] = 2i \sum_{l=1}^3 \epsilon_{jkl} \sigma_l.
+\]
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Direktes Ausmultiplizieren, z.\,B.\
+$XY=\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}\begin{psmallmatrix}0&-i\\i&0\end{psmallmatrix}
+=\begin{psmallmatrix}i&0\\0&-i\end{psmallmatrix}=iZ$ und
+$YX=-iZ$, also $[X,Y]=2iZ$; die anderen zyklisch identisch. Die
+$\epsilon$-Formel fasst die drei Falle zusammen.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.41: (Anti-commutation relations for the Pauli matrices)}
+Verify the anti-commutation relations
+\[
+\{\sigma_i, \sigma_j\} = 0
+\]
+where $i \neq j$ are both chosen from the set 1, 2, 3. Also verify that ($i = 0, 1, 2, 3$)
+\[
+\sigma_i^2 = I.
+\]
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Mit $\sigma_j\sigma_k=\delta_{jk}I+i\sum_l\epsilon_{jkl}\sigma_l$ (Aufgabe 2.43,
+hier als Rechenregel): Summe und Differenz von $\sigma_j\sigma_k$ und
+$\sigma_k\sigma_j$ geben $\{\sigma_j,\sigma_k\}=2\delta_{jk}I$ und
+$[\sigma_j,\sigma_k]=2i\sum_l\epsilon_{jkl}\sigma_l$; für $j\ne k$ verschwindet
+der Antikommutator, und $\sigma_i^2=I$ für alle $i$ (auch $I^2=I$) durch direktes
+Quadratieren der Matrizen.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.42}
+Verify that
+\[
+AB = \frac{[A, B] + \{A, B\}}{2}.
+\]
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+$[A,B]+\{A,B\}=(AB-BA)+(AB+BA)=2AB$; trivial durch Einsetzen der Definitionen.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.43}
+Show that for $j, k = 1, 2, 3$,
+\[
+\sigma_j \sigma_k = \delta_{jk} I + i \sum_{l=1}^3 \epsilon_{jkl} \sigma_l.
+\]
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Fallunterscheidung: für $j=k$ ist $\sigma_j^2=I$ und alle $\epsilon_{jjl}=0$;
+fur $j\ne k$ pruft man die drei Produkte ($XY=iZ$, $YZ=iX$, $ZX=iY$ und die
+umgekehrten mit Minuszeichen) nach; die Formel kodiert genau die Kommutations-
+und Antikommutationsrelationen der Aufgaben 2.40/2.41.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.44}
+Suppose $[A, B] = 0$, $\{A, B\} = 0$, and $A$ is invertible. Show that $B$ must be 0.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+$0=\{A,B\}=AB+BA=2AB$ (wegen $[A,B]=0$), also $AB=0$. Multiplikation mit
+$A^{-1}$ von links liefert $B=0$.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.45}
+Show that $[A, B]^{\dagger} = [B^{\dagger}, A^{\dagger}]$.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+$[A,B]^\dagger=(AB-BA)^\dagger=B^\dagger A^\dagger-A^\dagger B^\dagger
+=[B^\dagger,A^\dagger]$ mit den Rechenregeln
+$(XY)^\dagger=Y^\dagger X^\dagger$.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.46}
+Show that $[A, B] = -[B, A]$.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+$[A,B]=AB-BA=-(BA-AB)=-[B,A]$; direkt aus der Definition.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.47}
+Suppose $A$ and $B$ are Hermitian. Show that $i[A, B]$ is Hermitian.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+$(i[A,B])^\dagger=-i[A,B]^\dagger=-i[B^\dagger,A^\dagger]=-i[B,A]=i[A,B]$
+mit Aufgaben 2.45 und 2.46 und $A^\dagger=A$, $B^\dagger=B$.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.48}
+What is the polar decomposition of a positive matrix $P$? Of a unitary matrix
+$U$? Of a Hermitian matrix, $H$?
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Positive Matrix: $P=\sqrt{P}\,I$ ist bereits ihre eigene Polardekomposition
+(links wie rechts, positiver Anteil $P$, unitarer Anteil $I$). Unitar:
+$U=U\cdot I$, positiver Anteil $I$. Hermitesch: Spektralzerlegung
+$H=\sum_i E_i|i\rangle\langle i|$; der positive Anteil ist
+$|H|=\sum_i|E_i||i\rangle\langle i|$, und man schreibt $H=|H|S$ mit
+$S=\sum_{E_i\ge0}|i\rangle\langle i|-\sum_{E_i<0}|i\rangle\langle i|$
+(sign-hermitesche, unitare "Signatur"-Matrix).
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.49}
+Express the polar decomposition of a normal matrix in the outer product representation.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Sei $A=\sum_k\lambda_k|k\rangle\langle k|$ normal mit Eigenwerten
+$\lambda_k=|\lambda_k|e^{i\theta_k}$. Dann ist
+$J\equiv\sum_k|\lambda_k|\,|k\rangle\langle k|$ positiv und
+$K\equiv\sum_k e^{i\theta_k}|k\rangle\langle k|$ unitar, und
+\[
+A=JK=\sum_k\lambda_k|k\rangle\langle k|
+\]
+ist die (mit $J$ und $K$ kommutierende) Polardekomposition; für normale
+Matrizen fallen linke und rechte Zerlegung zusammen.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.50}
+Find the left and right polar decompositions of the matrix
+\[
+\left[ \begin{array}{cc} 1 & 0 \\ 1 & 1 \end{array} \right].
+\]
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+$A^\dagger A=\begin{psmallmatrix}2&1\\1&1\end{psmallmatrix}$ mit Eigenwerten
+$\lambda_\pm=\tfrac{3\pm\sqrt5}{2}$ und normierten Eigenvektoren
+$|v_\pm\rangle\propto(1,\lambda_\pm-2)$, also
+$J=\sqrt{A^\dagger A}=\sum_\pm\sqrt{\lambda_\pm}|v_\pm\rangle\langle v_\pm|$.
+Rechte Zerlegung: $A=JK$ mit $K=J^{-1}A$ unitar; linke: $A=K'J'$ mit
+$J'=\sqrt{AA^\dagger}=\begin{psmallmatrix}1&0\\0&\sqrt2\end{psmallmatrix}$
+(berechnen: $AA^\dagger=\begin{psmallmatrix}1&1\\1&2\end{psmallmatrix}$, dort
+nochmal Wurzeln ziehen) und $K'=AJ'^{-1}$. Die beiden unitaren Faktoren
+unterscheiden sich (nur für normale Matrizen fallen sie zusammen).
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.51}
+Verify that the Hadamard gate $H$ is unitary.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+$H^\dagger=H$ (symmetrisch, reell) und $H^2=I$ (nachrechnen), also
+$H^\dagger H=H^2=I$.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.52}
+Verify that $H^2 = I$.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+$\tfrac1{2}\begin{psmallmatrix}1&1\\1&-1\end{psmallmatrix}^2
+=\tfrac12\begin{psmallmatrix}2&0\\0&2\end{psmallmatrix}=I$; geometrisch:
+$H$ spiegelt die Bloch-Kugel an der Achse $(\hat x+\hat z)/\sqrt2$, doppelt
+angewandt die Identitat.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.53}
+What are the eigenvalues and eigenvectors of $H$?
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Wegen $H^2=I$ sind die Eigenwerte $\pm1$ (und $H$ ist nicht $\pm I$,
+also treten beide auf). Die Eigenvektoren sind die Zustande auf der
+Bloch-Kugel, deren Pol-Achse die Spiegelachse von $H$ ist:
+\[
+|u_+\rangle=\cos\tfrac{\pi}{8}|0\rangle+\sin\tfrac{\pi}{8}|1\rangle
+\quad(+1),\qquad
+|u_-\rangle=\sin\tfrac{\pi}{8}|0\rangle-\cos\tfrac{\pi}{8}|1\rangle
+\quad(-1).
+\]
+Nachrechnen: $H|u_+\rangle=|u_+\rangle$ und $H|u_-\rangle=-|u_-\rangle$
+(mit $\cos\tfrac\pi8=\tfrac{\sqrt{2+\sqrt2}}{2}$).
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.54}
+Suppose $A$ and $B$ are commuting Hermitian operators. Prove that
+$\exp(A)\exp(B) = \exp(A + B)$. (Hint: Use the results of Section 2.1.9.)
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Wegen $[A,B]=0$ sind alle gemischten Terme der Exponentialreihe kommutativ;
+man kann wie für Skalare die Cauchy-Produkt-Formel benutzen:
+\[
+\exp(A)\exp(B)=\sum_{m,n}\tfrac{A^m}{m!}\tfrac{B^n}{n!}
+=\sum_k\tfrac{(A+B)^k}{k!}=\exp(A+B),
+\]
+wobei im letzten Schritt das binomische Aufsummieren legitim ist, weil
+$A$ und $B$ kommutieren (Baker-Campbell-Hausdorff reduziert sich auf
+$e^Ae^B=e^{A+B}$).
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.55}
+Prove that $U(t_1, t_2)$ defined in Equation (2.91) is unitary.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+$U(t_1,t_2)=\exp[-iH(t_2-t_1)/\hbar]$ mit $H=H^\dagger$. Spektralzerlegung
+$H=\sum_EE|E\rangle\langle E|$ liefert
+\[
+U^\dagger U=\exp[iH(t_2-t_1)/\hbar]\exp[-iH(t_2-t_1)/\hbar]=I,
+\]
+denn die beiden Exponentialterme sind kommutierende Funktionen von $H$ und
+heben sich mit $e^{ix}e^{-ix}=1$ eigenwertweise auf.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.56}
+Use the spectral decomposition to show that $K \equiv -i \log(U)$ is Hermitian
+for any unitary $U$, and thus $U = \exp(iK)$ for some Hermitian $K$.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Unitare $U$ sind normal, also $U=\sum_k e^{i\theta_k}|k\rangle\langle k|$ mit
+reellen $\theta_k$ (Aufgabe 2.18). Definiere
+$K\equiv\sum_k\theta_k|k\rangle\langle k|$; das ist hermitesch (reelle
+Eigenwerte), und $\exp(iK)=\sum_ke^{i\theta_k}|k\rangle\langle k|=U$.
+Achtung Vorzeichen: mit $K=-i\log U$ gilt $e^{iK}=U$.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.57: (Cascaded measurements are single measurements)}
+Suppose $\{L_l\}$ and $\{M_m\}$ are two sets of measurement operators. Show that
+a measurement defined by the measurement operators $\{L_l\}$ followed by a
+measurement defined by the measurement operators $\{M_m\}$ is physically
+equivalent to a single measurement defined by measurement operators $\{N_{lm}\}$
+with the representation $N_{lm} \equiv M_m L_l$.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Statistik: $p(l,m)=\langle\psi|L_l^\dagger M_m^\dagger M_m L_l|\psi\rangle
+=\langle\psi|N_{lm}^\dagger N_{lm}|\psi\rangle$. Post-Messungszustand:
+\[
+\frac{M_m L_l|\psi\rangle}{\sqrt{\langle\psi|N_{lm}^\dagger N_{lm}|\psi\rangle}}
+=\frac{N_{lm}|\psi\rangle}{\sqrt{p(l,m)}}.
+\]
+Vollständigkeit:
+$\sum_{lm}N_{lm}^\dagger N_{lm}=\sum_l L_l^\dagger(\sum_m M_m^\dagger M_m)L_l
+=\sum_l L_l^\dagger L_l=I$. Also beschreibt $\{N_{lm}\}$ dieselbe Physik.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.58}
+Suppose we prepare a quantum system in an eigenstate $|\psi\rangle$ of some
+observable $M$, with corresponding eigenvalue $m$. What is the average observed
+value of $M$, and the standard deviation?
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+$\langle M\rangle=\langle\psi|M|\psi\rangle=m$;
+$\langle M^2\rangle=m^2$, also Varianz $\Delta(M)^2=\langle M^2\rangle-\langle M\rangle^2=0$
+und Standardabweichung $\Delta(M)=0$: ein Energieeigenzustand (stationarer
+Zustand) hat eine scharfe Messung ohne Schwankung.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.59}
+Suppose we have a qubit in the state $|0\rangle$, and we measure the observable
+$X$. What is the average value of $X$? What is the standard deviation of $X$?
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+$\langle X\rangle=\langle0|X|0\rangle=0$. $\langle X^2\rangle=\langle0|I|0\rangle=1$,
+also $\Delta(X)=\sqrt{1-0}=1$. Die Messung ergibt $\pm1$ jeweils mit
+Wahrscheinlichkeit $1/2$ (Mittel $0$, Schwankung $1$), konsistent mit
+Heisenberg-Unscharfe zwischen $Z$ (scharf) und $X$ (maximal unscharf).
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.60}
+Show that $\vec{v} \cdot \vec{\sigma}$ has eigenvalues $\pm 1$, and that the
+projectors onto the corresponding eigenspaces are given by
+$P_{\pm} = (I \pm \vec{v} \cdot \vec{\sigma})/2$.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+$(\vec v\cdot\vec\sigma)^2=I$ (Aufgabe 2.35 mit $\theta=0$ bzw.\ 2.43), also
+Eigenwerte $\pm1$. Für $P_\pm=(I\pm\vec v\cdot\vec\sigma)/2$ pruft man
+$P_\pm^2=P_\pm$ (wegen $(\vec v\cdot\vec\sigma)^2=I$), $P_+P_-=0$,
+$P_++P_-=I$; $P_\pm$ sind also Orthogonalprojektoren mit
+$(\vec v\cdot\vec\sigma)P_\pm=\pm P_\pm$, d.\,h.\ Projektoren auf die
+Eigenraume zu $\pm1$.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.61}
+Calculate the probability of obtaining the result $+1$ for a measurement of
+$\vec{v} \cdot \vec{\sigma}$, given that the state prior to measurement is
+$|0\rangle$. What is the state of the system after the measurement if $+1$ is
+obtained?
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+$p(+1)=\langle0|P_+|0\rangle=\tfrac12(1+\langle0|\vec v\cdot\vec\sigma|0\rangle)
+=\tfrac12(1+v_z)$ mit $\vec v=(v_x,v_y,v_z)$ Einheitsvektor. Der
+Post-Messungszustand ist der normierte Zustand im Bild von $P_+$:
+\[
+|\psi_+\rangle=\frac{P_+|0\rangle}{\sqrt{p(+)}}\propto (I+\vec v\cdot\vec\sigma)|0\rangle,
+\]
+explizit $\propto (1+v_z)|0\rangle+(v_x+iv_y)|1\rangle$ (der +1-Eigenzustand
+von $\vec v\cdot\vec\sigma$ in Richtung $\vec v$ auf der Bloch-Kugel).
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.62}
+Show that any measurement where the measurement operators and the POVM elements
+coincide is a projective measurement.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Sei $M_m=E_m=M_m^\dagger M_m$ für alle $m$. Dann ist jedes $M_m$ positiv
+hermitesch. Für Projektivmessung ist zu zeigen: $M_mM_{m'}=\delta_{mm'}M_m$.
+Aus $M_m^2=M_m^\dagger M_m=E_m=M_m$ folgt $M_m^2=M_m$ (Projektor). Fur
+$m\ne m'$: $0\preceq M_mM_{m'}M_m$? Argumentation: Sei $|\psi\rangle$ Eigenvektor
+von $M_m$; Standardargument: $M_mM_{m'}=0$, denn ware $M_mM_{m'}\ne0$, so gabe
+es $|\psi\rangle$ mit $M_mM_{m'}|\psi\rangle\ne0$, und $M_{m'}$ als Projektor
+auf einen zum Bild von $M_m$ nicht-orthogonalen Raum widersprache der
+Orthogonalzerlegung der $E_m$: $\sum_mE_m=I$ mit positiven $E_m$ und
+$E_mE_{m'}=0$ für $m\ne m'$ folgt aus gleichzeitig $M_m^\dagger M_m+M_{m'}^\dagger M_{m'}\preceq I$.
+Kurz: hermitesche, idempotente, paarweise orthogonale, sich zu $I$
+summierende Operatoren sind Orthogonalprojektoren, also Projektivmessung.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.63}
+Suppose a measurement is described by measurement operators $M_{m}$. Show that
+there exist unitary operators $U_m$ such that $M_m = U_m\sqrt{E_m}$, where $E_m$
+is the POVM associated to the measurement.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Mit Polardekomposition $M_m=U_m J_m$ ( $J_m=\sqrt{M_m^\dagger M_m}=\sqrt{E_m}$,
+unitarer Anteil $U_m$; auf dem Kern von $E_m$ setze $U_m$ beliebig unitar fort,
+etwa als Identitat, da dort $\sqrt{E_m}=0$ und der Wert von $U_m$ keine Rolle
+spielt). Es ist $M_m=U_m\sqrt{E_m}$ mit unitarem $U_m$ (auf dem Trager von $E_m$
+durch die Polardekomposition eindeutig, darüber hinaus fortsetzbar).
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.64}
+Suppose Bob is given a quantum state chosen from a set $|\psi_1\rangle, \ldots,
+|\psi_m\rangle$ of linearly independent states. Construct a POVM
+$\{E_1, E_2, \ldots, E_{m+1}\}$ such that if outcome $E_i$ occurs,
+$1 \le i \le m$, then Bob knows with certainty that he was given the state
+$|\psi_i\rangle$. (The POVM must be such that
+$\langle\psi_i|E_i|\psi_i\rangle > 0$ for each $i$.)
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Konstruktion: sei $\{\varphi_i\rangle\}$ das zu $\{|\psi_i\rangle\}$ duale
+System (reziproke Basis), $\langle\varphi_i|\psi_j\rangle=\delta_{ij}$. Definiere
+$E_i=c|\varphi_i\rangle\langle\varphi_i|$ mit
+$0<c<1$ so klein, dass $E_{m+1}=I-\sum_iE_i$ positiv bleibt (moglich, da die
+Summe ein endlicher Operator mit beschranktem großten Eigenwert ist; wahle
+z.\,B.\ $c<1/\lambda_{\max}(\sum_i|\varphi_i\rangle\langle\varphi_i|)$).
+Dann gilt $\langle\psi_j|E_i|\psi_j\rangle=c\,\delta_{ij}|\langle\varphi_i|\psi_i\rangle|^2>0$
+fur $i=j$ und $=0$ für $i\ne j$: Ergebnis $E_i$ identifiziert $|\psi_i\rangle$
+fehlerfrei; $E_{m+1}$ tritt häufig auf und liefert keine Information.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.65}
+Express the states $(|0\rangle + |1\rangle)/\sqrt{2}$ and
+$(|0\rangle - |1\rangle)/\sqrt{2}$ in a basis in which they are not the same up
+to a relative phase shift.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+In der Basis $\{|0\rangle,|1\rangle\}$ unterscheiden sich die Zustande durch
+relative Phase ($+1$ vs.\ $-1$). In der $\{|\pm\rangle\}$-Basis
+($|+\rangle=\tfrac{|0\rangle+|1\rangle}{\sqrt2}$, $|-\rangle=\tfrac{|0\rangle-|1\rangle}{\sqrt2}$)
+sind die beiden Zustande $|+\rangle=1\cdot|+\rangle+0\cdot|-\rangle$ und
+$|-\rangle=0\cdot|+\rangle+1\cdot|-\rangle$: die Koeffizientenvektoren
+$(1,0)$ und $(0,1)$ sind nicht durch eine globale Phase miteinander verbunden,
+sondern echte verschiedene Basiszustande.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.66}
+Show that the average value of the observable $X_1 Z_2$ for a two qubit system
+measured in the state $(|00\rangle + |11\rangle) / \sqrt{2}$ is zero.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+$X$ wirkt auf das erste, $Z$ auf das zweite Qubit:
+$XZ|00\rangle=|1\rangle\cdot(+1)|0\rangle$? Explizit:
+$X_1Z_2|00\rangle=|10\rangle$, $X_1Z_2|11\rangle=-|01\rangle$, also
+\[
+\langle\psi|X_1Z_2|\psi\rangle=\tfrac12(\langle00|+\langle11|)(|10\rangle-|01\rangle)=0,
+\]
+da die beteiligten Basiszustande orthogonal sind.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.67}
+Suppose $V$ is a Hilbert space with a subspace $W$. Suppose $U: W \to V$ is a
+linear operator which preserves inner products, that is, for any $|w_1\rangle$
+and $|w_2\rangle$ in $W$,
+\[
+\langle w_1|U^{\dagger}U|w_2\rangle = \langle w_1|w_2\rangle.
+\]
+Prove that there exists a unitary operator $U': V \to V$ which extends $U$. That
+is, $U'|w\rangle = U|w\rangle$ for all $|w\rangle$ in $W$, but $U'$ is defined on
+the entire space $V$.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Wahle eine Orthonormalbasis $\{|w_1\rangle,\dots,|w_k\rangle\}$ von $W$ und
+erganze sie zu einer Orthonormalbasis von $V$. Die Bilder $U|w_i\rangle$ sind
+orthonormal (Innereprodukt-Treue), erganze sie zu einer Orthonormalbasis
+$\{|u_1\rangle,\dots\rangle$ von $V$ (Gram-Schmidt). Definiere $U'$ auf $V$
+durch $U'|u_j\rangle=U|w_j\rangle$ für $j\le k$ und $U'|u_j\rangle=|u_j\rangle$
+(bzw.\ beliebige unitare Vorschrift) für $j>k$. Eine Abbildung, die eine
+Orthonormalbasis auf eine Orthonormalbasis abbildet, ist unitar; auf $W$ stimmt
+sie mit $U$ überein.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.68}
+Prove that $|\psi\rangle \neq |a\rangle|b\rangle$ for all single qubit states
+$|a\rangle$ and $|b\rangle$, where
+$|\psi\rangle = (|00\rangle + |11\rangle)/\sqrt{2}$.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Angenommen $|a\rangle=a_0|0\rangle+a_1|1\rangle$,
+$|b\rangle=b_0|0\rangle+b_1|1\rangle$. Koeffizientenvergleich in
+$|a\rangle|b\rangle=a_0b_0|00\rangle+a_0b_1|01\rangle+a_1b_0|10\rangle+a_1b_1|11\rangle$:
+$a_0b_1=0$ und $a_1b_0=0$, aber $a_0b_0=a_1b_1=\tfrac1{\sqrt2}\ne0$. Aus
+$a_0b_0\ne0$ folgt $a_0\ne0\wedge b_0\ne0$, also $b_1=0$ (aus $a_0b_1=0$) und
+$a_1=0$, also $a_1b_1=0$ im Widerspruch zu $a_1b_1\ne0$. Der Zustand ist
+verschrakt.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.69}
+Verify that the Bell basis forms an orthonormal basis for the two qubit state
+space.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Die vier Bell-Zustande
+$|\beta_{00}\rangle=\tfrac{|00\rangle+|11\rangle}{\sqrt2}$,
+$|\beta_{01}\rangle=\tfrac{|01\rangle+|10\rangle}{\sqrt2}$,
+$|\beta_{10}\rangle=\tfrac{|00\rangle-|11\rangle}{\sqrt2}$,
+$|\beta_{11}\rangle=\tfrac{|01\rangle-|10\rangle}{\sqrt2}$
+sind Einheitsvektoren (Norm 1); Innere Produkte verschwinden paarweise: z.\,B.\
+$\langle\beta_{00}|\beta_{01}\rangle=\tfrac12(\langle00|+\langle11|)(|01\rangle+|10\rangle)=0$
+da orthogonale Basiszustande; $\langle\beta_{00}|\beta_{10}\rangle=\tfrac12(1-1)=0$.
+Vier orthonormale Vektoren im vierdimensionalen Raum spannen auf: Basis.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.70}
+Suppose $E$ is any positive operator acting on Alice's qubit. Show that
+$\langle\psi|E \otimes I|\psi\rangle$ takes the same value when $|\psi\rangle$ is
+any of the four Bell states. Suppose some malevolent third party ('Eve')
+intercepts Alice's qubit on the way to Bob in the superdense coding protocol.
+Can Eve infer anything about which of the four possible bit strings 00, 01,
+10, 11 Alice is trying to send? If so, how, or if not, why not?
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Der reduzierte Dichteoperator jedes Qubits ist für alle vier Bell-Zustande
+$\rho=I/2$ (Verschrankung; Berechnung über partial trace). Für jeden Bell-Zustand
+gilt daher
+$\langle\psi|E\otimes I|\psi\rangle=\operatorname{tr}(E\,\rho_A)=\tfrac12\operatorname{tr}(E)$,
+unabhangig davon, welcher Bell-Zustand vorliegt: Eves Messergebnisse am
+abgefangenen Qubit hangen nicht von Alices Kodierung ab; aus einem einzelnen
+Qubit lassen sich keine 2 Bit ziehen (Holevo, Kapitel 12). Eve erhalt keinerlei
+Information über die Bits.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.71: (Criterion to decide if a state is mixed or pure)}
+Let $\rho$ be a density operator. Show that $\operatorname{tr}(\rho^2) \leq 1$,
+with equality if and only if $\rho$ is a pure state.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Spektralzerlegung $\rho=\sum_ip_i|i\rangle\langle i|$, $p_i\ge0$,
+$\sum_ip_i=1$. Dann $\rho^2=\sum_ip_i^2|i\rangle\langle i|$ und
+$\operatorname{tr}(\rho^2)=\sum_ip_i^2$. Wegen Konvexitat gilt
+$\sum_ip_i^2\le(\sum_ip_i)^2=1$ mit Gleichheit genau dann, wenn ein einziges
+$p_i=1$ und alle anderen 0 sind, d.\,h.\ $\rho=|i\rangle\langle i|$ rein.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.72: (Bloch sphere for mixed states)}
+The Bloch sphere picture for pure states of a single qubit was introduced in
+Section 1.2. This description has an important generalization to mixed states
+as follows.
+\begin{enumerate}
+\item Show that an arbitrary density matrix for a mixed state qubit may be
+written as
+\[
+\rho = \frac{I + \vec{r} \cdot \vec{\sigma}}{2},
+\]
+where $\vec{r}$ is a real three-dimensional vector such that $\|\vec{r}\| \leq 1$.
+This vector is known as the Bloch vector for the state $\rho$.
+\item What is the Bloch vector representation for the state $\rho = I/2$?
+\item Show that a state $\rho$ is pure if and only if $\|\vec{r}\| = 1$.
+\item Show that for pure states the description of the Bloch vector we have
+given coincides with that in Section 1.2.
+\end{enumerate}
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+(1) Der Raum der $2\times2$-hermiteschen Matrizen hat Dimension 4 mit Basis
+$\{I,\sigma_x,\sigma_y,\sigma_z\}$; aus $\rho=\alpha I+\vec r\cdot\vec\sigma$
+folgen aus $\operatorname{tr}\rho=1$ und Hermitizität $\alpha=\tfrac12$,
+$\vec r\in\mathbb R^3$, und aus $\rho\ge0$ folgen die Eigenwerte
+$\tfrac{1\pm\|\vec r\|}{2}\ge0$, also $\|\vec r\|\le1$. (2) $\rho=I/2$
+entspricht $\vec r=0$ (Mittelpunkt). (3) Rein genau dann, wenn
+$\operatorname{tr}\rho^2=1$ (Aufgabe 2.71); hier
+$\operatorname{tr}\rho^2=\tfrac{1+\|\vec r\|^2}{2}$, also $\|\vec r\|=1$
+(Oberflache). (4) Für reinen Zustand $\vec n=(\sin\theta\cos\varphi,\dots)$
+gilt $\rho=|\psi\rangle\langle\psi|$ mit
+$|\psi\rangle=\cos\tfrac\theta2|0\rangle+e^{i\varphi}\sin\tfrac\theta2|1\rangle$
+-- genau die Bloch-Kugel-Parametrisierung aus Abschnitt 1.2.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.73}
+Let $\rho$ be a density operator. A minimal ensemble for $\rho$ is an ensemble
+$\{p_i, |\psi_i\rangle\}$ containing a number of elements equal to the rank of
+$\rho$. Let $|\psi\rangle$ be any state in the support of $\rho$. Show that
+there is a minimal ensemble for $\rho$ that contains $|\psi\rangle$, and
+moreover that in any such ensemble $|\psi\rangle$ must appear with probability
+\[
+p_i = \frac{1}{\langle \psi_i | \rho^{-1} | \psi_i \rangle},
+\]
+where $\rho^{-1}$ is defined to be the inverse of $\rho$, when $\rho$ is
+considered as an operator acting only on the support of $\rho$.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Sei $|\psi\rangle=\sum_jc_j|j\rangle$ in der Eigenbasis von
+$\rho=\sum_jp_j|j\rangle\langle j|$ (Trager, $p_j>0$). Erganze $|\psi\rangle$
+zu einer Basis des Tragers und definiere
+$|\psi_i\rangle=\sqrt{p_i}U|i\rangle$-Konstruktion via Satz 2.6 (unitare
+Freiheit): vom orthonormalen System ausgehend konstruiert man ein minimales
+Ensemble, das $|\psi\rangle$ enthalt. Die Wahrscheinlichkeit ergibt sich aus
+$\rho^{-1}|\psi\rangle=\sum_j c_jp_j^{-1}|j\rangle$ und
+$\langle\psi|\rho^{-1}|\psi\rangle=\sum_j|c_j|^2/p_j$; fordert man
+$p_\psi|\psi\rangle\langle\psi|\preceq\rho$ (notwendig und hinreichend dafur,
+dass $\rho-p_\psi|\psi\rangle\langle\psi|$ positiv ist und der Rest als
+Ensemble der Dimension $\operatorname{rank}(\rho)-1$ zerlegt werden kann), so
+liefert die Randbedingung gerade $p_\psi=1/\langle\psi|\rho^{-1}|\psi\rangle$.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.74}
+Suppose a composite of systems $A$ and $B$ is in the state $|a\rangle|b\rangle$,
+where $|a\rangle$ is a pure state of system $A$, and $|b\rangle$ is a pure state
+of system $B$. Show that the reduced density operator of system $A$ alone is a
+pure state.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+$\rho^{AB}=|a\rangle\langle a|\otimes|b\rangle\langle b|$, also
+\[
+\rho^A=\operatorname{tr}_B(\rho^{AB})
+=|a\rangle\langle a|\cdot\operatorname{tr}(|b\rangle\langle b|)
+=|a\rangle\langle a|,
+\]
+ein reiner Zustand ($\operatorname{tr}(\rho^2)=1$).
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.75}
+For each of the four Bell states, find the reduced density operator for each
+qubit.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Für alle vier Bell-Zustande gilt für jedes der beiden Qubits
+$\rho_A=\rho_B=I/2$: die Spur über das jeweils andere Qubit lasst z.\,B.\ fur
+$|\beta_{00}\rangle=\tfrac{|00\rangle+|11\rangle}{\sqrt2}$ die Terme
+$\tfrac12|0\rangle\langle0|\operatorname{tr}(|0\rangle\langle0|)
++\tfrac12|1\rangle\langle1|\operatorname{tr}(|1\rangle\langle1|)=\tfrac{I}{2}$
+ubrig; für die anderen Bell-Zustande identisch (die Vorzeichen kreuzen sich
+weg). Maximale Verschränkung means: beide Reduktionen maximal gemischt.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.76}
+Extend the proof of the Schmidt decomposition to the case where $A$ and $B$
+may have state spaces of different dimensionality.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Der Beweis (Satz 2.7) verwendet die Spektralzerlegung von $\rho^A$:
+$|i^A\rangle$ mit Eigenwerten $\lambda_i^2>0$; die Anzahl der positiven
+Eigenwerte ist hochstens $\min(d_A,d_B)$. Definiere
+$|i^B\rangle\equiv\lambda_i^{-1}\langle i^A|\psi\rangle$ (als Vektor in $B$);
+man pruft $\langle i^B|j^B\rangle=\delta_{ij}$ und
+$|\psi\rangle=\sum_i\lambda_i|i^A\rangle|i^B\rangle$. Da $\rho^B$ dieselben
+nichtverschwindenden Eigenwerte $\lambda_i^2$ besitzt, terminiert die Summe
+bei $\operatorname{rank}(\rho^A)\le\min(d_A,d_B)$; verschiedene Dimensionen
+storen nicht.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.77}
+Suppose $ABC$ is a three component quantum system. Show by example that there
+are states of $ABC$ which cannot be written in the form
+$\sum_i\lambda_i|i_A\rangle|i_B\rangle|i_C\rangle$, where $\lambda_i$ are real
+numbers and $|i_A\rangle, |i_B\rangle, |i_C\rangle$ are orthonormal bases for
+the respective systems.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Gegenbeispiel: der GHZ-artige Zustand
+$|W\rangle=\tfrac{|100\rangle+|010\rangle+|001\rangle}{\sqrt3}$. Ware er in
+dieser Form schreibbar, so hatte der Koeffiziententensor Rang-1-Struktur:
+$T_{abc}=\sum_i\lambda_i a_i b_i c_i$. Der Tensor von $|W\rangle$ hat aber
+darüber hinaus die Eigenschaft, dass alle Diagonaleintrage $T_{aaa}$? Kurzer:
+Prufe die Rang-Bedingung -- für $\sum_i\lambda_i|i_A\rangle|i_B\rangle|i_C\rangle$
+mit orthonormalen Familien sind alle "Schnitte" (slices) Vielfache voneinander;
+beim $|W\rangle$ sind die drei Slices entlang der dritten Koordinate linear
+unabhangig nicht-passend, widerspruch nach Streichen zweier Summanden. Klassisches
+Argument: die $|W\rangle$-Koeffizienten erfullen $T_{abc}=0$ auf der Diagonale
+$T_{000}$ und alle $T$ mit zwei gleichen Indizes bis auf $T_{100},T_{010},T_{001}$;
+ordnet man die Ungleichungen an, bleibt ein Widerspruch zur Struktur
+$\lambda_ia_ib_ic_i$.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.78}
+Prove that a state $|\psi\rangle$ of a composite system $AB$ is a product state
+if and only if it has Schmidt number 1. Prove that $|\psi\rangle$ is a product
+state if and only if $\rho^A$ (and thus $\rho^B$) are pure states.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Schmidt-Zerlegung $|\psi\rangle=\sum_i\lambda_i|i_A\rangle|i_B\rangle$.
+Schmidt-Zahl 1 heißt $|\psi\rangle=\lambda_1|1_A\rangle|1_B\rangle$ mit
+$\lambda_1=1$: Produktzustand. Umgekehrt hat ein Produktzustand offensichtlich
+Schmidt-Zahl 1. Ferner: $\rho^A=\sum_i\lambda_i^2|i_A\rangle\langle i_A|$ ist
+genau dann rein, wenn genau ein $\lambda_i=1$ ist, d.\,h.\ Schmidt-Zahl 1,
+d.\,h.\ Produktzustand. Wegen $\rho^B=\sum_i\lambda_i^2|i_B\rangle\langle i_B|$
+gilt dasselbe für $B$.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.79}
+Consider a composite system consisting of two qubits. Find the Schmidt
+decompositions of the states
+\[
+\frac{|00\rangle + |11\rangle}{\sqrt{2}}; \qquad
+\frac{|00\rangle + |01\rangle + |10\rangle + |11\rangle}{2}; \quad\text{ and }\quad
+\frac{|00\rangle + |01\rangle + |10\rangle}{\sqrt{3}}.
+\]
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Erster: bereits in Schmidt-Form, Koeffizienten $1/\sqrt2,1/\sqrt2$
+(Schmidt-Zahl 2). Zweiter:
+$\tfrac{1}{2}(|0\rangle+|1\rangle)\otimes(|0\rangle+|1\rangle)
+=|+\rangle|+\rangle$: Produktzustand, Schmidt-Zahl 1 (ein Koeffizient 1).
+Dritter: $\rho^A=\tfrac13\begin{psmallmatrix}2&1\\1&1\end{psmallmatrix}$ mit
+Eigenwerten $\tfrac{3\pm\sqrt5}{6}$, also Schmidt-Koeffizienten
+$\lambda_\pm=\sqrt{\tfrac{3\pm\sqrt5}{6}}$; die Schmidt-Basen sind die
+Eigenbasen von $\rho^A$ und $\rho^B$ (gleiche Eigenwerte, Eigenvektoren
+$(1,\tfrac{1}{2}(1\mp\sqrt5))$-artig normiert).
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.80}
+Suppose $|\psi\rangle$ and $|\varphi\rangle$ are two pure states of a composite
+quantum system with components $A$ and $B$, with identical Schmidt coefficients.
+Show that there are unitary transformations $U$ on system $A$ and $V$ on system
+$B$ such that $|\psi\rangle = (U \otimes V)|\varphi\rangle$.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Schmidt-Zerlegungen
+$|\psi\rangle=\sum_i\lambda_i|i^A_\psi\rangle|i^B_\psi\rangle$ und
+$|\varphi\rangle=\sum_i\lambda_i|i^A_\varphi\rangle|i^B_\varphi\rangle$
+mit identischen $\lambda_i$. Wahle unitare $U$ mit
+$U|i^A_\varphi\rangle=|i^A_\psi\rangle$ und $V$ mit
+$V|i^B_\varphi\rangle=|i^B_\psi\rangle$ (existieren, da beide jeweils
+Orthonormalfamilien gleicher Kardinalitat aufeinander abbilden; Erganzung zu
+vollen unitaren Operatoren). Dann
+$(U\otimes V)|\varphi\rangle=\sum_i\lambda_i|i^A_\psi\rangle|i^B_\psi\rangle=|\psi\rangle$.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.81: (Freedom in purifications)}
+Let $|AR_{1}\rangle$ and $|AR_{2}\rangle$ be two purifications of a state
+$\rho^{A}$ to a composite system $AR$. Prove that there exists a unitary
+transformation $U_{R}$ acting on system $R$ such that
+$|AR_{1}\rangle = (I_{A} \otimes U_{R})|AR_{2}\rangle$.
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Sei $\rho^A=\sum_ip_i|i^A\rangle\langle i^A|$ die Spektralzerlegung. Beide
+Purifikationen haben dieselben Schmidt-Koeffizienten
+$\sqrt{p_i}$ (die Eigenwerte von $\rho^A$). Schmidt-Zerlegungen:
+$|AR_k\rangle=\sum_i\sqrt{p_i}|i^A\rangle|\mu^k_i\rangle$ mit Orthonormalsystemen
+$\{|\mu^k_i\rangle\}$ in $R$ (Basen der Schmidt-Unterraume). Wahle unitares
+$U_R$ mit $U_R|\mu^2_i\rangle=|\mu^1_i\rangle$ (fortsetzbar), dann gilt
+$(I\otimes U_R)|AR_2\rangle=|AR_1\rangle$. (Für entartete $p_i$ wahle innerhalb
+der Entartungsraume passende Basen.)
+\end{solutionbox}
+
+% ============================================================
+\begin{ncexercise}{Exercise 2.82}
+Suppose $\{p_{i}, |\psi_{i}\rangle\}$ is an ensemble of states generating a
+density matrix $\rho = \sum_{i} p_{i} |\psi_{i}\rangle \langle \psi_{i}|$ for a
+quantum system $A$. Introduce a system $R$ with orthonormal basis $|i\rangle$.
+\begin{enumerate}
+\item Show that $\sum_{i} \sqrt{p_{i}} |\psi_{i}\rangle |i\rangle$ is a
+purification of $\rho$.
+\item Suppose we measure $R$ in the basis $|i\rangle$, obtaining outcome $i$.
+With what probability do we obtain the result $i$, and what is the
+corresponding state of system $A$?
+\item Let $|AR\rangle$ be any purification of $\rho$ to the system $AR$. Show
+that there exists an orthonormal basis $|i\rangle$ in which $R$ can be measured
+such that the corresponding post-measurement state for system $A$ is
+$|\psi_{i}\rangle$ with probability $p_{i}$.
+\end{enumerate}
+\end{ncexercise}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+(1) $\operatorname{tr}_R(|AR\rangle\langle AR|)
+=\sum_{ij}\sqrt{p_ip_j}|\psi_i\rangle\langle\psi_j|\langle j|i\rangle
+=\sum_ip_i|\psi_i\rangle\langle\psi_i|=\rho$. (2) Projektion
+$P_i=I\otimes|i\rangle\langle i|$:
+$p(i)=\langle AR|P_i|AR\rangle=p_i$ (da $\|\psi_i\|=1$), Post-Zustand von $A$
+gerade $|\psi_i\rangle$. (3) Sei $|AR\rangle=\sum_i\sqrt{p_i}|\varphi^A_i\rangle|\mu_i\rangle$
+eine Schmidt-artige Darstellung; nach Aufgabe 2.81 gibt es unitares $U_R$ mit
+$|AR'\rangle=(I\otimes U_R^\dagger)|AR\rangle=\sum_i\sqrt{p_i}|\varphi^A_i\rangle|i\rangle$
+für eine passende Basis; die $|\varphi^A_i\rangle$ mit $\sqrt{p_i}$ sind die
+Ensemblevektoren $\sqrt{p_i}|\psi_i\rangle$ nach Satz 2.6 (unitare Freiheit),
+und Messung von $R$ in dieser Basis $\{|i\rangle\}$ prapariert $|\psi_i\rangle$
+mit Wahrscheinlichkeit $p_i$.
+\end{solutionbox}
+
+\newpage
+\section{Chapter Problems}
+
+% ============================================================
+\begin{ncproblem}{Problem 2.1: (Functions of the Pauli matrices)}
+Let $f(\cdot)$ be any function from complex numbers to complex numbers. Let
+$\vec{n}$ be a normalized vector in three dimensions, and let $\theta$ be real.
+Show that
+\[
+f (\theta \vec{n} \cdot \vec{\sigma})
+= \frac{f(\theta) + f(-\theta)}{2} I
++ \frac{f(\theta) - f(-\theta)}{2} \vec{n} \cdot \vec{\sigma}.
+\]
+\end{ncproblem}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Da $(\vec n\cdot\vec\sigma)^2=I$, hat $A\equiv\theta\vec n\cdot\vec\sigma$ nur
+die zwei Eigenwerte $\pm\theta$ (mit Vielfachheiten). Jede Funktion
+$f(A)=\sum_kc_kA^k$ (Potenzreihe; allgemeine Funktionen über
+Funktionalanalysis via Spektralzerlegung) hangt nur von $f(\pm\theta)$ ab:
+Auf dem +$\theta$-Eigenraum wirkt $f(A)=f(\theta)I$, auf dem
+$-$\,$\theta$-Eigenraum $f(-\theta)I$. Die Projektoren darauf sind
+$P_\pm=(I\pm\vec n\cdot\vec\sigma)/2$ (Aufgabe 2.60), also
+\[
+f(A)=f(\theta)P_++f(-\theta)P_-
+=\tfrac{f(\theta)+f(-\theta)}{2}I
++\tfrac{f(\theta)-f(-\theta)}{2}\vec n\cdot\vec\sigma.
+\]
+\end{solutionbox}
+
+% ============================================================
+\begin{ncproblem}{Problem 2.2: (Properties of the Schmidt number)}
+Suppose $|\psi\rangle$ is a pure state of a composite system with components
+$A$ and $B$.
+\begin{enumerate}
+\item Prove that the Schmidt number of $|\psi\rangle$ is equal to the rank of
+the reduced density matrix $\rho_A \equiv \text{tr}_B(|\psi\rangle\langle\psi|)$.
+\item Suppose $|\psi\rangle = \sum_j |\alpha_j\rangle|\beta_j\rangle$ is a
+representation for $|\psi\rangle$, where $|\alpha_j\rangle$ and $|\beta_j\rangle$
+are (un-normalized) states for systems $A$ and $B$, respectively. Prove that
+the number of terms in such a decomposition is greater than or equal to the
+Schmidt number of $|\psi\rangle$, $\mathrm{Sch}(\psi)$.
+\item Suppose $|\psi\rangle = \alpha|\varphi\rangle + \beta|\gamma\rangle$.
+Prove that
+\[
+\mathrm{Sch}(\psi) \geq |\mathrm{Sch}(\varphi) - \mathrm{Sch}(\gamma)|.
+\]
+\end{enumerate}
+\end{ncproblem}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+(1) $\rho^A=\sum_i\lambda_i^2|i_A\rangle\langle i_A|$ aus der Schmidt-Zerlegung;
+die Anzahl positiver $\lambda_i^2$ ist beides: Rang von $\rho^A$ und
+Schmidt-Zahl. (2) Jede Darstellung
+$|\psi\rangle=\sum_{j=1}^N|\alpha_j\rangle|\beta_j\rangle$ induziert
+$\rho^A=\sum_{j=1}^N|\alpha_j\rangle\langle\alpha_j|$; der Rang einer Summe von
+$N$ Rang-1-Operatoren ist hochstens $N$, also
+$\mathrm{Sch}(\psi)=\operatorname{rank}\rho^A\le N$. (3) Die Summanden
+$\alpha|\varphi\rangle$ und $\beta|\gamma\rangle$ leben in
+$A$-Unterraumen der Dimensionen $\mathrm{Sch}(\varphi)$ bzw.\
+$\mathrm{Sch}(\gamma)$; $|\psi\rangle$ lebt in deren Summenraum, dessen
+Dimension hochstens $\mathrm{Sch}(\varphi)+\mathrm{Sch}(\gamma)$ ist, woraus
+auch $\mathrm{Sch}(\psi)\le\mathrm{Sch}(\varphi)+\mathrm{Sch}(\gamma)$ folgt.
+Für die Differenz: $\alpha|\varphi\rangle=|\psi\rangle-\beta|\gamma\rangle$
+liegt im Summenraum von $|\psi\rangle$- und $|\gamma\rangle$-Tragern, also
+$\mathrm{Sch}(\varphi)\le\mathrm{Sch}(\psi)+\mathrm{Sch}(\gamma)$; symmetrisch
+$\mathrm{Sch}(\gamma)\le\mathrm{Sch}(\psi)+\mathrm{Sch}(\varphi)$; zusammen
+$|\mathrm{Sch}(\varphi)-\mathrm{Sch}(\gamma)|\le\mathrm{Sch}(\psi)$.
+\end{solutionbox}
+
+% ============================================================
+\begin{ncproblem}{Problem 2.3: (Tsirelson's inequality)}
+Suppose
+$Q = \vec{q} \cdot \vec{\sigma}, R = \vec{r} \cdot \vec{\sigma},
+S = \vec{s} \cdot \vec{\sigma}, T = \vec{t} \cdot \vec{\sigma}$,
+where $\vec{q}, \vec{r}, \vec{s}$ and $\vec{t}$ are real unit vectors in three
+dimensions. Show that
+\[
+(Q \otimes S + R \otimes S + R \otimes T - Q \otimes T)^2
+= 4I + [Q, R] \otimes [S, T].
+\]
+Use this result to prove that
+\[
+\langle Q \otimes S \rangle + \langle R \otimes S \rangle
++ \langle R \otimes T \rangle - \langle Q \otimes T \rangle
+\leq 2\sqrt{2},
+\]
+so the violation of the Bell inequality found in Equation (2.230) is the
+maximum possible in quantum mechanics.
+\end{ncproblem}
+
+\begin{readerbox}
+% HIER ARBEITEN
+\end{readerbox}
+
+\begin{solutionbox}
+Teil 1: Ausmultiplizieren. Sei $\beta\equiv QS+RS+RT-QT$ (kurz geschrieben).
+Quadrieren und $Q^2=R^2=S^2=T^2=I$ benutzen; die Terme ordnen sich zu
+\[
+\beta^2=4I+[Q,R]\otimes[S,T],
+\]
+denn die Term-paare wie $(Q\otimes S)(R\otimes T)=QR\otimes ST$ und
+$(R\otimes T)(Q\otimes S)=RQ\otimes TS$ kombinieren sich zu Kommutatoren, und die
+gemischten Terme mit gleichen Observablen heben sich weg (nachrechnen unter
+Verwendung von $[Q,R]=2i(\vec q\times\vec r)\cdot\vec\sigma$). Teil 2:
+Sei $|\psi\rangle$ ein beliebiger Zwei-Qubit-Zustand. Dann
+\[
+\langle\beta\rangle^2\le\langle\beta^2\rangle
+=4+\langle[Q,R]\otimes[S,T]\rangle
+\le4+|[Q,R]|\,|[S,T]|
+\le4+2\cdot2=8,
+\]
+denn $\|[Q,R]\|=\|[Q,R]|\le2$ (Kommutator zweier unitarer hermitescher
+Operatoren mit $Q^2=R^2=I$: $[Q,R]$ antikommutiert-artig beschrankt;
+$|[Q,R]|\le2$ aus $\|[Q,R]\|\le\|QR\|+\|RQ\|=2$), ebenso für $[S,T]$, und
+$\langle[Q,R]\otimes[S,T]\rangle\le\|[Q,R]\|\,\|[S,T]\|\le4$ (Abschatzung
+des Erwartungswerts durch die Operatornorm). Also
+$|\langle\beta\rangle|\le2\sqrt2$, d.\,h.\ die CHSH-Verletzung ist maximal
+$2\sqrt2$ (Tsirelson-Schranke), erreicht z.\,B.\ von den Messrichtungen in
+Gleichung (2.230).
+\end{solutionbox}
+
+\end{document}
