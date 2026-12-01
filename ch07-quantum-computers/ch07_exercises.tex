@@ -2433,33 +2433,59 @@ Exercise 7.52).
 \bigskip
 
 % ============================================================
-\begin{ncexercise}{Exercise 7.50: (Oracles from Ising coupling)}
-The circuit of Figure 7.22 realizes the oracle $O_{x_0}$ for
-$x_0 = 3$ (a controlled phase on the state corresponding to binary
-$11$) using single qubit rotations and one Ising evolution. Give the
-circuits for $x_0 = 0, 1, 2$.
+% ============================================================
+\begin{ncexercise}{Exercise 7.50}
+Find quantum circuits using just single qubit rotations and
+$e^{-iH/2\hbar J}$ to implement the oracle $O$ for
+$x_0 = 0,1,2$.
 \end{ncexercise}
 
 \begin{solutionbox}
-The oracle $O_{x_0}$ applies a $-1$ phase to $|x_0\rangle$ and leaves
-the other computational states alone (up to global phase), i.e.
-$O_{x_0} = \mathrm{diag}(-1,1,1,1)$-type for $x_0 = 0$, etc. The key
-observation is that the bit flip $X_1X_2$ conjugates these into each
-other: if $X$-type operations (realizable as $R_x$/$R_y$ pulses,
-Exercise 7.31) map the basis state $|x_0\rangle \to |3\rangle$, then
+Recall from the text that for $x_0 = 3$ the oracle is the
+diagonal matrix $O = \mathrm{diag}(1,1,1,-1)$ of (7.170),
+realized up to an irrelevant overall phase as
+$O = R_{y1}\bar R_{x1}\bar R_{y1}R_{y2}\bar R_{x2}\bar
+R_{y2}\,\tau$, where $\tau = e^{-iH/2\hbar J} =
+e^{-i\pi Z_1Z_2/4}$ is one free evolution period of duration
+$1/2J$, and $R$ ($\bar R$) denotes a $\pi/2$ rotation about the
+subscripted axis in the positive (negative) sense. The oracle
+for a general $x_0$ flips the sign of the single basis state
+$|x_0\rangle$ and leaves the other three basis states alone.
+
+The key observation is that a bit flip conjugates these oracles
+into each other. Write $x$ in binary as $|x\rangle =
+|q_1q_2\rangle$ (the state of spins 1 and 2, in that order), so
+$|3\rangle = |11\rangle$. If $F$ is a product of $X$ operators
+on exactly those spins whose bits differ between $x_0$ and
+$3$, then $F|x_0\rangle = |11\rangle$, and since $F$ is
+hermitian and maps the other three basis states among
+themselves (never onto $|11\rangle$),
 \[
-O_{x_0} = (X^{(1)}X^{(2)})^{\dagger}\,O_3\,(X^{(1)}X^{(2)})
-\quad\text{where } |x_0\rangle \xrightarrow{X_1X_2} |11\rangle.
+O_{x_0} \;=\; F\,O\,F .
 \]
-Concretely: $x_0 = 0$: conjugate $O_3$ by $X_1X_2$ (flipping both bits
-maps $00 \leftrightarrow 11$), giving
-$O_0 = (X_1X_2)O_3(X_1X_2)$. $x_0 = 1$ ($|01\rangle$): flip the second
-bit: $O_1 = X_2O_3X_2$. $x_0 = 2$ ($|10\rangle$): flip the first:
-$O_2 = X_1O_3X_1$. Each $X_k$ is a $\pi$ pulse (e.g.\
-$R_x(\pi/2)$, i.e.\ $-iX_k$), so each oracle is the Figure 7.22
-circuit with four additional $\pi$ pulses, two on each flipped qubit,
-before and after; the pulses adjacent to the rest of the algorithm can
-be merged with neighboring rotations.
+Concretely, $x_0 = 0 = |00\rangle$ differs from $|11\rangle$ in
+both bits, so $F = X_1X_2$ and
+$O_0 = X_1X_2\,O\,X_1X_2 = \mathrm{diag}(-1,1,1,1)$;
+$x_0 = 1 = |01\rangle$ differs in the first bit, so $F = X_1$
+and $O_1 = X_1\,O\,X_1 = \mathrm{diag}(1,-1,1,1)$; and
+$x_0 = 2 = |10\rangle$ differs in the second bit, so $F = X_2$
+and $O_2 = X_2\,O\,X_2 = \mathrm{diag}(1,1,-1,1)$. Each of
+these diagonal forms is verified directly: conjugating
+$\mathrm{diag}(1,1,1,-1)$ by the corresponding bit flips moves
+the $-1$ to the position of $|x_0\rangle$ and leaves the other
+diagonal entries untouched.
+
+Each $X_k$ is realized from the allowed primitives as a
+$\pi$ pulse, up to an irrelevant overall phase:
+$R_{xk}(\pi/2)R_{xk}(\pi/2) = R_{xk}(\pi) = -iX_k$. So the
+circuit for $x_0$ is the $x_0 = 3$ circuit of the text with a
+$\pi$ pulse on spin 1 (for $x_0 = 0,1$) and on spin 2 (for
+$x_0 = 0,2$) applied before it, and the same $\pi$ pulses
+applied again after it. The total gate count is the text
+circuit plus at most four additional $\pi$ pulses; in a full
+algorithm the trailing $\pi$ pulses can be merged with the
+leading single qubit rotations of whatever operation follows,
+and the leading ones similarly with what precedes.
 \end{solutionbox}
 
 \bigskip
