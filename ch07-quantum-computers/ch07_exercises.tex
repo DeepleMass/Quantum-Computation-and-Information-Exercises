@@ -2275,32 +2275,75 @@ interchanged.
 \bigskip
 
 % ============================================================
-\begin{ncexercise}{Exercise 7.48: (Bell state production)}
-Verify that the circuit of Figure 7.20 (single qubit rotations and one
-Ising evolution $\tau$ applied to an effective pure state) produces the
-Bell state $(|00\rangle - |11\rangle)/\sqrt2$.
+% ============================================================
+\begin{ncexercise}{Exercise 7.48}
+Verify that the circuit shown in the bottom left of Figure 7.19
+(in which $R_x$ pulses are applied to both spins, followed by a
+free evolution period $e^{-iH/2\hbar J}$ of duration $1/2J$,
+followed by an $R_y$ pulse on the second spin, with a
+$|00\rangle$ effective pure state as input) creates the Bell
+state $(|00\rangle - |11\rangle)/\sqrt2$ as advertised.
 \end{ncexercise}
 
 \begin{solutionbox}
-Model the effective pure input as $|00\rangle$ (the deviation density
-matrix, after logical labeling, behaves exactly as this pure state in
-the signal). The circuit applies a Hadamard-equivalent
-($R_y(\pi/2)$, Exercise 7.31) to spin 1, giving
-$(|00\rangle + |10\rangle)/\sqrt2$ up to phase; the Ising evolution
-$\tau = e^{-i\pi Z_1Z_2/4}$ acts diagonally as
-$\mathrm{diag}(e^{-i\pi/4}, e^{i\pi/4}, e^{i\pi/4}, e^{-i\pi/4})$,
-and the surrounding single qubit $R_z$-type phase corrections (the
-factors $e^{-iZ_k\pi/4}$ of Exercise 7.41) convert this into the
-controlled phase pattern $\mathrm{diag}(1,1,1,-1)$ applied to
-$(|00\rangle + |10\rangle)/\sqrt2$, giving
-$(|00\rangle - |10\rangle)/\sqrt2$ up to phases. A final rotation on
-spin 2 (or relabeling of the readout basis, i.e.\ the $R_y$ pulses of
-the figure) maps $|10\rangle \to |11\rangle$-type relabeling, producing
+As in Exercise 7.47, the evolution box is
+$\tau = e^{-i\pi Z_1Z_2/4}$ (one free evolution period of
+duration $1/2J$ under the corrected rotating frame Hamiltonian
+of (7.169), $H = (2\pi\hbar J/4)Z_1Z_2$), the $R_x$ pulses are
+$R_x(\pi/2)$, and the final pulse on the second spin is
+$\bar R_y = R_y(-\pi/2)$. The circuit is
 \[
-\frac{|00\rangle - |11\rangle}{\sqrt2}
+U = \bigl(I\otimes R_y(-\tfrac{\pi}{2})\bigr)\,
+\tau\,
+\bigl(R_x(\tfrac{\pi}{2})\otimes R_x(\tfrac{\pi}{2})\bigr),
 \]
-up to a global phase, as claimed. Tracking the phases pulse by pulse
-confirms the relative sign.
+and the effective pure input behaves, in the observed deviation
+signal, exactly as the pure state $|00\rangle$.
+
+Track $|00\rangle$ through the circuit. The two $R_x(\pi/2)$
+pulses give
+\[
+|00\rangle \mapsto
+\frac{|0\rangle-i|1\rangle}{\sqrt2}\otimes
+\frac{|0\rangle-i|1\rangle}{\sqrt2}
+= \frac{|00\rangle - i|01\rangle - i|10\rangle - |11\rangle}{2}.
+\]
+The evolution $\tau$ multiplies each basis state by
+$e^{-i\pi z_1z_2/4}$, i.e.\ $e^{-i\pi/4}$ on $|00\rangle$ and
+$|11\rangle$, and $e^{+i\pi/4}$ on $|01\rangle$ and
+$|10\rangle$:
+\[
+\mapsto
+\frac{e^{-i\pi/4}|00\rangle
+- ie^{i\pi/4}|01\rangle
+- ie^{i\pi/4}|10\rangle
+- e^{-i\pi/4}|11\rangle}{2}.
+\]
+The final $R_y(-\pi/2)$ on the second spin maps
+$|0\rangle\mapsto(|0\rangle-|1\rangle)/\sqrt2$ and
+$|1\rangle\mapsto(|0\rangle+|1\rangle)/\sqrt2$. Collecting the
+coefficients, and using $-ie^{i\pi/4} = e^{-i\pi/4}$: the
+$|00\rangle$ coefficient is
+$(e^{-i\pi/4} + e^{-i\pi/4})/2\sqrt2 = e^{-i\pi/4}/\sqrt2$; the
+$|01\rangle$ coefficient is
+$(-e^{-i\pi/4} + e^{-i\pi/4})/2\sqrt2 = 0$; the $|10\rangle$
+coefficient is $(e^{-i\pi/4} - e^{-i\pi/4})/2\sqrt2 = 0$; and
+the $|11\rangle$ coefficient is
+$(-e^{-i\pi/4} - e^{-i\pi/4})/2\sqrt2 = -e^{-i\pi/4}/\sqrt2$.
+Hence
+\[
+U|00\rangle =
+e^{-i\pi/4}\,\frac{|00\rangle - |11\rangle}{\sqrt2},
+\]
+which is the advertised Bell state
+$(|00\rangle-|11\rangle)/\sqrt2$, up to the irrelevant global
+phase $e^{-i\pi/4}$. This matches the measured output deviation
+density matrix shown at the bottom right of Figure 7.19, which
+displays equal populations on $|00\rangle$ and $|11\rangle$ and
+none on $|01\rangle$ and $|10\rangle$. (Reading all pulse signs
+inverted, $\bar R_x$ followed by $\tau$ followed by
+$R_y(\pi/2)$, gives the same state with the global phase
+$e^{-i\pi/4}$ replaced by its conjugate.)
 \end{solutionbox}
 
 \bigskip
