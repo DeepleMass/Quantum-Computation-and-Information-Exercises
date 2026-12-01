@@ -1226,39 +1226,61 @@ $R_z$ rotations.
 % ============================================================
 \begin{ncexercise}{Exercise 7.33: (Magnetic resonance)}
 Show that (7.128) simplifies to become (7.129), i.e.\ that with
-$|\varphi(t)\rangle = e^{i\omega tZ/2}|\chi(t)\rangle$ the Schr\"odinger
-equation $i\partial_t|\chi(t)\rangle = H|\chi(t)\rangle$ becomes
+$|\varphi(t)\rangle = e^{i\omega tZ/2}|\chi(t)\rangle$ the
+Schr\"odinger equation $i\partial_t|\chi(t)\rangle = H|\chi(t)\rangle$
+becomes
 \[
 i\partial_t|\varphi(t)\rangle =
 \left[e^{i\omega Zt/2}He^{-i\omega Zt/2} - \frac{\omega}{2}Z\right]
 |\varphi(t)\rangle.
+\tag{7.129}
 \]
 What laboratory frame Hamiltonian gives rise to the rotating frame
 Hamiltonian (7.135), $H = g_1(t)X + g_2(t)Y$?
 \end{ncexercise}
 
 \begin{solutionbox}
-Substituting $|\chi\rangle = e^{-i\omega Zt/2}|\varphi\rangle$ into (7.128)
-and multiplying through by $e^{i\omega Zt/2}$:
+Substituting $|\chi\rangle = e^{-i\omega Zt/2}|\varphi\rangle$ into
+(7.128) and multiplying through by $e^{i\omega Zt/2}$ from the left
+gives (7.129): differentiating the prefactor,
 \[
-i\partial_t|\varphi\rangle = \left(e^{i\omega Zt/2}He^{-i\omega Zt/2}
-- \frac\omega2 Z\right)|\varphi\rangle,
+i\partial_t\left(e^{-i\omega Zt/2}|\varphi\rangle\right)
+= e^{-i\omega Zt/2}\left(-\frac{\omega}{2}Z|\varphi\rangle +
+i\partial_t|\varphi\rangle\right),
 \]
-where the second term comes from differentiating the prefactor
-($i\partial_t e^{-i\omega Zt/2} = \frac{\omega}{2}Ze^{-i\omega Zt/2}$).
-For the laboratory frame Hamiltonian: a static field $B_0\hat z$ plus a
-rotating transverse RF field gives
+and inserting $i\partial_t|\chi\rangle = H|\chi\rangle$ then yields
+$i\partial_t|\varphi\rangle = \left[e^{i\omega Zt/2}He^{-i\omega Zt/2}
+- \frac{\omega}{2}Z\right]|\varphi\rangle$, as claimed.
+
+For the second question, take a static $B_0$ field plus a transverse
+RF field rotating at frequency $\omega$, i.e.\ the laboratory frame
+Hamiltonian
 \[
-H_{\mathrm{lab}} = \frac{\omega_0}{2}Z + g_1(t)\bigl(X\cos\omega t +
-Y\sin\omega t\bigr),
+H_{\mathrm{lab}} = \frac{\omega_0}{2}Z + g_1(t)\left(X\cos\omega t +
+Y\sin\omega t\right) + g_2(t)\left(Y\cos\omega t -
+X\sin\omega t\right).
 \]
-(up to phase conventions; a linearly polarized RF field contributes both
-rotating components, one of which is dropped by the rotating wave
-approximation). Then
-$e^{i\omega Zt/2}X e^{-i\omega Zt/2} = X\cos\omega t - Y\sin\omega t$
-(Equation (7.130)), so in the rotating frame the transverse term becomes
-time-independent, $g_1 X + g_2 Y$ with appropriately phased controls, and
-on resonance ($\omega = \omega_0$) the $Z$ terms cancel: (7.135).
+Using (7.130), $e^{i\omega Zt/2}Xe^{-i\omega Zt/2} = X\cos\omega t -
+Y\sin\omega t$ and $e^{i\omega Zt/2}Ye^{-i\omega Zt/2} =
+Y\cos\omega t + X\sin\omega t$, the conjugated transverse terms are
+\[
+e^{i\omega Zt/2}\left(X\cos\omega t + Y\sin\omega t\right)
+e^{-i\omega Zt/2} = X,
+\qquad
+e^{i\omega Zt/2}\left(Y\cos\omega t - X\sin\omega t\right)
+e^{-i\omega Zt/2} = Y,
+\]
+exactly time independent, so in the rotating frame
+\[
+H' = e^{i\omega Zt/2}H_{\mathrm{lab}}e^{-i\omega Zt/2} -
+\frac{\omega}{2}Z
+= \frac{\omega_0-\omega}{2}Z + g_1(t)X + g_2(t)Y,
+\]
+which reduces to (7.135) on resonance, $\omega = \omega_0$. A single
+quadrature RF field, $g[X\cos\omega t + Y\sin\omega t]$, is the usual
+experimental situation (a linearly polarized RF coil contains this
+rotating component plus its counter-rotating partner, which is dropped
+by the rotating wave approximation as described in the text).
 \end{solutionbox}
 
 \bigskip
