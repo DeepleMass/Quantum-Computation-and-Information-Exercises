@@ -801,37 +801,60 @@ nonlinear (fourth-order in the field amplitudes) effect.
 
 % ============================================================
 \begin{ncexercise}{Exercise 7.22}
-Associated with the cross phase modulation of the cavity QED Kerr effect
-is also a certain amount of loss, given by the probability that a photon
-is absorbed by the atom. Compute this probability,
-$1 - |\langle 110|U|110\rangle|$, where $U = \exp(iHt)$ for $H$ as in
-(7.82); compare with $1 - |\langle 100|U|100\rangle|$ as a function of
-$\delta$, $g_a$, $g_b$, and $t$.
+Associated with the cross phase modulation is also a certain amount of
+loss, which is given by the probability that a photon is absorbed by
+the atom. Compute this probability, $1 - \langle 110|U|110\rangle$,
+where $U = \exp(-iHt)$ for $H$ as in (7.82); compare with
+$1 - \langle 100|U|100\rangle$ as a function of $\delta$, $g_a$,
+$g_b$, and $t$.
 \end{ncexercise}
 
 \begin{solutionbox}
-From the amplitude of Exercise 7.21,
+The matrix element $\langle 110|U|110\rangle$ is complex (its
+imaginary part is the phase shift of Exercise 7.21), so the loss
+probability is properly the complement of the \emph{return}
+probability, $1 - |\langle 110|U|110\rangle|^{2}$; this is also what
+(7.79) computes for the single photon case, and we read the book's
+expression in this sense. Whether $U = e^{iHt}$ or $e^{-iHt}$ is
+immaterial here, since the Hamiltonian blocks are real and symmetric,
+so the two conventions give complex conjugate (equimodular) matrix
+elements.
+
+From Exercise 7.21, on the $\{|110\rangle, |s\rangle\}$ block,
 \[
-1 - |\langle 110|U|110\rangle|
-= 1 - \sqrt{\cos^2\Omega't + \frac{\delta^2}{\Omega'^2}
-\sin^2\Omega't}
-= \frac{g_a^2 + g_b^2}{\Omega'^2}\sin^2\Omega't,
+|\langle 110|U|110\rangle|^{2}
+= \cos^{2}\Omega't + \frac{\delta^{2}}{\Omega'^{2}}\sin^{2}\Omega't
+= 1 - \frac{g^{2}}{\Omega'^{2}}\sin^{2}\Omega't,
+\qquad
+g^{2} = g_a^{2}+g_b^{2},\ \Omega' = \sqrt{\delta^{2}+g^{2}},
 \]
-since $\cos^2 + (\delta^2/\Omega'^2)\sin^2 =
-1 - (1 - \delta^2/\Omega'^2)\sin^2 = 1 -
-\frac{g_a^2+g_b^2}{\Omega'^2}\sin^2\Omega't$. Similarly, for a single
-photon in mode $a$,
+so the two-photon loss probability is
 \[
-1 - |\langle 100|U|100\rangle| =
-\frac{g_a^2}{\Omega_a^2}\sin^2\Omega_a t,\qquad
-\Omega_a = \sqrt{\delta^2 + g_a^2}.
+1 - |\langle 110|U|110\rangle|^{2} =
+\frac{g_a^{2}+g_b^{2}}{\delta^{2}+g_a^{2}+g_b^{2}}
+\sin^{2}\!\left(\sqrt{\delta^{2}+g_a^{2}+g_b^{2}}\;t\right),
 \]
-Both losses are Rabi oscillations damped by Lorentzian envelopes; for
-large detuning $|\delta| \gg g_a, g_b$ the losses scale as
-$(g_a^2+g_b^2)/\delta^2$ and $g_a^2/\delta^2$ respectively: the two-photon
-state suffers a somewhat larger absorption than a single photon (roughly
-the sum of the two single-photon losses), which is the fundamental
-noise--nonlinearity tradeoff of this Kerr gate.
+the exact analog of the single-photon absorption probability (7.79),
+but with the combined coupling $g^{2} = g_a^{2}+g_b^{2}$ and the
+two-photon Rabi frequency $\Omega'$. Similarly, from the $H_1$ block,
+\[
+1 - |\langle 100|U|100\rangle|^{2} =
+\frac{g_a^{2}}{\delta^{2}+g_a^{2}}
+\sin^{2}\!\left(\sqrt{\delta^{2}+g_a^{2}}\;t\right).
+\]
+
+Both are Rabi oscillations with Lorentzian envelopes. As a function of
+$\delta$ the two-photon loss is the larger of the two: at equal
+couplings $g_a = g_b$ its envelope $\sim 2g_a^{2}/\delta^{2}$ is twice
+the single-photon envelope $\sim g_a^{2}/\delta^{2}$ for
+$|\delta| \gg g_a, g_b$, i.e.\ the pair of photons is roughly twice as
+likely to be absorbed as a single one, and its oscillation frequency
+$\Omega' > \Omega_a$ is higher. As a function of $t$ both oscillate at
+their respective Rabi frequencies. This is the fundamental tradeoff of
+the cavity QED Kerr gate: the same interaction that produces the
+nonlinear phase shift $\chi_3$ necessarily causes absorption, and in
+the dispersive regime the loss falls only as $g^{2}/\delta^{2}$ while
+the nonlinear phase shift falls faster, as $(g_ag_b)^{2}t/\delta^{3}$.
 \end{solutionbox}
 
 \bigskip
