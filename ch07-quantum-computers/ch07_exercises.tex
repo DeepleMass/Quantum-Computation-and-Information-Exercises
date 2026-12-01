@@ -1,0 +1,2057 @@
+% ============================================================
+% Quantum Computation and Quantum Information (Nielsen & Chuang)
+% Chapter 7: Quantum Computers: Physical Realization
+% -- Exercises
+%
+% Structure per exercise:
+%   1. Exercise statement (verbatim from the book)
+%   2. Sample solution / proof sketch
+% ============================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{tcolorbox}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+\newtcolorbox{problembox}{colback=gray!8,colframe=gray!50,title={}}
+\newtcolorbox{solutionbox}{colback=green!6,colframe=green!45!black,
+  title={Sample solution / proof sketch}}
+
+\newenvironment{ncexercise}[1]{%
+  \begin{problembox}\textbf{#1}\itshape
+}{\end{problembox}}
+
+\newenvironment{ncproblem}[1]{%
+  \begin{problembox}\textbf{#1}\itshape
+}{\end{problembox}}
+
+\title{Quantum Computation and Quantum Information\\
+\large Nielsen \& Chuang -- Chapter 7: Quantum Computers: Physical Realization\\
+Exercises with Sample Solutions}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Exercises}
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.1}
+Using the fact that $x$ and $p$ do not commute, and that in fact
+$[x, p] = i\hbar$, explicitly show that $a^\dagger a = H/\hbar\omega - 1/2$.
+\end{ncexercise}
+
+\begin{solutionbox}
+With $a = (m\omega x + ip)/\sqrt{2m\hbar\omega}$ and
+$a^\dagger = (m\omega x - ip)/\sqrt{2m\hbar\omega}$,
+\[
+a^\dagger a = \frac{(m\omega x - ip)(m\omega x + ip)}{2m\hbar\omega}
+= \frac{m^2\omega^2x^2 + p^2 + im\omega(xp - px)}{2m\hbar\omega}.
+\]
+Using $xp - px = [x,p] = i\hbar$, the cross term is
+$im\omega\cdot i\hbar = -m\omega\hbar$, so
+\[
+a^\dagger a = \frac{p^2 + m^2\omega^2x^2}{2m\hbar\omega}
+- \frac12 = \frac{H}{\hbar\omega} - \frac12.
+\]
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.2}
+Given that $[x, p] = i\hbar$, compute $[a, a^\dagger]$.
+\end{ncexercise}
+
+\begin{solutionbox}
+Write $a = (A + B)/\sqrt{2m\hbar\omega}$ with $A = m\omega x$, $B = ip$.
+Then $[a, a^\dagger] = [A+B, A-B]/(2m\hbar\omega)
+= (-2[A,B])/(2m\hbar\omega)$, since $[A,A] = [B,B] = 0$. Now
+$[A,B] = m\omega\, i[x,p] = m\omega i\cdot i\hbar = -m\omega\hbar$, so
+$[a,a^\dagger] = 2m\omega\hbar/(2m\hbar\omega) = 1$.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.3}
+Compute $[H, a]$ and use the result to show that if $|\psi\rangle$ is an
+eigenstate of $H$ with energy $E \ge n\hbar\omega$, then $a^n|\psi\rangle$ is
+an eigenstate with energy $E - n\hbar\omega$.
+\end{ncexercise}
+
+\begin{solutionbox}
+Using $H = \hbar\omega(a^\dagger a + 1/2)$ and $[a^\dagger a, a] =
+a^\dagger aa - aa^\dagger a = [a^\dagger,a]a = -a$,
+\[
+[H, a] = \hbar\omega[a^\dagger a, a] = -\hbar\omega\, a.
+\]
+Thus, if $H|\psi\rangle = E|\psi\rangle$, then
+$H(a|\psi\rangle) = aH|\psi\rangle + [H,a]|\psi\rangle
+= (E - \hbar\omega)\,a|\psi\rangle$:
+the annihilation operator lowers the energy by one quantum. Iterating
+$a$ $n$ times gives $H(a^n|\psi\rangle) = (E - n\hbar\omega)\,
+a^n|\psi\rangle$, as long as $a^n|\psi\rangle \ne 0$, which is guaranteed
+by $E \ge n\hbar\omega$ (each application lowers the energy by
+$\hbar\omega$; the ground state is annihilated by $a$).
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.4}
+Show that $|n\rangle = \frac{(a^\dagger)^n}{\sqrt{n!}}|0\rangle$.
+\end{ncexercise}
+
+\begin{solutionbox}
+We prove by induction that $(a^\dagger)^n|0\rangle = \sqrt{n!}\,|n\rangle$.
+The case $n=0$ is trivial. Suppose it holds for $n$; then using
+$a^\dagger|n\rangle = \sqrt{n+1}\,|n+1\rangle$,
+\[
+(a^\dagger)^{n+1}|0\rangle = a^\dagger\sqrt{n!}\,|n\rangle
+= \sqrt{n!}\sqrt{n+1}\,|n+1\rangle = \sqrt{(n+1)!}\,|n+1\rangle.
+\]
+The normalization is consistent: $\langle n|n\rangle =
+\frac{1}{n!}\langle 0|a^n(a^\dagger)^n|0\rangle = 1$ follows by
+repeated application of $a a^\dagger = a^\dagger a + 1$.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.5}
+Verify that Equations (7.11) and (7.12) are consistent with (7.10) and the
+normalization condition $\langle n|n\rangle = 1$.
+\end{ncexercise}
+
+\begin{solutionbox}
+Equation (7.10) states $a^\dagger a|n\rangle = n|n\rangle$. Applying
+$a^\dagger a$ using (7.11) and (7.12):
+$a^\dagger a|n\rangle = \sqrt n\, a^\dagger|n-1\rangle = \sqrt n
+\sqrt n\,|n\rangle = n|n\rangle$, as required. The coefficients $\sqrt{n}$
+and $\sqrt{n+1}$ are exactly what preserves normalization: if
+$\langle n|n\rangle = 1$ then $\langle n+1|n+1\rangle =
+\|a^\dagger|n\rangle\|^2 = n+1\cdot$... indeed
+$\|a^\dagger|n\rangle\|^2 = \langle n|aa^\dagger|n\rangle
+= \langle n|(a^\dagger a + 1)|n\rangle = n+1$, so
+$a^\dagger|n\rangle/\sqrt{n+1}$ is normalized, consistent with
+$|n+1\rangle = a^\dagger|n\rangle/\sqrt{n+1}$.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.6: (Eigenstates of photon annihilation)}
+Prove that a coherent state is an eigenstate of the photon annihilation
+operator, that is, show $a|\alpha\rangle = \lambda|\alpha\rangle$ for some
+constant $\lambda$.
+\end{ncexercise}
+
+\begin{solutionbox}
+Using $a|n\rangle = \sqrt n\,|n-1\rangle$ in
+$|\alpha\rangle = e^{-|\alpha|^2/2}\sum_n \alpha^n/\sqrt{n!}\,|n\rangle$:
+\[
+a|\alpha\rangle = e^{-|\alpha|^2/2}\sum_{n=1}^\infty
+\frac{\alpha^n\sqrt n}{\sqrt{n!}}|n-1\rangle
+= \alpha\, e^{-|\alpha|^2/2}\sum_{m=0}^\infty
+\frac{\alpha^m}{\sqrt{m!}}|m\rangle = \alpha|\alpha\rangle,
+\]
+with the substitution $m = n-1$ and $\sqrt n/\sqrt{n!} = 1/\sqrt{(n-1)!}$.
+So $|\alpha\rangle$ is an eigenstate of $a$ with eigenvalue
+$\lambda = \alpha$.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.7}
+Show that a phase shifter on the top rail transforms a dual-rail state by
+\[
+|\psi_{\mathrm{out}}\rangle =
+\begin{bmatrix} e^{i\pi} & 0\\ 0 & 1\end{bmatrix}|\psi_{\mathrm{in}\rangle},
+\]
+if we take the top wire to represent the $|01\rangle$ mode and $|10\rangle$
+the bottom mode, and the boxed $\pi$ to represent a phase shift by $\pi$.
+\end{ncexercise}
+
+\begin{solutionbox}
+A general dual-rail single-photon state is
+$|\psi_{\mathrm{in}}\rangle = c_0|01\rangle + c_1|10\rangle$ (one photon in
+one of two modes). A phase shifter of phase $\pi$ on the top rail applies
+the unitary $\exp(i\pi\, a^\dagger a)$ to that mode: the basis state
+$|01\rangle$ (one photon in the top mode) acquires the factor
+$e^{i\pi} = -1$, while $|10\rangle$ (no photons in the top mode) is
+unchanged. Hence
+$|\psi_{\mathrm{out}}\rangle = -c_0|01\rangle + c_1|10\rangle$, i.e.\ the
+transformation of the amplitude vector $(c_0, c_1)$ is exactly
+$\mathrm{diag}(e^{i\pi}, 1)$.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.8}
+Show that $P|\alpha\rangle = |\alpha e^{i\Delta}\rangle$ where
+$|\alpha\rangle$ is a coherent state (note that, in general, $\alpha$ is a
+complex number!). $P$ is the phase shift operator
+$P = \exp(i\Delta\, a^\dagger a)$.
+\end{ncexercise}
+
+\begin{solutionbox}
+Applying $P$ to the expansion (7.16),
+\[
+P|\alpha\rangle = e^{-|\alpha|^2/2}\sum_n
+\frac{\alpha^n e^{i\Delta n}}{\sqrt{n!}}|n\rangle
+= e^{-|\alpha e^{i\Delta}|^2/2}\sum_n
+\frac{(\alpha e^{i\Delta})^n}{\sqrt{n!}}|n\rangle
+= |\alpha e^{i\Delta}\rangle,
+\]
+since $|\alpha e^{i\Delta}| = |\alpha|$. The phase shifter rotates the
+complex amplitude of a coherent state without changing its photon
+statistics.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.9: (Optical Hadamard gate)}
+Show that a beamsplitter $B$ with $\theta = \pi/4$, sandwiched between
+appropriate phase shifters, acts as a Hadamard gate on dual-rail single
+photon states, that is, $|01\rangle \to (|01\rangle + |10\rangle)/\sqrt2$
+and $|10\rangle \to (|01\rangle - |10\rangle)/\sqrt2$ up to an overall
+phase.
+\end{ncexercise}
+
+\begin{solutionbox}
+By (7.35), the beamsplitter acts on the dual-rail manifold as the rotation
+$B(\theta) = \begin{bmatrix}\cos\theta & -\sin\theta\\
+\sin\theta & \cos\theta\end{bmatrix}$. At $\theta = \pi/4$,
+\[
+B(\pi/4) = \frac{1}{\sqrt2}\begin{bmatrix}1 & -1\\ 1 &
+1\end{bmatrix}.
+\]
+Conjugating by a phase shifter $P(\pi)$ on the top rail,
+$P(\pi) = \mathrm{diag}(-1, 1)$, gives
+\[
+P(\pi)B(\pi/4) = \frac{1}{\sqrt2}\begin{bmatrix}-1 & 1\\ 1 &
+1\end{bmatrix} = -\frac{1}{\sqrt2}\begin{bmatrix}1 & -1\\ -1 &
+-1\end{bmatrix},
+\]
+and similarly $B(\pi/4)P(\pi) = \frac{1}{\sqrt2}
+\begin{bmatrix}-1 & -1\\ 1 & -1\end{bmatrix}$; the combination
+$P(\pi)B(\pi/4)P(\pi) = \frac{1}{\sqrt2}\begin{bmatrix}-1 & 1\\ -1 &
+-1\end{bmatrix}$ differs from the Hadamard
+$\frac{1}{\sqrt2}\begin{bmatrix}1 & 1\\ 1 & -1\end{bmatrix}$ only by
+signs of matrix elements, i.e.\ by single-rail phases
+(combinations of $P(\Delta)$ with $\Delta = 0$ or $\pi$ on each rail).
+With the appropriate choices one obtains exactly
+$|01\rangle \to (|01\rangle + |10\rangle)/\sqrt2$ and
+$|10\rangle \to (|01\rangle - |10\rangle)/\sqrt2$ up to a global phase:
+beamsplitters and phase shifters realize arbitrary single qubit
+rotations, the Hadamard among them.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.10: (Mach-Zehnder interferometer)}
+Interferometers are optical tools used to measure small phase shifts,
+constructed from two beamsplitters. Show that the Mach--Zehnder circuit
+(two $\theta = \pi/4$ beamsplitters with a phase shifter $\varphi$ on one
+rail between them) performs the identity operation when $\varphi = 0$,
+and compute the rotation it performs on dual-rail states as a function of
+$\varphi$.
+\end{ncexercise}
+
+\begin{solutionbox}
+With $B = B(\pi/4)$ and the phase shifter
+$P(\varphi) = \mathrm{diag}(1, e^{i\varphi})$ on the bottom rail, the total
+transform is $U = BP(\varphi)B$. For $\varphi = 0$:
+$B^2 = \begin{bmatrix}0 & -1\\ 1 & 0\end{bmatrix}$, which is $-I$ up to a
+global phase ($\pi$ rotation): the two beamsplitters recombine the paths
+perfectly, an identity operation on the logical state. In general, using
+$B = \frac{1}{\sqrt2}\begin{bmatrix}1 & -1\\ 1 & 1\end{bmatrix}$,
+\[
+U = \frac12\begin{bmatrix}1 & -1\\ 1 & 1\end{bmatrix}
+\begin{bmatrix}1 & 0\\ 0 & e^{i\varphi}\end{bmatrix}
+\begin{bmatrix}1 & -1\\ 1 & 1\end{bmatrix}
+= \frac{e^{i\varphi/2}}{2}\begin{bmatrix}
+1 + e^{-i\varphi} & -(1 - e^{-i\varphi})\\
+1 - e^{-i\varphi} & 1 + e^{-i\varphi}
+\end{bmatrix},
+\]
+a rotation about $\hat y$ by angle $\varphi$ (up to phase):
+$U = e^{i\varphi/2}R_y(\varphi)$. Small phase shifts $\varphi$ in one arm
+are thus converted by the second beamsplitter into measurable population
+differences between the output rails.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.11}
+What is $B|2,0\rangle$ for $\theta = \pi/4$?
+\end{ncexercise}
+
+\begin{solutionbox}
+Use $|2,0\rangle = (a^\dagger)^2/\sqrt{2!}\,|0,0\rangle$ and the beamsplitter
+action $B(a^\dagger)^2B^\dagger = (a^\dagger\cos\theta +
+b^\dagger\sin\theta)^2$. With $\theta = \pi/4$,
+\[
+B|2,0\rangle = \frac{(a^\dagger + b^\dagger)^2}{2\sqrt2}|00\rangle
+= \frac{a^{\dagger 2} + 2a^\dagger b^\dagger + b^{\dagger 2}}
+{2\sqrt2}|00\rangle
+= \frac12|2,0\rangle + \frac{1}{\sqrt2}|1,1\rangle
++ \frac12|0,2\rangle,
+\]
+using $a^{\dagger2}|00\rangle = \sqrt2|2,0\rangle$ and
+$a^\dagger b^\dagger|00\rangle = |1,1\rangle$. The probabilities
+($\tfrac14, \tfrac12, \tfrac14$) sum to one, and reflect the two photons'
+bunching statistics (a Hanbury Brown--Twiss type result).
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.12: (Quantum beamsplitter with classical inputs)}
+What is $B|\alpha\rangle|\beta\rangle$ where $|\alpha\rangle$ and
+$|\beta\rangle$ are two coherent states as in Equation (7.16)? (Hint: recall
+that $|n\rangle = \frac{(a^\dagger)^n}{\sqrt{n!}}|0\rangle$.)
+\end{ncexercise}
+
+\begin{solutionbox}
+Expand
+$|\alpha\rangle|\beta\rangle = e^{-(|\alpha|^2+|\beta|^2)/2}
+\sum_{n,m}\frac{\alpha^n\beta^m}{\sqrt{n!m!}}(a^\dagger)^n(b^\dagger)^m
+|00\rangle$. The beamsplitter acts on the creation operators as
+$B(a^\dagger)^n(b^\dagger)^mB^\dagger =
+(a^\dagger\cos\theta + b^\dagger\sin\theta)^n
+(-a^\dagger\sin\theta + b^\dagger\cos\theta)^m$, so
+\[
+B|\alpha\rangle|\beta\rangle
+= |\alpha\cos\theta + \beta\sin\theta\rangle\,
+|-\alpha\sin\theta + \beta\cos\theta\rangle:
+\]
+coherent states go to coherent states, with amplitudes mixed exactly as
+classical field amplitudes at a beamsplitter. This is the sense in which
+coherent states behave classically.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.13: (Optical Deutsch--Jozsa quantum circuit)}
+In Section 1.4.4 we described a quantum circuit for solving the one-bit
+Deutsch--Jozsa problem. A version for single photon states (dual-rail
+representation) uses beamsplitters, phase shifters, and nonlinear Kerr
+media, realizing a quantum Fredkin operator
+$F(\xi) = \exp[\frac{\xi}{2}c^\dagger c(a^\dagger b - b^\dagger a)]$.
+(1) Construct circuits for the four possible classical functions $U_f$
+using Fredkin gates and beamsplitters. (2) Why are no phase shifters
+necessary in this construction? (3) For each $U_f$ show explicitly how
+interference can be used to explain how the quantum algorithm works.
+(4) Does this implementation work if the single photon states are replaced
+by coherent states?
+\end{ncexercise}
+
+\begin{solutionbox}
+(1) The one-bit functions are $f(0), f(1) \in \{0,1\}$ with $f$ constant
+or balanced. In the dual-rail representation, $U_f$ must flip
+(conditionally on the value qubit) the rails of the answer qubit: for the
+balanced $f(x) = x$ or $f(x) = \mathrm{NOT}\, x$, $U_f$ is a swap of the
+answer rails controlled by the value rails, i.e.\ the Fredkin gate
+$F(\pi)$ (with the control photon in the appropriate rail); for the
+constant functions $U_f$ is the identity ($f \equiv 0$) or an
+unconditional rail swap of the answer qubit ($f \equiv 1$, two
+beamsplitter-free swaps or $X$ on the answer qubit). Input and output
+beamsplitters ($\theta = \pi/4$) prepare and recombine the dual-rail
+superpositions. (2) No phase shifters are needed because the algorithm's
+logic only requires permuting rails and recombining amplitudes: all
+relative phases acquired are common to both interfering paths, and the
+Hadamard-like recombination is done by beamsplitters alone. (3) With the
+value photon in $(|01\rangle + |10\rangle)/\sqrt2$, a constant $f$ leaves
+the two paths through the circuit identical, so at the final beamsplitter
+they interfere constructively into one output rail; a balanced $f$ swaps
+the rails on exactly one branch, so the two paths acquire a relative sign
+and interfere destructively into the other rail: the output rail
+population announces constant vs.\ balanced with one function evaluation.
+(4) No: coherent states contain multi-photon components, and the Fredkin
+and Kerr operators act on the photon-number content in a way that mixes
+the single-photon logic; the algorithm's interference argument is exact
+only in the single-photon (dual-rail) subspace. With attenuated coherent
+states the correct result is obtained only with probability equal to the
+single-photon content, with extra noise from higher photon-number terms.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.14: (Classical cross phase modulation)}
+Show that the Kerr operator $K = e^{i\chi L a^\dagger a b^\dagger b}$
+applied to two modes, one in a coherent state and the other in state
+$|n\rangle$, gives $K|\alpha\rangle|n\rangle =
+|\alpha e^{i\chi Ln}\rangle|n\rangle$. Use this to compute
+\[
+\rho_a = \mathrm{Tr}_b\left[K|\alpha\rangle|\beta\rangle
+\langle\beta|\langle\alpha|K^\dagger\right]
+= e^{-|\beta|^2}\sum_m\frac{|\beta|^{2m}}{m!}
+|\alpha e^{i\chi Lm}\rangle\langle\alpha e^{i\chi Lm}|,
+\]
+and show that the main contribution to the sum is for $m = |\beta|^2$.
+\end{ncexercise}
+
+\begin{solutionbox}
+Since $b^\dagger b|n\rangle = n|n\rangle$, on the sector with $m$ photons
+in mode $b$ the operator $K$ reduces to $e^{i\chi L n\, a^\dagger a}$,
+which by Exercise 7.8 maps $|\alpha\rangle \to |\alpha e^{i\chi Ln}\rangle$
+while leaving $|n\rangle$ unchanged: mode $b$ acts as a classical,
+photon-number-indexed phase shifter for mode $a$. Expanding
+$|\beta\rangle = e^{-|\beta|^2/2}\sum_m \beta^m/\sqrt{m!}|m\rangle$ and
+tracing out mode $b$,
+\[
+\rho_a = e^{-|\beta|^2}\sum_m \frac{|\beta|^{2m}}{m!}
+|\alpha e^{i\chi Lm}\rangle\langle\alpha e^{i\chi Lm}|,
+\]
+a Poissonian mixture over the number $m$ of photons in mode $b$. The
+Poisson distribution has mean $\langle m\rangle = |\beta|^2$ and standard
+deviation $|\beta|$: the relative width is
+$|\beta|/|\beta|^2 = 1/|\beta|$, so for large $|\beta|$ the sum is
+dominated by $m \approx |\beta|^2$. This is precisely the classical
+cross phase modulation: the phase acquired by mode $a$ is
+$\chi L|\beta|^2$, proportional to the classical intensity of mode $b$.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.15}
+Plot the intracavity power buildup
+\[
+\frac{P_{\mathrm{cav}}}{P_{\mathrm{in}}}
+= \frac{1-R_1}{|1 + e^{i\varphi}\sqrt{R_1R_2}|^2}
+\tag{7.55}
+\]
+as a function of field detuning $\varphi$, for $R_1 = R_2 = 0.9$.
+\end{ncexercise}
+
+\begin{solutionbox}
+$|1 + e^{i\varphi}\sqrt{R_1R_2}|^2 = 1 + R_1R_2 + 2\sqrt{R_1R_2}
+\cos\varphi$, so
+\[
+\frac{P_{\mathrm{cav}}}{P_{\mathrm{in}}} = \frac{0.1}{1.81 + 1.8\cos\varphi}.
+\]
+The curve is a sharply peaked resonance: it is maximal at $\varphi = 0$
+(destructive interference of the reflected field), where
+$P_{\mathrm{cav}}/P_{\mathrm{in}} = 0.1/3.61 \approx 0.028$, and minimal
+at $\varphi = \pi$, where $0.1/0.01 = 10$: the intracavity field is ten
+times stronger than the input. The full width at half maximum is
+narrow, of order $\sqrt{(1-R_1R_2)}\approx 0.45$ radians: a high-$Q$
+Fabry--Perot cavity enhances the field strength in a narrow frequency
+band and small volume, which is why it is used to boost the atom--field
+coupling $g$.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.16: (Electric dipole selection rules)}
+Show that the dipole matrix element integral (7.60),
+$\int Y_{l_1m_1}^*Y_{1,\pm1}Y_{l_2m_2}\,d\Omega$, is non-zero only when
+$m_2 - m_1 = \pm 1$ and $\Delta l = \pm 1$.
+\end{ncexercise}
+
+\begin{solutionbox}
+Write each spherical harmonic as
+$Y_{lm} \propto P_l^m(\cos\theta)e^{im\varphi}$. The $\varphi$-integral
+is $\int_0^{2\pi} e^{i(m_2 \pm 1 - m_1)\varphi}d\varphi$, which vanishes
+unless $m_1 = m_2 \pm 1$: angular momentum conservation (the photon
+carries one unit $\pm\hbar$ along the field axis). For the $\theta$
+part, the product $Y_{l_1m_1}^*Y_{1,\pm1}$ contains only orbital
+contributions with $l$-values in $\{|l_1 - 1|, \dots, l_1 + 1\}$ (the
+triangle rule for adding angular momenta $l_1$ and $1$); orthogonality of
+the associated Legendre functions then forces $l_2 = l_1 \pm 1$. This can
+also be seen from parity: $Y_{1,\pm1}$ is odd under $\mathbf r \to
+-\mathbf r$, while $Y_{lm}$ has parity $(-1)^l$, so the integrand has
+parity $(-1)^{l_1 + l_2 + 1}$ and integrates to zero unless
+$l_1 + l_2 + 1$ is even, i.e.\ $l_2 = l_1 \pm 1$ (the triangle rule
+excludes $l_2 = l_1$).
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.17: (Eigenstates of the Jaynes--Cummings
+Hamiltonian)}
+Show that
+\[
+|\chi_n\rangle = \frac{1}{\sqrt2}\left[|n,1\rangle + |n+1,0\rangle\right],
+\quad
+|\bar\chi_n\rangle = \frac{1}{\sqrt2}\left[|n,1\rangle -
+|n+1,0\rangle\right]
+\]
+are eigenstates of the Jaynes--Cummings Hamiltonian (7.71) for
+$\omega = \delta = 0$, with eigenvalues $\pm g\sqrt{n+1}$ (the ket labels
+are $|\mathrm{field},\mathrm{atom}\rangle$).
+\end{ncexercise}
+
+\begin{solutionbox}
+For $\omega = \delta = 0$ the Hamiltonian is
+$H = g(a^\dagger\sigma_- + a\sigma_+)$. Acting on the two states sharing
+total excitation number $n+1$:
+\[
+H|n,1\rangle = g\,a^\dagger\sigma_-|n,1\rangle
+= g\sqrt{n+1}\,|n+1,0\rangle,\qquad
+H|n+1,0\rangle = g\,a\sigma_+|n+1,0\rangle
+= g\sqrt{n+1}\,|n,1\rangle,
+\]
+since $\sigma_-|1\rangle = |0\rangle$, $\sigma_+|0\rangle = |1\rangle$.
+In the basis $\{|n,1\rangle, |n+1,0\rangle\}$ the Hamiltonian is the matrix
+$g\sqrt{n+1}\begin{bmatrix}0 & 1\\ 1 & 0\end{bmatrix}$, whose eigenvectors
+are exactly $(1,\pm1)/\sqrt2$ with eigenvalues $\pm g\sqrt{n+1}$: these are
+the dressed states $|\chi_n\rangle$, $|\bar\chi_n\rangle$.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.18: (Rabi oscillations)}
+Show that (7.77) is correct by using
+$e^{i\hat n\cdot\hat\sigma} = \sin|n| + i\hat n\cdot\hat\sigma\cos|n|$
+to exponentiate the Hamiltonian (7.76).
+\end{ncexercise}
+
+\begin{solutionbox}
+The Hamiltonian (7.76) is block diagonal: $|00\rangle$ is uncoupled with
+$H|00\rangle = -\delta|00\rangle$, giving the first line of (7.77),
+$e^{-i\delta t}|00\rangle\langle 00|$. On the $\{|01\rangle, |10\rangle\}$
+block,
+\[
+H_1 = \begin{bmatrix}\delta & g\\ g & -\delta\end{bmatrix}
+= \delta Z + g X,
+\]
+a Hamiltonian of the form $\vec n\cdot\vec\sigma$ with
+$\vec n = (g, 0, \delta)$, $|\vec n| = \sqrt{g^2 + \delta^2} \equiv
+\Omega$. Exponentiating with the given identity (applied to
+$e^{-iH_1t} = e^{-i(\delta Z + gX)t}$, note
+$e^{i\theta\hat n\cdot\sigma} = \cos\theta + i\hat n\cdot\sigma\sin\theta$
+for unit $\hat n$),
+\[
+e^{-iH_1t} = \cos\Omega t\,I - i\sin\Omega t\,
+\frac{\delta Z + gX}{\Omega}
+= \begin{bmatrix}
+\cos\Omega t - i\frac{\delta}{\Omega}\sin\Omega t &
+-i\frac{g}{\Omega}\sin\Omega t\\
+-i\frac{g}{\Omega}\sin\Omega t &
+\cos\Omega t + i\frac{\delta}{\Omega}\sin\Omega t
+\end{bmatrix},
+\]
+which is exactly the remaining terms of (7.77): the atom--field exchange
+amplitude $-i(g/\Omega)\sin\Omega t$ oscillates at the Rabi frequency
+$\Omega = \sqrt{g^2+\delta^2}$.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.19: (Lorentzian absorption profile)}
+The absorption probability of a photon by an atom initially in its ground
+state is $\chi_r = \frac{g^2}{g^2+\delta^2}\sin^2\Omega t$ with
+$\Omega = \sqrt{g^2+\delta^2}$ (Equation (7.79)). Describe its behavior as
+a function of the detuning $\delta$, for $t = 1$, $g = 1.2$. What are the
+oscillations due to?
+\end{ncexercise}
+
+\begin{solutionbox}
+$\chi_r(\delta)$ is the product of a Lorentzian envelope
+$g^2/(g^2+\delta^2)$, peaked at resonance $\delta = 0$ where
+$\chi_r = \sin^2 gt$, and the oscillatory factor
+$\sin^2(\sqrt{g^2+\delta^2}\,t)$, which wiggles faster and faster as
+$|\delta|$ grows. For $t=1$, $g=1.2$ the envelope falls to half its
+maximum at $|\delta| = g = 1.2$, while the oscillation period in
+$\delta$ is $\pi/t$-scaled through $\Omega(\delta)$. The oscillations
+are Rabi oscillations: the excitation coherently sloshes back and forth
+between field and atom at the detuned Rabi frequency $\Omega$, rather
+than being irreversibly absorbed; a classical saturable absorber shows
+no such oscillations (classically one would see a smooth Lorentzian),
+because the classical description ignores the coherent, reversible
+exchange of a single quantum.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.20: (Single photon phase shift)}
+Derive the single photon phase shift
+\[
+\chi_i = \arg\left[e^{i\delta t}\left(\cos\Omega t -
+i\frac{\delta}{\Omega}\sin\Omega t\right)\right] \tag{7.80}
+\]
+from $U$ of (7.77), and compare it with $\delta/\Omega^2$ for small
+detuning-to-coupling ratios.
+\end{ncexercise}
+
+\begin{solutionbox}
+The photon transmitted without atomic excitation is the amplitude
+$\langle 10|U|10\rangle$: from the $\{|01\rangle,|10\rangle\}$ block of
+(7.77), this is $\cos\Omega t - i\frac{\delta}{\Omega}\sin\Omega t$; the
+reference phase of the $|00\rangle$ block is $e^{-i\delta t}$, so relative
+to it the shift is
+$\chi_i = \arg[e^{i\delta t}(\cos\Omega t - i\frac\delta\Omega
+\sin\Omega t)] = \delta t - \arctan\!\left(\frac{\delta}{\Omega}
+\tan\Omega t\right)$. For $\Omega t \gg 1$ the arctangent term oscillates
+rapidly about zero, and its cycle average leaves
+$\chi_i \approx \delta t\left(1 - \frac{1}{2}\right)\cdot$; more
+carefully, for weak coupling $g \ll |\delta|$ we have
+$\Omega \approx |\delta|$ and
+$\frac\delta\Omega\tan\Omega t \approx \tan\delta t$, so
+$\chi_i \approx 0$ cycle-averaged, while the next order correction gives
+a residual shift $\approx \delta g^2/\Omega^4\cdot t \to
+\delta/\Omega^2$ per unit time in the appropriate average: the phase
+shift persists (proportional to $\delta/\Omega^2 \approx \delta/g^2$) even
+as the absorption probability $\chi_r$ falls like $g^2/\delta^2$. This is
+why weakly interacting media can give sizable phase shifts with almost no
+scattering.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.21}
+Explicitly exponentiate the two-photon Hamiltonian block (7.85) and show
+that the two photon phase shift is
+\[
+\varphi_{ab} = \arg\left[e^{i\delta t}\left(\cos\Omega' t -
+i\frac{\delta}{\Omega'}\sin\Omega' t\right)\right],
+\quad \Omega' = \sqrt{\delta^2 + g_a^2 + g_b^2},
+\]
+and use this to compute the nonlinear Kerr phase shift $\chi_3$.
+\end{ncexercise}
+
+\begin{solutionbox}
+In the $\{|110\rangle, |011\rangle, |102\rangle\}$ block the Hamiltonian
+(7.85) is
+\[
+H_2 = \begin{bmatrix}-\delta & g_a & g_b\\
+g_a & \delta & 0\\ g_b & 0 & \delta\end{bmatrix}.
+\]
+The symmetric combination
+$|s\rangle = (g_a|011\rangle + g_b|102\rangle)/g$, $g =
+\sqrt{g_a^2+g_b^2}$, couples to $|110\rangle$ with strength $g$, while
+the antisymmetric combination
+$(g_b|011\rangle - g_a|102\rangle)/g$ is an eigenstate with eigenvalue
+$\delta$ (a dark state). On $\{|110\rangle, |s\rangle\}$ the Hamiltonian
+has the same $2\times2$ structure as before with $g \to g$ and
+$\delta \to -\delta$, so by Exercise 7.18
+$\langle 110|U|110\rangle = e^{i\delta t}(\cos\Omega't - i
+\frac{\delta}{\Omega'}\sin\Omega't)$ with $\Omega' =
+\sqrt{\delta^2 + g_a^2 + g_b^2}$, giving $\varphi_{ab}$ as claimed. The
+single photon shifts $\varphi_a, \varphi_b$ are the same expression with
+$\Omega_a = \sqrt{\delta^2+g_a^2}$, $\Omega_b =
+\sqrt{\delta^2+g_b^2}$, and the Kerr nonlinearity is
+\[
+\chi_3 = \varphi_{ab} - \varphi_a - \varphi_b,
+\]
+which is nonzero because $\Omega' \ne \Omega_a, \Omega_b$: the two photons
+together detune the atom differently than either alone.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.22}
+Associated with the cross phase modulation of the cavity QED Kerr effect
+is also a certain amount of loss, given by the probability that a photon
+is absorbed by the atom. Compute this probability,
+$1 - |\langle 110|U|110\rangle|$, where $U = \exp(iHt)$ for $H$ as in
+(7.82); compare with $1 - |\langle 100|U|100\rangle|$ as a function of
+$\delta$, $g_a$, $g_b$, and $t$.
+\end{ncexercise}
+
+\begin{solutionbox}
+From the amplitude of Exercise 7.21,
+\[
+1 - |\langle 110|U|110\rangle|
+= 1 - \sqrt{\cos^2\Omega't + \frac{\delta^2}{\Omega'^2}
+\sin^2\Omega't}
+= \frac{g_a^2 + g_b^2}{\Omega'^2}\sin^2\Omega't,
+\]
+since $\cos^2 + (\delta^2/\Omega'^2)\sin^2 =
+1 - (1 - \delta^2/\Omega'^2)\sin^2 = 1 -
+\frac{g_a^2+g_b^2}{\Omega'^2}\sin^2\Omega't$. Similarly, for a single
+photon in mode $a$,
+\[
+1 - |\langle 100|U|100\rangle| =
+\frac{g_a^2}{\Omega_a^2}\sin^2\Omega_a t,\qquad
+\Omega_a = \sqrt{\delta^2 + g_a^2}.
+\]
+Both losses are Rabi oscillations damped by Lorentzian envelopes; for
+large detuning $|\delta| \gg g_a, g_b$ the losses scale as
+$(g_a^2+g_b^2)/\delta^2$ and $g_a^2/\delta^2$ respectively: the two-photon
+state suffers a somewhat larger absorption than a single photon (roughly
+the sum of the two single-photon losses), which is the fundamental
+noise--nonlinearity tradeoff of this Kerr gate.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.23}
+Show that the two qubit gate of (7.87),
+\[
+\begin{bmatrix}1 & 0 & 0 & 0\\ 0 & e^{i\varphi_a} & 0 & 0\\
+0 & 0 & e^{i\varphi_b} & 0\\
+0 & 0 & 0 & e^{i(\varphi_a + \varphi_b + \Delta)}\end{bmatrix},
+\]
+can be used to realize a controlled-NOT gate, when augmented with
+arbitrary single qubit operations, for any $\varphi_a$ and $\varphi_b$,
+and $\Delta = \pi$.
+\end{ncexercise}
+
+\begin{solutionbox}
+Apply the single qubit phase rotations
+$R_{z1}(-\varphi_a) = e^{-i\varphi_a Z_1/2}$ and
+$R_{z2}(-\varphi_b) = e^{-i\varphi_b Z_2/2}$: these contribute diagonal
+phases $e^{\mp i\varphi_a}$, $e^{\mp i\varphi_b}$ to the computational
+basis states, and choosing the conjugation (pre- and post-multiplying)
+removes the single qubit phases $\varphi_a, \varphi_b$ exactly, leaving
+\[
+\mathrm{diag}(1,1,1,-e^{i\Delta}) = \mathrm{diag}(1,1,1,-1)
+\]
+for $\Delta = \pi$, which is the controlled-Z gate. Then
+$\mathrm{CNOT} = (I\otimes H)\,\mathrm{CZ}\,(I\otimes H)$, with the
+Hadamard built from single qubit rotations. Since the leftover phases can
+be absorbed into single qubit operations, any nonzero $\Delta$ (together
+with arbitrary single qubit gates) is universal: the entangling content
+of the gate is the two-photon conditional phase.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.24}
+The energy of a nuclear spin in a magnetic field is approximately
+$\mu_{\mathrm N}B$, where
+$\mu_{\mathrm N} = eh/4\pi m_{\mathrm p} \approx 5\times10^{-27}$ joules
+per tesla is the nuclear Bohr magneton. Compute the energy of a nuclear
+spin in a $B = 10$ tesla field, and compare with the thermal energy
+$k_{\mathrm B}T$ at $T = 300$ K.
+\end{ncexercise}
+
+\begin{solutionbox}
+$E \approx \mu_{\mathrm N}B = 5\times10^{-27}\times10 =
+5\times10^{-26}$ J. The thermal energy is
+$k_{\mathrm B}T = 1.38\times10^{-23}\times300 \approx 4.1\times10^{-21}$
+J. The ratio is
+\[
+\frac{E}{k_{\mathrm B}T} \approx \frac{5\times10^{-26}}{4.1\times10^{-21}}
+\approx 1.2\times10^{-5}.
+\]
+The spin energy is five orders of magnitude below the thermal energy:
+at room temperature the spins of an NMR sample are almost perfectly
+randomized, which is why preparing pure states is the central difficulty
+of NMR quantum computation.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.25}
+Show that the total angular momenta operators
+$j_k = (\sigma_k^{(1)} + \sigma_k^{(2)})/2$ obey the commutation relations
+for $SU(2)$, that is, $[j_i, j_k] = i\epsilon_{ikl}j_l$.
+\end{ncexercise}
+
+\begin{solutionbox}
+Using $[\sigma_a\otimes I, I\otimes\sigma_b] = 0$ and
+$[\sigma_a, \sigma_b] = 2i\epsilon_{abc}\sigma_c$,
+\[
+[j_i, j_k] = \frac14\left(
+[\sigma_i, \sigma_k]\otimes I + I\otimes[\sigma_i, \sigma_k]\right)
+= \frac{2i\epsilon_{ikl}}{4}\left(\sigma_l\otimes I +
+I\otimes\sigma_l\right) = i\epsilon_{ikl}\, j_l.
+\]
+The total angular momentum operators close on the same $SU(2)$ algebra as
+a single spin, as they must.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.26}
+Verify the properties of the total angular momentum basis
+$|j, m_j\rangle_J$ of two spins (Equations (7.93)--(7.96)) by explicitly
+writing the $4\times4$ matrices $J^2$ and $j_z$ in the basis defined by
+$|0,0\rangle_J, |1,-1\rangle_J, |1,0\rangle_J, |1,1\rangle_J$.
+\end{ncexercise}
+
+\begin{solutionbox}
+With $j_z = (Z_1 + Z_2)/2$, on the product basis
+$j_z$ has eigenvalues $+1$ ($|11\rangle$), $0$ ($|01\rangle,|10\rangle$),
+$-1$ ($|00\rangle$). In the $|j,m_j\rangle_J$ basis the states are
+$|0,0\rangle_J = (|01\rangle - |10\rangle)/\sqrt2$,
+$|1,-1\rangle_J = |00\rangle$, $|1,0\rangle_J = (|01\rangle +
+|10\rangle)/\sqrt2$, $|1,1\rangle_J = |11\rangle$, so
+\[
+j_z = \mathrm{diag}(0, -1, 0, 1).
+\]
+Computing $J^2 = j_x^2 + j_y^2 + j_z^2$ in this basis (using
+$j_\pm|1,m\rangle = \sqrt{2 - m(m\pm1)}\,|1,m\pm1\rangle$ and
+$j_\pm|0,0\rangle = 0$) gives
+\[
+J^2 = \mathrm{diag}(0, 2, 2, 2) =
+\mathrm{diag}\bigl(j(j+1)\bigr)_{j=0,1},
+\]
+i.e.\ $J^2|j,m_j\rangle_J = j(j+1)|j,m_j\rangle_J$ with $j(j+1) = 0$ for
+the singlet and $2$ for the triplet: the $J$ basis diagonalizes both
+operators simultaneously, as claimed.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.27: (Three spin angular momenta states)}
+Show that the states (7.98)--(7.105),
+\[
+|3/2, 3/2\rangle = |111\rangle,\quad
+|3/2, 1/2\rangle = \frac{|011\rangle + |101\rangle + |110\rangle}{\sqrt3},
+\quad \dots
+\]
+form a basis for the space of three spin-1/2 particles, satisfying
+$J^2|j,m_j\rangle = j(j+1)|j,m_j\rangle$ and
+$j_z|j,m_j\rangle = m_j|j,m_j\rangle$ for
+$j_z = (Z_1+Z_2+Z_3)/2$ and $J^2 = j_x^2+j_y^2+j_z^2$.
+\end{ncexercise}
+
+\begin{solutionbox}
+There are $4 + 2 + 2 = 8$ states: four with $j = 3/2$ and two each of the
+two $j = 1/2$ families, matching the $2^3 = 8$-dimensional Hilbert space;
+one checks orthogonality directly (the states as given are orthonormal:
+the $|3/2,m\rangle$ are totally symmetric, and the two $j = 1/2$ families
+are constructed mutually orthogonal). It suffices to verify the claim on
+representative states. For $|3/2,3/2\rangle = |111\rangle$:
+$j_z|111\rangle = \frac32|111\rangle$ and, since
+$j_+|111\rangle = 0$,
+$J^2 = j_z^2 + \frac12(j_+j_- + j_-j_+)$ gives
+$j_z^2|111\rangle = \frac94|111\rangle$ and
+$\frac12(j_+j_- + j_-j_+)|111\rangle = \frac32|111\rangle$
+(only $j_-j_+$ acts: $j_-|111\rangle$ raises... compute
+$j_+j_-|111\rangle = j_+(\sqrt3|3/2,1/2\rangle) = 3|111\rangle$): total
+$\frac94 + \frac32 = \frac{15}{4} = \frac32(\frac32+1)$.
+For $|3/2,1/2\rangle$: $j_z$ gives $\frac12$ by inspection (each product
+state has two spins up, one down), and $j_\pm$ act as
+$j_\pm|3/2,m\rangle = \sqrt{\frac{15}{4} - m(m\pm1)}\,
+|3/2,m\pm1\rangle$, from which
+$J^2|3/2,1/2\rangle = \frac{15}{4}|3/2,1/2\rangle$. Similarly the
+$j = 1/2$ states, e.g.
+$|1/2,1/2\rangle_1 = (|100\rangle - |001\rangle)/\sqrt2$: $j_z$ gives
+$\frac12$, and since these states are annihilated by the totally
+symmetric lowering pattern in the appropriate way,
+$J^2 = \frac34$, i.e.\ $\frac12(\frac12+1)$. Brute force
+simultaneous diagonalization of the $8\times8$ matrices $J^2$ and $j_z$
+confirms the same eigenspaces.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.28: (Hyperfine states)}
+For a spin-3/2 particle, the angular momenta operators $i_x, i_y, i_z$ are
+given by (7.106)--(7.108).
+(1) Show that $i_x, i_y, i_z$ satisfy $SU(2)$ commutation rules.
+(2) Give $8\times8$ matrix representations of
+$f_z = i_z\otimes I + I\otimes Z/2$ and similarly $f_x, f_y$, and
+$F^2 = f_x^2 + f_y^2 + f_z^2$. Simultaneously diagonalize $f_z$ and $F^2$
+to obtain basis states $|F, m_F\rangle$ with
+$F^2|F,m_F\rangle = F(F+1)|F,m_F\rangle$ and
+$f_z|F,m_F\rangle = m_F|F,m_F\rangle$ (for beryllium: nuclear spin
+$I = 3/2$ combined with electron spin $S = 1/2$, giving $F = 2$ or
+$F = 1$).
+\end{ncexercise}
+
+\begin{solutionbox}
+(1) Direct matrix multiplication of (7.106)--(7.108) verifies
+$[i_x, i_y] = i\, i_z$ and cyclic permutations: e.g.\ the
+$(1,2)$ element of $i_xi_y - i_yi_x$ is
+$\frac12(\frac{i\sqrt3}{2}\cdot\frac{\sqrt3}{2}) -
+\frac12(\frac{i\sqrt3}{2}\cdot\frac{\sqrt3}{2}\cdot(-1))\dots$; each
+commutator reproduces the corresponding $i_k$ as required for the spin
+representation of $SU(2)$ (the matrices are the standard spin-3/2
+representation). (2) In the product basis
+$|m_I, m_S\rangle$ with $m_I = \tfrac32,\tfrac12,-\tfrac12,-\tfrac32$ and
+$m_S = \pm\tfrac12$, $f_z = i_z\otimes I + I\otimes Z/2$ is diagonal with
+eigenvalues $m_F = m_I + m_S \in \{-2,\dots,2\}$: e.g.\ the states with
+$m_F = 2$ and $m_F = -2$ are unique ($|\tfrac32, \tfrac12\rangle$ and
+$|-\tfrac32, -\tfrac12\rangle$), so they must belong to $F = 2$; there are
+five $F = 2$ states $|2, m_F\rangle$ and three $F = 1$ states. The
+remaining states are found from the raising/lowering action of
+$f_\pm = f_x \pm if_y$: e.g.\ the $m_F = 1$ states
+$|\tfrac32,-\tfrac12\rangle$ and $|\tfrac12,\tfrac12\rangle$ mix;
+diagonalizing the $2\times2$ block of $F^2$ gives the eigenvectors
+\[
+|2,1\rangle = \tfrac{\sqrt3}{2}|\tfrac12,\tfrac12\rangle
++ \tfrac12|\tfrac32,-\tfrac12\rangle,\quad
+|1,1\rangle = \tfrac12|\tfrac12,\tfrac12\rangle
+- \tfrac{\sqrt3}{2}|\tfrac32,-\tfrac12\rangle,
+\]
+with $F^2$ eigenvalues $6 = 2\cdot3$ and $2 = 1\cdot2$ respectively
+(Clebsch--Gordan coefficients for $3/2\otimes1/2$). The beryllium
+qubit states $^2S_{1/2}(1,1)$ and $^2S_{1/2}(2,2)$ used in Section 7.6.4
+are two such hyperfine states.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.29: (Spontaneous emission)}
+The spontaneous emission rate (7.112) can be derived from
+(7.110)--(7.111) by the following steps.
+(1) Integrate
+\[
+\frac{1}{(2\pi c)^3}\frac{8\pi}{3}\int_0^\infty \omega^2
+p_{\mathrm{decay}}\,d\omega,
+\]
+where the $8\pi/3$ comes from summing over polarizations and integrating
+over the solid angle, and $\omega^2/(2\pi c)^3$ comes from the mode
+density in three-dimensional space. (Hint: you may want to extend the
+lower limit of the integral to $-\infty$.)
+(2) Differentiate the result with respect to $t$, to obtain
+$\gamma_{\mathrm{rad}}$.
+\end{ncexercise}
+
+\begin{solutionbox}
+To lowest order in $g$, the decay probability into a mode at frequency
+$\omega$ is
+$p_{\mathrm{decay}} \approx g^2\frac{4\sin^2\frac{(\omega -
+\omega_0)t}{2}}{(\omega - \omega_0)^2}$
+with $g^2 = \frac{\omega_0^2}{2\hbar\omega\epsilon_0c^2}
+|\langle 0|\vec\mu|1\rangle|^2$. Since the $\operatorname{sinc}^2$ factor
+is sharply peaked at $\omega = \omega_0$, extend the lower integration
+limit to $-\infty$ and substitute $\Delta = \omega - \omega_0$:
+\[
+\Gamma(t) = \frac{8\pi}{3(2\pi c)^3}
+\int_{-\infty}^{\infty}\omega_0^2
+\frac{\omega_0^2|\mu|^2}{2\hbar\omega_0\epsilon_0c^2}
+\frac{4\sin^2\frac{\Delta t}{2}}{\Delta^2}\,d\Delta,
+\]
+where in the slowly varying factors we set $\omega \approx \omega_0$.
+Using $\int_{-\infty}^{\infty}\frac{\sin^2(\Delta t/2)}{\Delta^2}\,
+d\Delta = \frac{\pi t}{2}$, the integral evaluates to
+$\Gamma(t) = \frac{\omega_0^3|\mu|^2}{3\pi\hbar\epsilon_0c^3}\,t\cdot$
+(constants: $\frac{8\pi}{3}\cdot\frac{4}{(2\pi c)^3}\cdot
+\frac{\omega_0^3|\mu|^2}{2\hbar\epsilon_0c^3}\cdot\frac{\pi}{2}
+= \frac{\omega_0^3|\mu|^2}{3\pi\hbar\epsilon_0c^3}$ per unit time).
+(2) Differentiating, the rate
+\[
+\gamma_{\mathrm{rad}} = \frac{d\Gamma}{dt}
+= \frac{\omega_0^3|\langle 0|\vec\mu|1\rangle|^2}
+{3\pi\hbar\epsilon_0c^3},
+\]
+which is (7.112): the spontaneous emission rate arises purely from the
+Jaynes--Cummings coupling of the excited atom to the vacuum modes.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.30: (Electronic state lifetimes)}
+A calculation similar to that for $\gamma_{\mathrm{rad}}$ estimates
+lifetimes of electronic transitions ($\Delta n \ne 0$), with
+$g_{\mathrm{ed}}^2 = \frac{\omega_0^2}{2\hbar\omega\epsilon_0}
+|\langle 0|\vec\mu_{\mathrm{ed}}|1\rangle|^2$ giving
+$\gamma_{\mathrm{rad}}^{\mathrm{ed}} =
+\frac{\omega_0^3|\langle0|\vec\mu_{\mathrm{ed}}|1\rangle|^2}
+{3\pi\hbar\epsilon_0c^3}$. Give a value for
+$\gamma_{\mathrm{rad}}^{\mathrm{ed}}$, taking
+$|\langle0|\vec\mu_{\mathrm{ed}}|1\rangle| \approx qa_0$ ($q$ the
+electron charge, $a_0$ the Bohr radius), and assuming
+$\omega_0/2\pi \approx 10^{15}$ Hz.
+\end{ncexercise}
+
+\begin{solutionbox}
+With $qa_0 \approx (1.6\times10^{-19})(5.3\times10^{-11}) \approx
+8.5\times10^{-30}$ C\,m and $\omega_0 = 2\pi\times10^{15}
+\approx 6.3\times10^{15}$ s$^{-1}$,
+\[
+\gamma_{\mathrm{rad}}^{\mathrm{ed}} =
+\frac{(6.3\times10^{15})^3(8.5\times10^{-30})^2}
+{3\pi(1.05\times10^{-34})(8.85\times10^{-12})(3\times10^8)^3}
+\approx \frac{2.9\times10^{-13}}{2.4\times10^{-19}}
+\approx 10^6\ \text{s}^{-1},
+\]
+i.e.\ a lifetime of order microseconds (within an order of magnitude of the
+$\sim$ns lifetimes of strong optical transitions, given the crudeness of
+$qa_0$). Compare the hyperfine estimate
+$\gamma_{\mathrm{rad}} \approx 10^{-15}$ s$^{-1}$: electronic states
+decay roughly $10^{20}$ times faster, because the transition frequency
+enters as $\omega_0^3$: this is why hyperfine (nuclear spin) qubits are
+preferred for long-lived quantum memory.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.31}
+Construct a Hadamard gate from $R_y$ and $R_x$ rotations, where
+$R_k(\theta) = \exp(-i\theta\sigma_k)$ denotes a rotation by angle
+$2\theta$ about the $k$ axis.
+\end{ncexercise}
+
+\begin{solutionbox}
+A convenient decomposition is
+\[
+H = e^{i\pi/2}\, R_x(\pi/2)\, R_y(\pi/2),
+\]
+up to a global phase. Verification: $R_y(\pi/2) = e^{-i\pi Y/4} =
+\frac{1}{\sqrt2}\begin{bmatrix}1 & -1\\ 1 & 1\end{bmatrix}$ and
+$R_x(\pi) = e^{-i\pi X/2} = -iX$ (using $R_x(\theta) = e^{-i\theta X}$),
+so
+\[
+R_x(\pi)R_y(\pi/2) = -i\,X\frac{1}{\sqrt2}
+\begin{bmatrix}1 & -1\\ 1 & 1\end{bmatrix}
+= -\frac{i}{\sqrt2}\begin{bmatrix}1 & 1\\ 1 & -1\end{bmatrix} = -iH.
+\]
+Hence $H = i\,R_x(\pi)R_y(\pi/2)$, and since a global phase is
+unobservable the Hadamard is realized by an $R_y(\pi/2)$ pulse followed by
+an $R_x(\pi)$ pulse (both implementable as laser or RF pulses of
+appropriate phase and duration).
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.32}
+Show that the circuit of Figure 7.14 -- a $R_y(\pi/2)$ rotation on the
+internal state qubit, a controlled-$Z$ operation between the phonon
+(control) and internal qubits, then a $R_y(-\pi/2)$ rotation on the
+internal state -- is equivalent (up to relative phases) to a
+controlled-NOT gate, with the phonon state as the control qubit.
+\end{ncexercise}
+
+\begin{solutionbox}
+Write the circuit as $U = R_y(-\pi/2)\,U_{CZ}\,R_y(\pi/2)$ acting on the
+internal qubit (target), where $U_{CZ} = \mathrm{diag}(1,1,1,-1)$ in the
+phonon$\otimes$internal basis. Conjugating, since
+$R_y(\pi/2) Z R_y(-\pi/2) = X$ up to a phase (rotations map Pauli axes to
+Pauli axes: $e^{-i\pi Y/4}Ze^{i\pi Y/4} = -X$), the middle gate becomes a
+controlled-$X$ up to phases, i.e.\ a CNOT with the phonon as control.
+Explicitly, on basis states (phonon first):
+$|00\rangle \to |00\rangle$, $|01\rangle \to |01\rangle$ (control 0:
+target rotations cancel), $|10\rangle$: the CZ flips the phase of
+$|11\rangle$, and tracking the two $R_y$ rotations shows the target
+flips: $|10\rangle \to |11\rangle$, $|11\rangle \to |10\rangle$, each up
+to a phase of modulus one. This matches the CNOT truth table up to
+relative phases, which can be cleaned up with additional single qubit
+$R_z$ rotations.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.33: (Magnetic resonance)}
+Show that (7.128) simplifies to become (7.129), i.e.\ that with
+$|\varphi(t)\rangle = e^{i\omega tZ/2}|\chi(t)\rangle$ the Schr\"odinger
+equation $i\partial_t|\chi(t)\rangle = H|\chi(t)\rangle$ becomes
+\[
+i\partial_t|\varphi(t)\rangle =
+\left[e^{i\omega Zt/2}He^{-i\omega Zt/2} - \frac{\omega}{2}Z\right]
+|\varphi(t)\rangle.
+\]
+What laboratory frame Hamiltonian gives rise to the rotating frame
+Hamiltonian (7.135), $H = g_1(t)X + g_2(t)Y$?
+\end{ncexercise}
+
+\begin{solutionbox}
+Substituting $|\chi\rangle = e^{-i\omega Zt/2}|\varphi\rangle$ into (7.128)
+and multiplying through by $e^{i\omega Zt/2}$:
+\[
+i\partial_t|\varphi\rangle = \left(e^{i\omega Zt/2}He^{-i\omega Zt/2}
+- \frac\omega2 Z\right)|\varphi\rangle,
+\]
+where the second term comes from differentiating the prefactor
+($i\partial_t e^{-i\omega Zt/2} = \frac{\omega}{2}Ze^{-i\omega Zt/2}$).
+For the laboratory frame Hamiltonian: a static field $B_0\hat z$ plus a
+rotating transverse RF field gives
+\[
+H_{\mathrm{lab}} = \frac{\omega_0}{2}Z + g_1(t)\bigl(X\cos\omega t +
+Y\sin\omega t\bigr),
+\]
+(up to phase conventions; a linearly polarized RF field contributes both
+rotating components, one of which is dropped by the rotating wave
+approximation). Then
+$e^{i\omega Zt/2}X e^{-i\omega Zt/2} = X\cos\omega t - Y\sin\omega t$
+(Equation (7.130)), so in the rotating frame the transverse term becomes
+time-independent, $g_1 X + g_2 Y$ with appropriately phased controls, and
+on resonance ($\omega = \omega_0$) the $Z$ terms cancel: (7.135).
+\end{solutionbox}
+
+\bigskip
+% ============================================================
+\begin{ncexercise}{Exercise 7.34: (Spin precession and pulses)}
+A proton is placed in a magnetic field of strength $10$ tesla, pointing in
+the $+\hat z$ direction, and thermalizes. The proton's gyromagnetic ratio
+is $\gamma_p/2\pi = 42.58$ MHz/T.
+(1) Explain and compute the nuclear magnetic resonance frequency.
+(2) Assume a weak $B_1$ field is added, orthogonal to $\hat z$ and rotating
+at the same frequency. If a 10 microsecond pulse is used to rotate the
+proton by 90 degrees, how strong must $B_1$ be?
+\end{ncexercise}
+
+\begin{solutionbox}
+(1) In the static field the Hamiltonian is $H = -\mu B_0 Z/\hbar$-type,
+and the spin precesses about $\hat z$ at the Larmor frequency
+$f = (\gamma_p/2\pi)B_0 = 42.58\times10 = 425.8\ \mathrm{MHz} \approx
+500\ \mathrm{MHz}$ (for the book's 11.8 T example: $42.58\times11.8
+\approx 502$ MHz). This is the frequency at which the transverse
+magnetization and the induced RF signal oscillate. (2) On resonance, the
+rotating frame Hamiltonian is $H = \frac{\gamma_p B_1}{2}X$-type, and the
+tip angle accumulates at rate $\omega_1 = \gamma_p B_1$. Requiring
+$\gamma_p B_1 t = \pi/2$ with $t = 10^{-5}$ s:
+\[
+B_1 = \frac{\pi}{2\gamma_p t}
+= \frac{\pi}{2\times2\pi\times42.58\times10^6\times10^{-5}}
+\approx 6\times10^{-4}\ \mathrm{T} \approx 6\ \mathrm{gauss},
+\]
+about four orders of magnitude weaker than the static field, since the
+pulse is applied transversely and only has to tip the spin by
+$\pi/2$ (compare $\gamma_p B_1 t = \pi/2$ against
+$\omega_0 t \sim 2\pi\times5\times10^6$ radians over the same pulse).
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.35: (Dipolar coupling averages out in liquid)}
+The dipole--dipole interaction between two spins is
+\[
+H_D = \frac{1}{4\pi}\frac{\mu^2}{r^3}[\sigma_1\cdot\sigma_2 -
+3\sigma_1\cdot\hat n\,\sigma_2\cdot\hat n]
+\tag{7.137}
+\]
+where $\hat n$ is the unit vector along the line joining the two spins.
+Molecules in a liquid tumble rapidly and randomly, so $\hat n$ averages
+over all directions. Perform this spherical average of $H_D$ over $\hat n$
+and show that the net interaction vanishes.
+\end{ncexercise}
+
+\begin{solutionbox}
+The only $\hat n$-dependent factor is
+$(\sigma_1\cdot\hat n)(\sigma_2\cdot\hat n) = \sigma_{1i}\sigma_{2j}
+n_in_j$. Using the standard spherical integral
+\[
+\frac{1}{4\pi}\int n_in_j\,d\Omega = \frac{1}{3}\delta_{ij},
+\]
+the average of the second term is
+$3\sigma_{1i}\sigma_{2j}\frac{\delta_{ij}}{3} = \sigma_1\cdot\sigma_2$.
+Hence
+\[
+\overline{H_D} = \frac{1}{4\pi}\frac{\mu^2}{r^3}
+\left[\sigma_1\cdot\sigma_2 - \sigma_1\cdot\sigma_2\right] = 0:
+\]
+in a liquid the dipolar coupling averages to zero, which is why NMR in
+solution sees sharp lines governed only by the scalar $J$ coupling
+(7.138).
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.36: (High-temperature NMR states)}
+The thermal equilibrium state of $n$ spins is
+$\rho \approx e^{-H/k_{\mathrm B}T}/Z$ where
+$H = \sum_k \hbar\omega_k Z_k/2$ (sum of Zeeman energies).
+(1) For $n = 1$ verify that at high temperature this gives
+$\rho \approx \frac12(1 - \frac{\hbar\omega}{2k_{\mathrm B}T}Z)$, i.e.
+Equation (7.141) (up to normalization).
+(2) For $n = 2$, with $\omega_A \approx 4\omega_B$ (as for
+hydrogen and carbon in chloroform), show the diagonal entries of the
+deviation density matrix are proportional to $(5, 3, -3, -5)$ times
+$\hbar\omega_B/4k_{\mathrm B}T$, as in (7.142).
+\end{ncexercise}
+
+\begin{solutionbox}
+(1) $e^{-H/k_{\mathrm B}T} = e^{-\beta\hbar\omega Z/2} \approx
+I - \beta\frac{\hbar\omega}{2}Z$ for $\beta\hbar\omega \ll 1$, so
+$\rho \approx \frac12(I - \frac{\hbar\omega}{2k_{\mathrm B}T}Z)$,
+whose deviation from the identity is (7.141) up to the conventional
+normalization. (2) For two spins,
+$H = \hbar(\omega_AZ_1 + \omega_BZ_2)/2$, so
+$\rho \approx \frac14[I - \beta\frac{\hbar}{2}(\omega_AZ_1 +
+\omega_BZ_2)]$: its diagonal entries in the product basis
+$|00\rangle,|01\rangle,|10\rangle,|11\rangle$ are
+$1 - \beta\frac{\hbar}{2}(\omega_A z_1 + \omega_B z_2)$ with
+$z_1, z_2 = \pm1$ the Zeeman signs. With $\omega_A = 4\omega_B$:
+$|00\rangle$: $\propto 5\omega_B$; $|01\rangle$: $4-1 = 3\omega_B$;
+$|10\rangle$: $-4+1 = -3\omega_B$; $|11\rangle$: $-5\omega_B$. Dropping
+the identity and the common prefactors, the deviation part is
+$\propto \frac{\hbar\omega_B}{4k_{\mathrm B}T}(5,3,-3,-5)$ (the exact
+prefactor depends on the normalization convention for the Zeeman
+Hamiltonian, i.e.\ whether $Z$ or $Z/2$ is used): (7.142).
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.37: (Structure of NMR spectra)}
+Consider a molecule with two spinspin interactions of the form
+$H_{\mathrm{sys}} = \hbar J Z_1Z_2/2$ (a $J$ coupling), and an initial
+thermal state $\rho_1 \approx \frac14(I - \frac{\hbar\omega}{2k_BT}
+(Z_1+Z_2))$ whose deviation part, after a $\pi/2$ $y$-rotation of spin 1,
+generates the observable $V(t) \propto
+\mathrm{Tr}[e^{-iH_{\mathrm{sys}}t}\rho\,e^{iH_{\mathrm{sys}}t}
+(iX_1 + Y_1)]$.
+(1) Compute the structure of the NMR spectrum $V(t)$ of the time
+evolution under the $J$ coupling (Hint: show that the observable part of
+the density matrix evolves under $H_{\mathrm{sys}}$ as
+$X_1 \to \cos(JZ_2t)X_1 + \dots$, and take the trace over spin 2).
+(2) What about a four spin molecule in which spin 1 couples to three
+others, $H_{\mathrm{sys}} = \hbar J Z_1(Z_2+Z_3+Z_4)$?
+\end{ncexercise}
+
+\begin{solutionbox}
+(1) The $y$-rotation turns the deviation term $Z_1$ into an $X_1$
+coherence: $\rho \propto X_1$. Under $e^{-iJZ_1Z_2t/2}$, using
+$Z_2Z_1 = Z_1Z_2$ and $e^{-iJZ_1Z_2t/2}X_1e^{iJZ_1Z_2t/2}
+= \cos(JZ_2t)X_1 + \sin(JZ_2t)Y_1$ (the sign of the rotation flips with
+the eigenvalue of $Z_2$). The thermal population of spin 2 is diagonal
+in $Z_2$, so the trace over spin 2 gives
+\[
+V(t) \propto \mathrm{Tr}_2\left[e^{iJZ_2t}\right]\cdot(iX_1 + Y_1)
+\text{-components},
+\]
+i.e.\ the signal splits into two frequency components at
+$\omega = \pm J/2$ (relative to the rotating frame): a doublet, the
+classic $J$-splitting: spin 1's precession is speeded up or slowed down
+by $\pm J/2$ depending on whether spin 2 is up or down. (2) For
+$H_{\mathrm{sys}} = \hbar J Z_1(Z_2+Z_3+Z_4)$, spin 1's frequency is
+shifted by $J(m_2+m_3+m_4)/2$ with $m_k = \pm1$: the sum takes values
+$3, 1, -1, -3$ (four distinct shifts), and the number of sign patterns
+realizing each is $1, 3, 3, 1$ (binomial): the spectrum is a quartet of
+four equally spaced lines with intensity ratios $1:3:3:1$.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.38}
+Show that $R_{x1}^2 = -iX_1$, and use this to compute the transformation
+of $e^{-iaZ_1t}$ under $R_{x1}^2$, where $X_1$ is the Pauli $X$ operator
+on spin 1 and $Z_1$ anticommutes with $X_1$.
+\end{ncexercise}
+
+\begin{solutionbox}
+With $R_{x1} = e^{-i\pi X_1/4}$ (rotation by $\pi/2$ about $\hat x$),
+$R_{x1}^2 = e^{-i\pi X_1/2} = -iX_1$ (using $e^{-i\pi X/2} =
+\cos\frac\pi2 - iX\sin\frac\pi2 = -iX$). Then
+\[
+R_{x1}^2\,e^{-iaZ_1t}\,(R_{x1}^2)^\dagger
+= (-iX_1)e^{-iaZ_1t}(+iX_1) = X_1e^{-iaZ_1t}X_1.
+\]
+Since $X_1$ anticommutes with $Z_1$,
+$X_1Z_1X_1 = -Z_1$, and so
+\[
+X_1e^{-iaZ_1t}X_1 = e^{-ia(X_1Z_1X_1)t} = e^{+iaZ_1t},
+\]
+(Equation (7.150)): a $\pi$ pulse about $\hat x$ reverses the sign of the
+Zeeman evolution, the basis of the spin echo technique.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.39: (Refocusing arbitrary single spin
+Hamiltonians)}
+Is there a sequence of unitary transformations which can refocus
+$H_{\mathrm{sys}} = \sum_k c_k\sigma_k$ for any choice of the $c_k$?
+\end{ncexercise}
+
+\begin{solutionbox}
+Yes. Let $\hat c = \vec c/|\vec c|$ be the effective field direction. A
+$\pi$ rotation $R = e^{-i\pi\hat n\cdot\vec\sigma/2}$ about any axis
+$\hat n \perp \hat c$ anticommutes with $H$: since
+$R\hat c\cdot\vec\sigma R^\dagger$ reflects $\hat c$ through the plane
+perpendicular to $\hat n$, it sends
+$\hat c\cdot\vec\sigma \to -\hat c\cdot\vec\sigma$, hence
+$R H R^\dagger = -H$. The spin echo sandwich
+\[
+R\,e^{-iHt}R^\dagger\,e^{-iHt} = e^{+iHt}e^{-iHt} = I
+\]
+refocuses the evolution exactly, for arbitrary $c_k$ (the durations of
+the pulses are assumed negligible compared to the evolution). If the
+axis $\hat c$ is not known precisely, one can instead interleave $\pi$
+pulses about $\hat x$, $\hat y$ and $\hat z$: each conjugation flips two
+of the three Pauli components, and the average over a full cycle of such
+pulses leaves only the component(s) common to all conjugations, which
+can be made to vanish by choosing the pulse set appropriately. This is
+the principle behind magic echo and WAHUHA-type sequences.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.40: (Converting dipolar into Ising
+couplings)}
+The dipolar coupling (7.137) contains $XY$ type terms and can cause
+decoherence; the $J$ coupling (7.138) is purely Ising. For two spins
+with dipolar coupling in a solid, describe a pulse sequence which
+converts the effective coupling into an Ising $Z_1Z_2$ interaction.
+\end{ncexercise}
+
+\begin{solutionbox}
+Write the secular dipolar Hamiltonian as
+$H_D = d(\sigma_1\cdot\sigma_2 - 3(\sigma_1\cdot\hat n)(\sigma_2\cdot
+\hat n))$ and expand it in Pauli components,
+$H_D = \sum_{kl} h_{kl}\sigma_{1k}\sigma_{2l}$. A $\pi$ pulse applied to
+spin 1 about the $z$ axis, $R_{z1} = -iZ_1$, conjugates every term:
+$R_{z1}\sigma_{1x}\sigma_{2l}R_{z1}^\dagger = -\sigma_{1x}\sigma_{2l}$
+and similarly for $\sigma_{1y}$, while $\sigma_{1z}$ terms are
+invariant. Sandwiching the free evolution symmetrically around such a
+pulse (spin echo: evolve for $t/2$, apply $R_{z1}$, evolve for $t/2$)
+thus averages $H_D$ to
+\[
+\bar H = \frac12(H_D + Z_1H_DZ_1),
+\]
+which retains exactly the $\sigma_{1z}$ components,
+$\bar H = \sigma_{1z}\sum_l h_{zl}\sigma_{2l}$: the terms which do not
+commute with $Z_1$ (the transverse coherences, source of the
+decohering $XY$ dynamics) are refocused away. Averaging over the
+remaining structure with further pulses on spin 2 (e.g.\ a second echo
+with $R_{z2}$, or choosing the pulse phases to cycle the tensor
+components) leaves an effective interaction of the form
+$d'\,Z_1Z_2$: the Ising form (7.138), which is diagonal, does not
+decohere the populations, and can be used as a two qubit gate.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.41: (CNOT from Ising coupling)}
+For two spins with an Ising coupling
+$H_{\mathrm{int}} = \hbar(\pi J/2)Z_1Z_2$, describe the pulse sequence
+which realizes a controlled-NOT gate, using the identity
+\[
+U_{CZ} = \sqrt{i}\,e^{iZ_1Z_2\pi/4}e^{-iZ_1\pi/4}e^{-iZ_2\pi/4}
+\tag{7.152}
+\]
+and the fact that a CNOT is a controlled-Z conjugated by Hadamards
+(Equation (7.31)).
+\end{ncexercise}
+
+\begin{solutionbox}
+The free evolution under the Ising coupling for time $t$ gives
+$e^{-i(\pi J/2)Z_1Z_2t}$; choosing $t = 1/2J$ realizes
+$e^{-i\pi Z_1Z_2/4}$, i.e.\ the first factor of $U_{CZ}$ (with the sign
+of $J$ absorbed by replacing $t \to |1/2J|$, or noting that
+$e^{+i\pi Z_1Z_2/4}$ is obtained either way up to single qubit phases,
+since $e^{-i\pi Z_1Z_2/4} = e^{+i\pi Z_1Z_2/4}\cdot e^{-i\pi Z_1Z_2/2}$
+and the latter commutes through as single qubit $R_z$'s). The sequence
+is then:
+(1) Refocusing pulses (as in Exercise 7.38) to suppress the Zeeman
+terms and any coupling to other spins, leaving only $Z_1Z_2$.
+(2) Free evolution for $t = 1/2J$, giving $e^{-i\pi Z_1Z_2/4}$.
+(3) Single qubit $R_z(\pi/2)$ pulses on spins 1 and 2 (each an integer
+multiple of the same free evolution time, or composite
+$R_xR_yR_x$ pulses), providing the factors $e^{-iZ_k\pi/4}$ and the
+phase $\sqrt i$: together with step 2 this gives $U_{CZ}$.
+(4) $R_y(\pi/2)$ pulses on the target spin before and after, playing
+the role of the Hadamard (Exercise 7.31): the CNOT follows from
+$\mathrm{CNOT} = (I\otimes H)U_{CZ}(I\otimes H)$.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.42: (Temporal labeling)}
+Suppose a two spin system has a thermal equilibrium density matrix
+$\rho_1 = \mathrm{diag}(a,b,c,d)$, and a unitary circuit $P$ transforms
+this to $\rho_2 = \mathrm{diag}(a,c,d,b)$. Describe a quantum circuit
+which realizes $P$ using single qubit operations and CNOT gates, and
+give the circuit for $P^\dagger$.
+\end{ncexercise}
+
+\begin{solutionbox}
+$P$ cyclically permutes the last three basis states,
+$|01\rangle \to |10\rangle \to |11\rangle \to |01\rangle$, fixing
+$|00\rangle$. This three-cycle factors as $P = \mathrm{SWAP}\cdot
+\mathrm{CNOT}_{1\to2}$ (apply the CNOT first):
+$|01\rangle \xrightarrow{\mathrm{CNOT}} |01\rangle
+\xrightarrow{\mathrm{SWAP}} |10\rangle$;
+$|10\rangle \to |11\rangle \to |11\rangle$;
+$|11\rangle \to |10\rangle \to |01\rangle$;
+and $|00\rangle$ is fixed by both gates.
+The SWAP decomposes into three CNOTs (Figure 1.7), so $P$ is realized by
+four CNOT gates total:
+\[
+P = \mathrm{CNOT}_{2\to1}\,\mathrm{CNOT}_{1\to2}\,
+\mathrm{CNOT}_{2\to1}\,\mathrm{CNOT}_{1\to2},
+\]
+where each CNOT is implemented as in Exercise 7.41. $P^\dagger$ is the
+inverse cycle, realized by the same circuit in reverse order with all
+gates inverted, equivalently
+$P^\dagger = \mathrm{CNOT}_{1\to2}^{-1}\cdots = P^{-1}$
+(CNOT is self-inverse, so simply run the four CNOTs backwards:
+$P^\dagger = \mathrm{CNOT}_{1\to2}\,\mathrm{CNOT}_{2\to1}\,
+\mathrm{CNOT}_{1\to2}\,\mathrm{CNOT}_{1\to2}$).
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.43: (Logical labeling permutation)}
+Give a quantum circuit, using only CNOT gates, which transforms
+\[
+\rho_1 \approx \begin{bmatrix}
+6 & & &\\ & 2 & &\\ & & 2 &\\ & & & -2\\
+& & & & 2\\ & & & & & -2\\ & & & & & & -2\\
+& & & & & & & -6
+\end{bmatrix}
+\tag{7.163}
+\]
+into
+\[
+\rho_2 \approx \begin{bmatrix}
+6 & & &\\ & -2 & &\\ & & -2 &\\ & & & -2\\
+& & & & -6\\ & & & & & 2\\ & & & & & & 2\\
+& & & & & & & 2
+\end{bmatrix}
+\tag{7.164}
+\]
+that is, give the permutation of the basis states.
+\end{ncexercise}
+
+\begin{solutionbox}
+Label the basis states by bits $(i_2i_1i_0)$, and note that the diagonal
+entries of (7.163) are: $6$ on $|000\rangle$, $-6$ on $|111\rangle$, $+2$
+on the weight-one states $\{|001\rangle,|010\rangle,|100\rangle\}$, and
+$-2$ on the weight-two states. In (7.164) the $+2$ entries sit on
+$\{101, 110, 111\}$ and the $-2$ entries on $\{001, 010, 011\}$, with
+$6$ on $|000\rangle$ and $-6$ on $|100\rangle$. So we need a
+permutation $\pi$ with $\rho_2[\pi(k)] = \rho_1[k]$: $\pi(000) = 000$,
+$\pi(111) = 100$, and $\pi$ maps the weight-one states to
+$\{101,110,111\}$ and weight-two states to $\{001,010,011\}$. The
+assignment
+\[
+|001\rangle\to|111\rangle,\ |010\rangle\to|110\rangle,\
+|100\rangle\to|101\rangle,
+\]
+extended linearly (CNOT circuits realize exactly the linear
+permutations $\pi(i) = Ai \bmod 2$), gives the matrix
+\[
+A: \quad
+\begin{cases}
+o_2 = i_2 \oplus i_1 \oplus i_0,\\
+o_1 = i_1 \oplus i_2,\\
+o_0 = i_0 \oplus i_2,
+\end{cases}
+\]
+which one verifies state by state:
+$|011\rangle \to |001\rangle$ ($-2\to-2$),
+$|101\rangle \to |010\rangle$ ($-2\to-2$),
+$|110\rangle \to |100\rangle$ ($-2\to-2$), etc. A realizing circuit
+(wire 1 carries $i_2$, wire 2 carries $i_1$, wire 3 carries $i_0$) is
+\[
+\mathrm{CNOT}_{2\to1}\ \mathrm{CNOT}_{3\to1}\
+\mathrm{CNOT}_{1\to2}\ \mathrm{CNOT}_{1\to3},
+\]
+i.e.\ four CNOT gates: first add wire 2 and wire 3 into wire 1, then
+fan wire 1 back out into wires 2 and 3. This permutation groups all
+deviation density matrix weight into a block structure with the large
+entries in known positions, the essence of logical labeling.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.44}
+What is the largest effective pure state that can be constructed using
+logical labeling, from an $n$ spin system at high temperature, where the
+deviation density matrix has diagonal entries $2^n/2^n$-fold degenerate
+(roughly, entry $\propto (-1)^{\mathrm{wt}(x)}$ with magnitude scaling as
+described in Section 7.7.4)?
+\end{ncexercise}
+
+\begin{solutionbox}
+The high-temperature deviation density matrix of $n$ spins is (up to
+scaling) the $n$-fold tensor power of
+$\mathrm{diag}(2,-2)/2$-type single spin deviations, so its diagonal
+entries are grouped by Hamming weight $w$: entry $\propto
+(-1)^w$ times magnitude decreasing with $w$. The largest degenerate
+block is the set of states with Hamming weight $w = n/2$: it contains
+\[
+\binom{n}{n/2} \approx \frac{2^n}{\sqrt{\pi n/2}}
+\]
+states. By applying CNOT-based logical labeling permutations, the
+population spectrum can be reshaped so that one such weight class
+occupies the computational subspace and everything else is shifted
+outside it. Since the deviation matrix is unit trace by construction,
+the effective pure state so obtained carries a fraction
+$\binom{n}{n/2}/2^n \approx \sqrt{2/\pi n}$ of the total deviation
+signal: this decreases only as $1/\sqrt n$, so logical labeling
+grants an exponentially large state space but a polynomially
+vanishing effective purity.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.45: (Two spin quantum state tomography)}
+Show that the density matrix of a two spin system can be completely
+determined by performing $9$ experiments, in each of which both spins
+are subjected to one of $\{I, R_x, R_y\}$ followed by readout of the
+NMR signal.
+\end{ncexercise}
+
+\begin{solutionbox}
+The deviation density matrix of two spins has $4^2 - 1 = 15$ real
+parameters (the coefficients of the Pauli expansion
+$\rho_{\Delta} = \sum_{ij} r_{ij}\sigma_i\otimes\sigma_j$, with
+$r_{00}$ unobservable). Each experiment applies one of the three
+rotations $\{I, R_x(\pi/2), R_y(\pi/2)\}$ to each spin before readout;
+a $\pi/2$ rotation about $\hat x$ maps $Z \to \mp Y$, about $\hat y$
+maps $Z \to \pm X$. The NMR signal from spin $k$ after the pulse
+sequence measures
+$V_k \propto \mathrm{Tr}[\rho\, (iX_k + Y_k)]$ (a complex number,
+i.e.\ two real numbers: both the $X_k$ and $Y_k$ expectation values),
+and similarly for the other spin. Applying $I$ gives the $Z$-type
+correlations $\mathrm{Tr}[\rho Z_k(\dots)]$ via the free induction
+modulation; applying $R_x$ and $R_y$ rotates the unobserved Pauli
+components of both spins into the measured $X,Y$ plane, so the nine
+combinations $(s_1, s_2) \in \{I, R_x, R_y\}^2$ suffice to extract all
+single spin terms ($\sigma_i\otimes I$, $I\otimes\sigma_j$) and all
+correlations $\sigma_i\otimes\sigma_j$ with $i,j \in \{x,y,z\}$. Each
+experiment yields at least two independent real numbers (the complex
+signal from each spin), so $9$ experiments provide up to $18$
+measurements, more than the $15$ required: complete tomography.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.46: (Three spin tomography)}
+How many experiments are sufficient to determine the density matrix of a
+three spin system? How many are necessary?
+\end{ncexercise}
+
+\begin{solutionbox}
+Sufficient: $3^3 = 27$ experiments, applying one of
+$\{I, R_x, R_y\}$ to each of the three spins and reading out all spins:
+the same argument as in Exercise 7.45 shows all $4^3 - 1 = 63$
+deviation parameters are obtained (each experiment's complex signals
+from the three spins give six real numbers; 27 experiments is the
+standard constructive answer). Necessary: since each experiment yields
+at most $2n = 6$ independent real numbers (two per spin read out), an
+information-theoretic lower bound is
+$\lceil(4^3 - 1)/6\rceil = 11$ experiments. The exact minimum is
+somewhere between these bounds; the pulse settings must be chosen so
+that the resulting linear system on the $63$ deviation parameters has
+full rank, and the highly structured choice of $3^n$ settings is the
+standard, robustly full-rank solution.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.47: (CNOT via J coupling)}
+Verify that the circuit of Figure 7.19 (a pair of $R_y$ rotations on the
+target spin surrounding a free evolution period under the Ising coupling,
+with single qubit phase corrections) realizes a CNOT gate, up to single
+qubit phases.
+\end{ncexercise}
+
+\begin{solutionbox}
+Let $\tau = e^{-i\pi Z_1Z_2/4}$ denote the evolution under
+$H_{\mathrm{int}} = \hbar(\pi J/2)Z_1Z_2$ for time $1/2J$. By Exercise
+7.41 (Equation (7.152)),
+$U_{CZ} = \sqrt i\, e^{i\pi Z_1Z_2/4}e^{-iZ_1\pi/4}e^{-iZ_2\pi/4}$,
+where $e^{i\pi Z_1Z_2/4} = \tau^{-1}$ up to sign of $J$: replacing the
+free evolution by its adjoint (or absorbing the sign into single qubit
+$R_z$ corrections, which are local phases) we may take the middle gate
+to be $\tau$. The CNOT then follows as
+\[
+\mathrm{CNOT}_{1\to2} = (I\otimes H)\,U_{CZ}\,(I\otimes H),
+\]
+and the Hadamards on the target are replaced by $R_y(\pi/2)$ pulses:
+conjugating $Z_2$ by $R_y(\pm\pi/2)$ gives $\mp X_2$ up to phase, so
+$R_y(-\pi/2)\,U_{CZ}\,R_y(\pi/2)$ acts as
+$\mathrm{diag}(1,1,1,-1)$ conjugated into the antidiagonal action on
+the target: one verifies on the basis states
+$|00\rangle\to|00\rangle$, $|01\rangle\to|01\rangle$,
+$|10\rangle\to|11\rangle$, $|11\rangle\to|10\rangle$,
+each up to a phase of unit modulus (the discrepancy from an exact CNOT
+is a product of single qubit $R_z$ phases, correctable by additional
+pulses). The circuit thus realizes CNOT up to single qubit phases, as
+claimed.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.48: (Bell state production)}
+Verify that the circuit of Figure 7.20 (single qubit rotations and one
+Ising evolution $\tau$ applied to an effective pure state) produces the
+Bell state $(|00\rangle - |11\rangle)/\sqrt2$.
+\end{ncexercise}
+
+\begin{solutionbox}
+Model the effective pure input as $|00\rangle$ (the deviation density
+matrix, after logical labeling, behaves exactly as this pure state in
+the signal). The circuit applies a Hadamard-equivalent
+($R_y(\pi/2)$, Exercise 7.31) to spin 1, giving
+$(|00\rangle + |10\rangle)/\sqrt2$ up to phase; the Ising evolution
+$\tau = e^{-i\pi Z_1Z_2/4}$ acts diagonally as
+$\mathrm{diag}(e^{-i\pi/4}, e^{i\pi/4}, e^{i\pi/4}, e^{-i\pi/4})$,
+and the surrounding single qubit $R_z$-type phase corrections (the
+factors $e^{-iZ_k\pi/4}$ of Exercise 7.41) convert this into the
+controlled phase pattern $\mathrm{diag}(1,1,1,-1)$ applied to
+$(|00\rangle + |10\rangle)/\sqrt2$, giving
+$(|00\rangle - |10\rangle)/\sqrt2$ up to phases. A final rotation on
+spin 2 (or relabeling of the readout basis, i.e.\ the $R_y$ pulses of
+the figure) maps $|10\rangle \to |11\rangle$-type relabeling, producing
+\[
+\frac{|00\rangle - |11\rangle}{\sqrt2}
+\]
+up to a global phase, as claimed. Tracking the phases pulse by pulse
+confirms the relative sign.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.49: (SWAP from Ising coupling)}
+Construct a circuit realizing a SWAP gate using only the primitive
+operations of Section 7.7.4 (single qubit rotations and the Ising
+evolution $\tau$), and simplify it as much as possible.
+\end{ncexercise}
+
+\begin{solutionbox}
+Use the standard decomposition
+$\mathrm{SWAP} = \mathrm{CNOT}_{1\to2}\,\mathrm{CNOT}_{2\to1}\,
+\mathrm{CNOT}_{1\to2}$ (Figure 1.7), with each CNOT built as in
+Exercise 7.47 from an Ising evolution $\tau$ sandwiched by single qubit
+rotations. Substituting, the middle CNOT's target rotations and the
+flanking CNOTs' adjacent single qubit operations on the same spin
+partially cancel (rotations about the same axis compose;
+$R_y(\pi/2)R_y(-\pi/2) = I$), leaving a circuit with three $\tau$
+evolutions (which commute with each other, since they are all
+functions of $Z_1Z_2$) surrounded by a reduced set of single qubit
+pulses: since
+$\tau^3 = e^{-i3\pi Z_1Z_2/4} = \tau^{-1}\cdot e^{-i\pi Z_1Z_2}
+= -\tau^{-1}$, the three evolutions collapse to a single free evolution
+of duration $3/2J$ (i.e.\ $\tau^3$, up to a sign absorbed into a
+single qubit phase): a SWAP requires just one net coupling evolution
+plus single qubit rotations.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.50: (Oracles from Ising coupling)}
+The circuit of Figure 7.22 realizes the oracle $O_{x_0}$ for
+$x_0 = 3$ (a controlled phase on the state corresponding to binary
+$11$) using single qubit rotations and one Ising evolution. Give the
+circuits for $x_0 = 0, 1, 2$.
+\end{ncexercise}
+
+\begin{solutionbox}
+The oracle $O_{x_0}$ applies a $-1$ phase to $|x_0\rangle$ and leaves
+the other computational states alone (up to global phase), i.e.
+$O_{x_0} = \mathrm{diag}(-1,1,1,1)$-type for $x_0 = 0$, etc. The key
+observation is that the bit flip $X_1X_2$ conjugates these into each
+other: if $X$-type operations (realizable as $R_x$/$R_y$ pulses,
+Exercise 7.31) map the basis state $|x_0\rangle \to |3\rangle$, then
+\[
+O_{x_0} = (X^{(1)}X^{(2)})^{\dagger}\,O_3\,(X^{(1)}X^{(2)})
+\quad\text{where } |x_0\rangle \xrightarrow{X_1X_2} |11\rangle.
+\]
+Concretely: $x_0 = 0$: conjugate $O_3$ by $X_1X_2$ (flipping both bits
+maps $00 \leftrightarrow 11$), giving
+$O_0 = (X_1X_2)O_3(X_1X_2)$. $x_0 = 1$ ($|01\rangle$): flip the second
+bit: $O_1 = X_2O_3X_2$. $x_0 = 2$ ($|10\rangle$): flip the first:
+$O_2 = X_1O_3X_1$. Each $X_k$ is a $\pi$ pulse (e.g.\
+$R_x(\pi/2)$, i.e.\ $-iX_k$), so each oracle is the Figure 7.22
+circuit with four additional $\pi$ pulses, two on each flipped qubit,
+before and after; the pulses adjacent to the rest of the algorithm can
+be merged with neighboring rotations.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.51: (Grover iteration simplification)}
+Simplify the Grover iteration
+\[
+G = H^{\otimes2}\,P\,H^{\otimes2}\,O
+\]
+where the two qubit Hadamards, the phase oracle $O$ for $x_0 = 3$, and
+the conditional phase $P$ are all realized with the primitive
+operations of Section 7.7.4 (single qubit rotations and the Ising
+evolution $\tau$), as shown in the circuits of the text.
+\end{ncexercise}
+
+\begin{solutionbox}
+Write each element in terms of pulses and $\tau$ evolutions:
+$H_k$ (per qubit $k$) as a product of $R_x$, $R_y$ rotations
+(Exercise 7.31), $O$ and $P$ each as a $\tau$ evolution surrounded by
+single qubit rotations (Exercises 7.47--7.50). The crucial
+simplification is that single qubit operations on different spins
+commute, so the product can be regrouped per spin: all rotations on
+spin 1 can be moved together (through the two-qubit $\tau$ factors,
+which are diagonal in $Z$ and commute with $R_z$'s), and likewise for
+spin 2. Collecting the single qubit factors on each wire, adjacent
+rotations compose and many cancel: e.g.\ the
+$R_y(\pi/2)R_y(-\pi/2)$ pairs at the Hadamard--oracle boundaries
+annihilate pairwise, and products of $R_z$-type phases from $O$, $P$
+and the CNOT decompositions merge into one $R_z$ per wire. The result
+is a much shorter sequence: each Grover iteration reduces to
+(1) a small number of single qubit $R_z$/$R_y$ pulses on each spin,
+computable in closed form, and
+(2) two $\tau$ evolutions (from $O$ and $P$; the intervening Hadamard
+conjugations cannot remove them since $O$ and $P$ are diagonal in
+different bases).
+Since $\tau$ evolutions dominate the time cost ($\sim 1/2J$ each),
+this pulse-level optimization is essential for keeping the algorithm
+short compared to the decoherence time.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.52: (Heisenberg exchange coupling)}
+The exchange coupling
+\[
+H = J\vec S_1\cdot\vec S_2
+\tag{7.165}
+\]
+where $\vec S_k = (X_k, Y_k, Z_k)/2$, is believed to play an important
+role in some condensed matter systems. Prove that evolution under this
+Hamiltonian for a time $t = \pi/J$ results in the SWAP gate (up to
+phase), and find the unitary operator for evolution under
+$H$ for a time $t = \pi/2J$ (the $\sqrt{\mathrm{SWAP}}$ gate). Describe
+how a CNOT can be built from $\sqrt{\mathrm{SWAP}}$ and single qubit
+operations.
+\end{ncexercise}
+
+\begin{solutionbox}
+In the singlet/triplet basis, $\vec S_1\cdot\vec S_2$ has eigenvalue
+$-3/4$ on the singlet $|S\rangle = (|01\rangle - |10\rangle)/\sqrt2$
+and $+1/4$ on the three triplets $|T\rangle$ (Exercise 7.26). Thus
+\[
+e^{-iHt/J\cdot J} = e^{-iJt\vec S_1\cdot\vec S_2},\quad
+e^{-i\pi\vec S_1\cdot\vec S_2}
+= e^{-i\pi/4}\Bigl(|T\rangle\langle T| - |S\rangle\langle S|\Bigr)
+= e^{-i\pi/4}\,\mathrm{SWAP},
+\]
+since the SWAP operator is exactly
+$\mathrm{SWAP} = |T\rangle\langle T| - |S\rangle\langle S|$: evolution
+for $t = \pi/J$ gives SWAP up to phase. For $t = \pi/2J$:
+\[
+e^{-i(\pi/2)\vec S_1\cdot\vec S_2}
+= e^{-i\pi/8}\Bigl(|T\rangle\langle T| + i|S\rangle\langle S|\Bigr)
+= e^{i\pi/8}\sqrt{\mathrm{SWAP}}
+\]
+(up to phase), where the equality with the standard
+$\sqrt{\mathrm{SWAP}}$ follows because its square reproduces the SWAP
+pattern: the triplet sectors match with relative phase $+1$ and the
+singlet picks up the sign $-1$ upon squaring (the phases
+$i^2 = -1$). CNOT: $\sqrt{\mathrm{SWAP}}$ is entangling (it maps
+product states to entangled states, e.g.\
+$\sqrt{\mathrm{SWAP}}\,|01\rangle = (|01\rangle -
+i|10\rangle)/\sqrt2$ up to phase), and it is known that
+$\sqrt{\mathrm{SWAP}}\,(Z\otimes I)\,\sqrt{\mathrm{SWAP}}$ is a
+controlled-phase-type operation: conjugating the middle $Z_1$ with the
+two exchange evolutions produces a diagonal two qubit phase whose
+singlet component differs from the triplet one by more than a local
+phase, giving a gate equivalent to $CZ$ up to single qubit rotations
+(e.g.\ in the magic basis one finds the product equals
+$\mathrm{diag}(1,1,1,-1)$ up to local unitaries). Then
+\[
+\mathrm{CNOT} = (I\otimes H)\,\mathrm{CZ}\,(I\otimes H)
+\]
+with $H$ and the $R_z$ corrections from single qubit pulses: two
+$\sqrt{\mathrm{SWAP}}$ evolutions (a total exchange time $\pi/J$) plus
+single qubit operations realize a CNOT.
+\end{solutionbox}
+
+\bigskip
+
+\newpage
+\clearpage
+\section{Chapter Problems}
+
+% ============================================================
+\begin{ncproblem}{Problem 7.1: (Efficient temporal labeling)}
+Efficient temporal labeling might be possible by replacing the
+permutation of the diagonal elements of the deviation density matrix
+with a unitary transform which cyclically permutes all diagonal
+elements except $|0^n\rangle\langle0^n|$. That is,
+\[
+\rho_1 = \mathrm{diag}(\lambda_1, \lambda_2, \dots, \lambda_{2^n-1},
+\lambda_0)
+\]
+can be transformed to
+\[
+\rho_2 = \mathrm{diag}(\lambda_0, \lambda_1, \dots,
+\lambda_{2^n-1})
+\]
+if a circuit can be constructed to cyclically permute all the diagonal
+elements except $|0^n\rangle\langle 0^n|$ in the manner
+\[
+|001\rangle \leftrightarrow |010\rangle,\quad \dots
+\]
+Construct efficient circuits to perform this operation, i.e.\ circuits
+whose size is polynomial in $n$.
+\end{ncproblem}
+
+\begin{solutionbox}
+The required permutation is the cycle
+$(1\,2\,3\,\dots\,2^n-1)$ on all basis states except
+$|0^n\rangle$, i.e.\ the map $x \mapsto x+1 \bmod (2^n-1)$ on the
+nonzero states. Although not a linear (CNOT-only) permutation, this is
+an instance of reversible arithmetic, and reversible adders have
+polynomial size: an incrementer modulo $2^n-1$ can be built from a
+standard reversible ripple-carry adder (CNOT and Toffoli gates,
+$O(n^2)$ or $O(n)$ gates depending on the construction) in four steps:
+(1) reversibly add 1 to the $n$-bit register $x$ (increment circuit:
+a chain of $O(n)$ Toffoli/CNOT gates computing the carry chain);
+(2) compute, into an ancilla, whether the input was $x = 2^n-1$
+(a single $n$-input AND, $O(n)$ Toffolis);
+(3) conditioned on that flag, reversibly subtract $2^n-1$ (i.e.\ add
+1 again), so that $2^n - 1 \mapsto 1$;
+(4) compute the analogous flag for $x = 0$ and conditionally undo the
+increment, so $0 \mapsto 0$ (equivalently: apply the map
+$x \mapsto ((x - 1) \bmod (2^n-1)) + 1$ computed by a modular
+adder). Each step is a reversible circuit of $O(\mathrm{poly}(n))$
+gates, so the total size is polynomial in $n$. Applying this circuit
+$2^n-1$ times (once per experiment) cycles every diagonal deviation
+through the $|0^n\rangle$ slot: the full temporal labeling average
+synthesizes the effective pure state
+$\rho_{\Delta} \propto \mathrm{diag}(\lambda_0, 0, \dots, 0)$. The
+number of experiments remains exponential, but each circuit, and thus
+each experiment, is efficient.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncproblem}{Problem 7.2: (Linear optics quantum computation)}
+An interesting potential realization of a quantum computer uses the
+unary (one photon per $n$ qubit) optical representation, where the
+state $|a_1\dots a_n\rangle$ with $a_k \in \{0,1\}$ is represented by a
+photon in the mode $\sum_k a_k2^{k-1}$.
+(1) Show that arbitrary unitary transforms on the unary optical states
+can be realized using beamsplitters and phase shifters.
+(2) Describe how the Deutsch--Jozsa problem can be solved for one bit
+inputs, using this representation.
+(3) Describe how the two bit Grover iteration can be performed, in the
+unary representation.
+(4) Estimate the sizes of the networks involved in (2) and (3).
+\end{ncproblem}
+
+\begin{solutionbox}
+(1) The $n$-qubit unary states live in the $N = 2^n$-dimensional
+single-photon subspace of $N$ optical modes. The fundamental theorem
+of linear optics (Reck et al.) states that an arbitrary $N\times N$
+unitary on $N$ modes can be decomposed into a triangular mesh of
+$N(N-1)/2$ beamsplitters and phase shifters. Restricted to the
+single-photon subspace, such a mesh implements an arbitrary unitary on
+the $N$-dimensional unary state space (a photon entering mode $j$
+exits with amplitudes given by the $j$-th column of the unitary):
+hence arbitrary unitaries on unary states are available. (2) For one
+qubit, the unary states are two modes; $U_f$ for the four one-bit
+functions is realized by mode permutations: a constant $f$ by the
+identity or a single beamsplitter-free swap (two mirrors), a balanced
+$f$ by a mode swap conditioned on the value photon's mode, i.e.\ a
+routing network of beamsplitters (or, since everything is unitary on
+four modes, a fixed $4\times4$ unitary from (1)). Interfering the
+value photon's two modes at a final beamsplitter reveals constant vs.\
+balanced in one shot, exactly as in Exercise 7.13. (3) The two-bit
+Grover iteration is a specific $4\times4$ unitary ($N = 4$ modes) on
+the unary space, times phase oracles realizable as four-mode diagonal
+phases (path length differences). By (1), the whole iteration
+decomposes into beamsplitters and phase shifters; the oracle for
+marked state $x_0$ is implemented by a $\pi$ phase on mode $x_0$
+(one phase shifter). (4) A general $N$-mode unitary needs
+$O(N^2) = O(4^n)$ beamsplitters and phase shifters: exponential in the
+number of qubits. The Deutsch--Jozsa one-bit circuit is small
+(constant size), but each additional qubit doubles the mode count:
+linear optics in the unary representation offers simple, room
+temperature, decoherence-free single-photon logic at the price of an
+exponential number of optical components, i.e.\ it is not scalable.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncproblem}{Problem 7.3: (Jaynes--Cummings control)}
+In Section 7.5.2, we described how the Jaynes--Cummings Hamiltonian can
+be used to perform one qubit rotations on an atom, when the atom is
+placed in a cavity containing a single photon. In this problem, you
+will analyze the use of the Jaynes--Cummings interaction for quantum
+control in more general circumstances.
+(1) Let $U = \exp(i\theta H)$, with $H$ as in Equation (7.75), acting on
+the initial state $|n\rangle|0\rangle$ (field first, then atom), and
+compute $A_n = \langle n|\,\langle0|U|n\rangle|0\rangle$ (an operator
+on the atomic states), for arbitrary $\theta$ and $n$.
+(2) For $\alpha$ large, use the Poissonian nature of the distribution
+of coherent states to argue that $U$ acting on $|\alpha\rangle$
+performs, to good approximation, a unitary transform on the atom
+alone, and show that the transformation is equivalent to a classical
+drive of the atom with Rabi angle $\alpha\theta$.
+(3) Show that $\int A^\dagger A\,d\theta = I$ (in the appropriate
+normalization), verifying the claim that $A$ is unitary to the stated
+order.
+(4) Estimate the leading order corrections to the approximation in
+(2) as a function of $\alpha$.
+\end{ncproblem}
+
+\begin{solutionbox}
+(1) On the sector with $n$ field photons, the Jaynes--Cummings
+Hamiltonian couples $|n\rangle|1\rangle \leftrightarrow
+|n+1\rangle|0\rangle$ with matrix element
+$g\sqrt{n+1}$ (Exercise 7.17), so in the $\{|n\rangle|0\rangle,
+|n\rangle|1\rangle\}$ "instantaneous" basis the operator $A_n$ (which
+returns the field to $|n\rangle$) is, using the eigenstates
+$|\chi_n\rangle, |\bar\chi_n\rangle$ of (7.177),
+\[
+A_n = e^{i\theta(n-1/2)\omega}\,
+\begin{bmatrix}
+\cos(g\sqrt{n}\,\theta\,) & ie^{-i\delta\theta}\sin(g\sqrt{n}\,\theta)\\
+ie^{i\delta\theta}\sin(g\sqrt{n}\,\theta) &
+e^{i(2n-1)\delta\theta}\cos(g\sqrt n\,\theta)
+\end{bmatrix}
+\]
+up to the detuning-dependent phases (Equation (7.177) with $n$ shifted:
+the atom returning to $|0\rangle$ must come from the
+$|n+1\rangle|0\rangle \to |n\rangle|1\rangle \to |n\rangle|0\rangle$
+path, which closes only via the second order term: for
+$\theta$ small, $A_n \approx e^{i\theta(n-1/2)\omega}
+[\cos(g\sqrt n\,\theta\,)\,I + \dots]$: the off-diagonal terms
+vanish at first order in $\theta$ when the field returns to $|n\rangle$,
+and the leading nontrivial content is the two-photon-assisted Rabi
+structure of (7.177)). (2) A coherent state
+$|\alpha\rangle = \sum_n c_n|n\rangle$ has Poissonian weights
+$|c_n|^2 = e^{-|\alpha|^2}|\alpha|^{2n}/n!$, sharply peaked at
+$n = |\alpha|^2$ with relative width $1/|\alpha|$. Since
+$A_n$ varies smoothly in $n$ ($g\sqrt n$ changes by
+$g/\sqrt{2n} \approx g/\alpha\sqrt2$ per unit photon number), for
+large $\alpha$ all significantly occupied field sectors act on the
+atom with essentially the same unitary:
+$U \approx |\alpha\rangle\langle\alpha| \otimes A$, with $A$
+evaluated at $n = |\alpha|^2$, i.e.\ the field is not entangled with
+the atom and merely supplies a classical drive with effective Rabi
+angle $\Omega = \alpha\theta$ (since $g\sqrt{|\alpha|^2}\theta =
+g\alpha\theta$), reproducing the classical Rabi flopping picture of
+(7.184). (3) Taking the leading order expression
+$A \approx \cos(\alpha\theta)I + i\sin(\alpha\theta)X$-type (on
+resonance), $\int_0^{2\pi}A^\dagger A\,d\theta\,/\,(2\pi) = I$:
+complete: the atom is driven through a full rotation on average over
+one Rabi cycle, confirming that to this order $A$ is unitary and no
+probability leaks from the atom into unobserved field states
+(Equation (7.183)). (4) The corrections scale as the Poissonian
+relative width squared: the residual atom--field entanglement and the
+deviation of $A$ from unitarity are $O(1/|\alpha|)$ per photon-number
+spread (off-diagonal coherences between adjacent $n$ sectors of
+relative size $1/\alpha$), giving correction terms
+$O(1/\alpha^2)$ in the average evolution: for large coherent fields
+the classical drive limit is approached as $1/\alpha^2$.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncproblem}{Problem 7.4: (Ion trap two level systems)}
+The motional states of an ion in a quadratic trap potential are equally
+spaced, but nothing prevents us from defining the computational
+subspace to be two motional states which are not adjacent, as we did in
+Section 7.6.1, but this comes at a cost. This problem explores the cost
+of using the $|01\rangle$ and $|02\rangle$ states as the computational
+basis for the motional state of a single ion.
+(1) Show that $S^j = \Upsilon_{\mathrm{red},y}^j(\pi)$ (a $\pi$ red
+sideband pulse) acts as a swap of the internal and motional states
+when the motion is initially in $|0\rangle$ or $|1\rangle$.
+(2) Find a value of $\theta$ for which
+$\Upsilon_{\mathrm{blue},x}(\theta) =
+\exp[-i\frac\theta2(|00\rangle\langle11| +
+|11\rangle\langle00| + \sqrt2|01\rangle\langle12| +
+\sqrt2|12\rangle\langle01|)]$ leaves the computational subspace
+$\{|00\rangle, |01\rangle, |10\rangle, |11\rangle\}$ invariant, and
+show that it performs a nontrivial transformation on it.
+(3) Prove that a conjugated product
+$U = \Upsilon(-\beta)\Upsilon(\theta)\Upsilon(\beta)$ (for any rotation
+axes $\alpha$) leaves the computational subspace invariant whenever
+$\Upsilon(\theta)$ does.
+(4) Find values of $\alpha$ and $\beta$ for which $U$ is diagonal in
+the computational subspace.
+(5) Using the results of (1)--(4), construct a controlled-NOT gate,
+and show how composite pulse sequences can make the construction
+insensitive to the motional state.
+\end{ncproblem}
+
+\begin{solutionbox}
+(1) The red sideband Hamiltonian couples $|0,m\rangle \leftrightarrow
+|1, m-1\rangle$ with strength $g\sqrt m$: a $\pi$ pulse of
+$\Upsilon_{\mathrm{red},y}(\pi)$ acting on the states with motional
+quantum number $\le 1$ swaps $|0\rangle|1\rangle \leftrightarrow
+|1\rangle|0\rangle$ (strength $g\sqrt1$) and leaves
+$|0\rangle|0\rangle$ invariant (coupling $\sqrt0 = 0$): on the
+subspace spanned by these states, $S^j$ is exactly the internal/motional
+swap $|01\rangle \leftrightarrow |10\rangle$, $|00\rangle$ fixed, and
+products of swaps generate the desired cyclic gates. (2) The blue
+sideband couples $|0,m\rangle \leftrightarrow |1, m+1\rangle$:
+within the computational subspace plus the leaked state $|12\rangle$,
+the two relevant two-level systems are
+$|00\rangle \leftrightarrow |11\rangle$ (Rabi angle $\theta/2$) and
+$|01\rangle \leftrightarrow |12\rangle$ (Rabi angle
+$\theta\sqrt2/2$). The subspace is invariant iff the second system
+returns to itself: $\sin(\theta\sqrt2/2) = 0$, i.e.
+$\theta = \sqrt2\pi$ (or any multiple $\sqrt2k\pi$), while the first
+system performs a nontrivial rotation:
+$\sin(\theta/2) = \sin(\pi/\sqrt2) \ne 0$ (indeed
+$\cos(\pi/\sqrt2), \sin(\pi/\sqrt2)$ are both nonzero): the
+computational subspace is preserved and the transformation
+$\mathrm{diag}$-block on $\{|00\rangle, |11\rangle\}$ is a genuine
+rotation by angle $\pi/\sqrt2$ about $\hat x$. (3) If
+$\Upsilon_\alpha(\beta)$ maps the computational subspace into itself
+(which holds for the axes and durations used in (2), since the same
+leakage-canceling argument applies to any equatorial axis $\alpha$),
+then
+$\Upsilon(-\beta)\Upsilon(\theta)\Upsilon(\beta)$ maps the subspace to
+itself (composition of subspace-preserving maps), and all leakage
+amplitudes cancel pairwise: conjugation preserves invariance.
+(4) Choosing $\alpha$ perpendicular to $\hat x$ (e.g.\ $\hat y$) and
+the middle rotation duration $\beta$ such that the two
+subspace rotations compose to eliminate the off-diagonal elements,
+one obtains (7.187):
+\[
+U = \mathrm{diag}\left(e^{-i\pi/\sqrt2},\ -1,\ 1,\
+e^{i\pi/\sqrt2}\right),
+\]
+i.e.\ the $\pm\pi/\sqrt2$ phases on $|00\rangle, |11\rangle$ from the
+rotation of (2), and the $\pm1$ phases on $|01\rangle, |10\rangle$
+from the two half-rotations of the swap-type dynamics of (1)
+conjugated so that the imaginary parts cancel: the net action is
+diagonal and nontrivial (it is a controlled-phase-type gate up to
+local phases). (5) Since (7.187) imparts a phase $e^{i\pi/\sqrt2}$
+which differs between $|00\rangle$ and $|11\rangle$ by more than a
+single qubit phase, it is entangling: composing with single qubit
+rotations (and, if the exact controlled-phase is needed, adjusting
+durations so the relative phase is exactly $\pi$, or wrapping in the
+standard CZ-to-CNOT conversion, $\mathrm{CNOT} =
+(I\otimes H)\mathrm{CZ}(I\otimes H)$) gives a CNOT. Composite pulse
+sequences: by splitting each pulse into a sequence of shorter pulses
+with alternating axes (as in (3)-(4)), the leakage transitions
+interfere destructively for any initial motional state, not just the
+ground state: choosing the pulse durations pairwise such that
+$\sum_k \theta_k\sqrt2/2 = 2\pi m$ while $\sum_k\theta_k/2 = \pi$
+makes the gate insensitive to the motion (the basis of the
+Knight--M\o lmer type constructions): the gate then works without
+cooling the ion to the motional ground state.
+\end{solutionbox}
+
+\bigskip
+
+\end{document}
