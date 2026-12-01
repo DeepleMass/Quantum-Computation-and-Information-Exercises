@@ -1980,34 +1980,108 @@ is the fundamental price of logical labeling.
 \bigskip
 
 % ============================================================
-\begin{ncexercise}{Exercise 7.45: (Two spin quantum state tomography)}
-Show that the density matrix of a two spin system can be completely
-determined by performing $9$ experiments, in each of which both spins
-are subjected to one of $\{I, R_x, R_y\}$ followed by readout of the
-NMR signal.
+% ============================================================
+\begin{ncexercise}{Exercise 7.45: (State tomography with NMR)}
+Let the voltage measurement
+$V_k(t) = V_0\,\mathrm{tr}\!\left[e^{-iHt}M_k\rho M_k^{\dagger}
+e^{iHt}(iX_k + Y_k)\right]$ be the result of experiment $k$.
+Show that for two spins, nine experiments, with $M_0 = I$,
+$M_1 = R_{x1}$, $M_2 = R_{y1}$, $M_3 = R_{x2}$,
+$M_4 = R_{x2}R_{x1}$, $M_5 = R_{x2}R_{y1}$ etc.\ provide
+sufficient data from which $\rho$ can be reconstructed.
 \end{ncexercise}
 
 \begin{solutionbox}
-The deviation density matrix of two spins has $4^2 - 1 = 15$ real
-parameters (the coefficients of the Pauli expansion
-$\rho_{\Delta} = \sum_{ij} r_{ij}\sigma_i\otimes\sigma_j$, with
-$r_{00}$ unobservable). Each experiment applies one of the three
-rotations $\{I, R_x(\pi/2), R_y(\pi/2)\}$ to each spin before readout;
-a $\pi/2$ rotation about $\hat x$ maps $Z \to \mp Y$, about $\hat y$
-maps $Z \to \pm X$. The NMR signal from spin $k$ after the pulse
-sequence measures
-$V_k \propto \mathrm{Tr}[\rho\, (iX_k + Y_k)]$ (a complex number,
-i.e.\ two real numbers: both the $X_k$ and $Y_k$ expectation values),
-and similarly for the other spin. Applying $I$ gives the $Z$-type
-correlations $\mathrm{Tr}[\rho Z_k(\dots)]$ via the free induction
-modulation; applying $R_x$ and $R_y$ rotates the unobserved Pauli
-components of both spins into the measured $X,Y$ plane, so the nine
-combinations $(s_1, s_2) \in \{I, R_x, R_y\}^2$ suffice to extract all
-single spin terms ($\sigma_i\otimes I$, $I\otimes\sigma_j$) and all
-correlations $\sigma_i\otimes\sigma_j$ with $i,j \in \{x,y,z\}$. Each
-experiment yields at least two independent real numbers (the complex
-signal from each spin), so $9$ experiments provide up to $18$
-measurements, more than the $15$ required: complete tomography.
+Exactly as for one spin, (7.166)--(7.168), any two spin density
+matrix can be expanded in the Pauli operator basis,
+\[
+\rho = \frac14 \sum_{j,k\in\{0,x,y,z\}} r_{jk}\;
+\sigma_j\otimes\sigma_k,
+\qquad
+r_{jk} = \mathrm{tr}\!\left[\rho\,\sigma_j\otimes\sigma_k\right],
+\]
+using the trace orthogonality (7.167). The coefficient $r_{00}$
+is an invisible background; reconstructing $\rho$ means
+determining the $15$ real numbers $r_{jk}$ with $(j,k)\neq(0,0)$.
+
+Consider one experiment with pulse $M = m_1\otimes m_2$ acting
+on the state, followed by free evolution and readout. The
+state after the pulse is $\rho' = M\rho M^\dagger$, and
+cyclicity of the trace gives
+$V(t) = V_0\,\mathrm{tr}\bigl[\rho'\,(iX_k(t)+Y_k(t))\bigr]$,
+where $X_k(t) = e^{iHt}X_ke^{-iHt}$ is the measured transverse
+magnetization in the Heisenberg picture. For the Hamiltonian
+$H = \omega_1Z_1 + \omega_2Z_2 + cZ_1Z_2$ of (7.147), explicit
+conjugation gives, for the signal of spin 1,
+\[
+X_1(t) = \bigl(X_1\cos 2ct - Y_1Z_2\sin 2ct\bigr)\cos2\omega_1t
+-\bigl(Y_1Z_2\cos 2ct + X_1Z_2\sin 2ct\bigr)\sin2\omega_1t,
+\]
+and similarly for $Y_1(t)$. Thus the time trace $V_1(t)$
+contains, first, components proportional to
+$\mathrm{tr}[\rho'(iX_1+Y_1)]$ which modulate at the bare
+precession frequency $\omega_1$, and second, components
+proportional to
+$\mathrm{tr}[\rho'(iX_1Z_2+Y_1Z_2)]$ which appear in the sidebands
+at $\omega_1\pm 2c$ created by the $J$ coupling. Fourier
+analysis of the free induction decay therefore yields, from
+spin 1's signal alone, the four real numbers
+\[
+\mathrm{tr}\!\bigl[\rho'\,X_1\bigr],\quad
+\mathrm{tr}\!\bigl[\rho'\,Y_1\bigr],\quad
+\mathrm{tr}\!\bigl[\rho'\,X_1Z_2\bigr],\quad
+\mathrm{tr}\!\bigl[\rho'\,Y_1Z_2\bigr],
+\]
+each as a known (calibratable) linear combination of the
+measured peak and sideband amplitudes; the signal of spin 2
+likewise yields
+$\mathrm{tr}[\rho'X_2], \mathrm{tr}[\rho'Y_2],
+\mathrm{tr}[\rho'Z_1X_2], \mathrm{tr}[\rho'Z_1Y_2]$.
+
+Rewriting these in terms of the original state,
+$\mathrm{tr}[\rho' O] = \mathrm{tr}[\rho\,M^\dagger O M]$.
+The relevant conjugation properties of the $\pi/2$ pulses
+(from $R_k(\theta)^\dagger\sigma_lR_k(\theta)$) are
+\[
+\begin{array}{c|ccc}
+m & m^\dagger Xm & m^\dagger Ym & m^\dagger Zm\\
+\hline
+I & X & Y & Z\\
+R_x(\tfrac{\pi}{2}) & X & -Z & Y\\
+R_y(\tfrac{\pi}{2}) & Z & Y & -X
+\end{array}
+\]
+The nine experiments of the statement are exactly the nine
+combinations $M = m_1\otimes m_2$ with
+$m_1,m_2\in\{I,R_x(\pi/2),R_y(\pi/2)\}$, applied to both spins
+($M_4 = R_{x2}R_{x1}$ means $R_x$ on both spins, etc.). Now
+check the coverage of the $15$ coefficients. The single spin
+terms: the spin 1 signal measures
+$\mathrm{tr}[\rho\,(m_1^\dagger X_1m_1)\otimes I]$ and
+$\mathrm{tr}[\rho\,(m_1^\dagger Y_1m_1)\otimes I]$; as $m_1$
+ranges over the three settings, the observable covers the
+pairs $(X_1,Y_1)$, $(X_1,-Z_1)$, $(Z_1,Y_1)$, so all of
+$r_{x0},r_{y0},r_{z0}$ are obtained (and analogously $r_{0k}$
+from the spin 2 signal). The correlation terms: the spin 1
+sidebands measure
+$\mathrm{tr}[\rho\,(m_1^\dagger X_1m_1)\otimes
+(m_2^\dagger Z_2m_2)]$ and the same with $Y_1$; the second
+factor covers $Z_2$, $Y_2$, $-X_2$ as $m_2$ ranges over the
+three settings, and the first factor covers, for each choice
+of $m_1$, two of the three Pauli operators on spin 1. Since
+$m_1$ and $m_2$ can be chosen independently, every one of the
+nine pairs $(j,k)\in\{x,y,z\}^2$ is realized by at least one of
+the nine experiments, and each experiment in fact determines
+four correlation coefficients (two from each spin's signal).
+The spin 2 sidebands, measuring
+$(m_1^\dagger Z_1m_1)\otimes(m_2^\dagger X_2m_2)$-type
+observables, provide the same information redundantly.
+
+All $15$ real coefficients $r_{jk}$ are therefore determined
+(indeed overdetermined: nine experiments $\times$ two spins
+$\times$ two sidebands give ample consistency checks), and
+$\rho$ is reconstructed from (7.167) as
+$\rho = \frac14\sum_{jk} r_{jk}\sigma_j\otimes\sigma_k$.
 \end{solutionbox}
 
 \bigskip
