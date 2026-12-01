@@ -1815,66 +1815,84 @@ applying the $P$ circuit twice.
 \bigskip
 
 % ============================================================
-\begin{ncexercise}{Exercise 7.43: (Logical labeling permutation)}
-Give a quantum circuit, using only CNOT gates, which transforms
-\[
-\rho_1 \approx \begin{bmatrix}
-6 & & &\\ & 2 & &\\ & & 2 &\\ & & & -2\\
-& & & & 2\\ & & & & & -2\\ & & & & & & -2\\
-& & & & & & & -6
-\end{bmatrix}
-\tag{7.163}
-\]
-into
-\[
-\rho_2 \approx \begin{bmatrix}
-6 & & &\\ & -2 & &\\ & & -2 &\\ & & & -2\\
-& & & & -6\\ & & & & & 2\\ & & & & & & 2\\
-& & & & & & & 2
-\end{bmatrix}
-\tag{7.164}
-\]
-that is, give the permutation of the basis states.
+% ============================================================
+\begin{ncexercise}{Exercise 7.43: (Permutations for logical
+labeling)}
+Give a quantum circuit to accomplish the permutations $P$
+necessary to transform $\rho$ of (7.163) to $\rho'$ of (7.165).
 \end{ncexercise}
 
 \begin{solutionbox}
-Label the basis states by bits $(i_2i_1i_0)$, and note that the diagonal
-entries of (7.163) are: $6$ on $|000\rangle$, $-6$ on $|111\rangle$, $+2$
-on the weight-one states $\{|001\rangle,|010\rangle,|100\rangle\}$, and
-$-2$ on the weight-two states. In (7.164) the $+2$ entries sit on
-$\{101, 110, 111\}$ and the $-2$ entries on $\{001, 010, 011\}$, with
-$6$ on $|000\rangle$ and $-6$ on $|100\rangle$. So we need a
-permutation $\pi$ with $\rho_2[\pi(k)] = \rho_1[k]$: $\pi(000) = 000$,
-$\pi(111) = 100$, and $\pi$ maps the weight-one states to
-$\{101,110,111\}$ and weight-two states to $\{001,010,011\}$. The
-assignment
+The deviation part of $\rho$ has diagonal entries
+$6,2,2,-2,2,-2,-2,-6$ on the eight basis states
+$|000\rangle,\ldots,|111\rangle$, and the desired $\rho'$ has
+diagonal entries $6,-2,-2,-2,-6,2,2,2$. We need a permutation
+$P$ with $\rho'[P|j\rangle\langle j|P^\dagger] = \rho[j]$, that
+is, $P$ must take the population of each state $|j\rangle$ to
+the position where $\rho'$ has the same value: the $6$ on
+$|000\rangle$ stays, the $-6$ on $|111\rangle$ moves to
+$|100\rangle$, the $+2$ entries (weight-one states
+$|001\rangle,|010\rangle,|100\rangle$) move to
+$|101\rangle,|110\rangle,|111\rangle$, and the $-2$ entries
+(weight-two states $|011\rangle,|101\rangle,|110\rangle$) move
+to $|001\rangle,|010\rangle,|011\rangle$.
+
+Such a permutation is realized by a linear (reversible) map on
+the bit labels. Writing a basis state as $|i_2i_1i_0\rangle$,
+define $P$ by
 \[
-|001\rangle\to|111\rangle,\ |010\rangle\to|110\rangle,\
-|100\rangle\to|101\rangle,
-\]
-extended linearly (CNOT circuits realize exactly the linear
-permutations $\pi(i) = Ai \bmod 2$), gives the matrix
-\[
-A: \quad
+|i_2i_1i_0\rangle \longmapsto |o_2o_1o_0\rangle, \qquad
 \begin{cases}
 o_2 = i_2 \oplus i_1 \oplus i_0,\\
-o_1 = i_1 \oplus i_2,\\
-o_0 = i_0 \oplus i_2,
+o_1 = i_1 \oplus i_0,\\
+o_0 = i_0 \oplus i_2.
 \end{cases}
 \]
-which one verifies state by state:
-$|011\rangle \to |001\rangle$ ($-2\to-2$),
-$|101\rangle \to |010\rangle$ ($-2\to-2$),
-$|110\rangle \to |100\rangle$ ($-2\to-2$), etc. A realizing circuit
-(wire 1 carries $i_2$, wire 2 carries $i_1$, wire 3 carries $i_0$) is
+Checking state by state:
+$|000\rangle\mapsto|000\rangle$ ($6\to6$),
+$|001\rangle\mapsto|111\rangle$ ($2\to2$),
+$|010\rangle\mapsto|110\rangle$ ($2\to2$),
+$|011\rangle\mapsto|001\rangle$ ($-2\to-2$),
+$|100\rangle\mapsto|101\rangle$ ($2\to2$),
+$|101\rangle\mapsto|010\rangle$ ($-2\to-2$),
+$|110\rangle\mapsto|011\rangle$ ($-2\to-2$),
+$|111\rangle\mapsto|100\rangle$ ($-6\to-6$);
+the map is a bijection, so $P\rho P^\dagger = \rho'$ as
+required.
+
+The linear map is implemented with controlled-NOT gates on
+three wires, with wire 1 carrying $i_2$, wire 2 carrying
+$i_1$, and wire 3 carrying $i_0$. Applying, in order,
 \[
-\mathrm{CNOT}_{2\to1}\ \mathrm{CNOT}_{3\to1}\
-\mathrm{CNOT}_{1\to2}\ \mathrm{CNOT}_{1\to3},
+\mathrm{CNOT}_{2\to1},\quad
+\mathrm{CNOT}_{3\to2},\quad
+\mathrm{CNOT}_{3\to1},\quad
+\mathrm{CNOT}_{1\to3},\quad
+\mathrm{CNOT}_{2\to3},
 \]
-i.e.\ four CNOT gates: first add wire 2 and wire 3 into wire 1, then
-fan wire 1 back out into wires 2 and 3. This permutation groups all
-deviation density matrix weight into a block structure with the large
-entries in known positions, the essence of logical labeling.
+five CNOT gates in total, transforms the bits as
+\[
+(i_2,i_1,i_0) \to (i_2\oplus i_1,\,i_1,\,i_0)
+\to (i_2\oplus i_1,\,i_1\oplus i_0,\,i_0)
+\to (i_2\oplus i_1\oplus i_0,\,i_1\oplus i_0,\,i_0)
+\]
+\[
+\to (i_2\oplus i_1\oplus i_0,\,i_1\oplus i_0,\,i_2\oplus i_1)
+\to (i_2\oplus i_1\oplus i_0,\,i_1\oplus i_0,\,i_2\oplus i_0),
+\]
+which is exactly $(o_2,o_1,o_0)$ above. Each CNOT is realized
+from single qubit rotations and one Ising evolution period as
+in Exercise 7.41.
+
+The effect of the permutation is precisely the structure
+advertised in the text: the upper $4\times4$ block of $\rho'$
+(the $|000\rangle,|001\rangle,|010\rangle,|011\rangle$ manifold,
+i.e.\\ the states with the first spin in $|0\rangle$) has
+diagonal $6,-2,-2,-2$, which is $8|00\rangle\langle00| - 2I$,
+so restricted to that manifold $\rho'$ is proportional to the
+pure state $|000\rangle\langle000|$ plus a constant background.
+Computation on this manifold, with the signal isolated from
+it, thus emulates a pure state input.
 \end{solutionbox}
 
 \bigskip
