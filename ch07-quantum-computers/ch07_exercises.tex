@@ -2720,50 +2720,95 @@ each experiment, is efficient.
 \bigskip
 
 % ============================================================
-\begin{ncproblem}{Problem 7.2: (Linear optics quantum computation)}
-An interesting potential realization of a quantum computer uses the
-unary (one photon per $n$ qubit) optical representation, where the
-state $|a_1\dots a_n\rangle$ with $a_k \in \{0,1\}$ is represented by a
-photon in the mode $\sum_k a_k2^{k-1}$.
-(1) Show that arbitrary unitary transforms on the unary optical states
-can be realized using beamsplitters and phase shifters.
-(2) Describe how the Deutsch--Jozsa problem can be solved for one bit
-inputs, using this representation.
-(3) Describe how the two bit Grover iteration can be performed, in the
-unary representation.
-(4) Estimate the sizes of the networks involved in (2) and (3).
+% ============================================================
+\begin{ncproblem}{Problem 7.2: (Computing with linear optics)}
+In performing quantum computation with single photons, suppose
+that instead of the dual rail representation of Section 7.4.1
+we use a \emph{unary} representation of states, where
+$|00\ldots 01\rangle$ is 0, $|00\ldots 010\rangle$ is 1,
+$|00\ldots 0100\rangle$ is 2, and so on, up to $|10\ldots
+0\rangle$ being $2^n - 1$. (1) Show that an arbitrary unitary
+transformation on these states can be constructed completely
+from just beamsplitters and phase shifters (and no nonlinear
+media). (2) Construct a circuit of beamsplitters and phase
+shifters to perform the one qubit Deutsch--Jozsa algorithm.
+(3) Construct a circuit of beamsplitters and phase shifters to
+perform the two qubit quantum search algorithm. (4) Prove that
+an arbitrary unitary transform will, in general, require an
+exponential number (in $n$) of components to realize.
 \end{ncproblem}
 
 \begin{solutionbox}
-(1) The $n$-qubit unary states live in the $N = 2^n$-dimensional
-single-photon subspace of $N$ optical modes. The fundamental theorem
-of linear optics (Reck et al.) states that an arbitrary $N\times N$
-unitary on $N$ modes can be decomposed into a triangular mesh of
-$N(N-1)/2$ beamsplitters and phase shifters. Restricted to the
-single-photon subspace, such a mesh implements an arbitrary unitary on
-the $N$-dimensional unary state space (a photon entering mode $j$
-exits with amplitudes given by the $j$-th column of the unitary):
-hence arbitrary unitaries on unary states are available. (2) For one
-qubit, the unary states are two modes; $U_f$ for the four one-bit
-functions is realized by mode permutations: a constant $f$ by the
-identity or a single beamsplitter-free swap (two mirrors), a balanced
-$f$ by a mode swap conditioned on the value photon's mode, i.e.\ a
-routing network of beamsplitters (or, since everything is unitary on
-four modes, a fixed $4\times4$ unitary from (1)). Interfering the
-value photon's two modes at a final beamsplitter reveals constant vs.\
-balanced in one shot, exactly as in Exercise 7.13. (3) The two-bit
-Grover iteration is a specific $4\times4$ unitary ($N = 4$ modes) on
-the unary space, times phase oracles realizable as four-mode diagonal
-phases (path length differences). By (1), the whole iteration
-decomposes into beamsplitters and phase shifters; the oracle for
-marked state $x_0$ is implemented by a $\pi$ phase on mode $x_0$
-(one phase shifter). (4) A general $N$-mode unitary needs
-$O(N^2) = O(4^n)$ beamsplitters and phase shifters: exponential in the
-number of qubits. The Deutsch--Jozsa one-bit circuit is small
-(constant size), but each additional qubit doubles the mode count:
-linear optics in the unary representation offers simple, room
-temperature, decoherence-free single-photon logic at the price of an
-exponential number of optical components, i.e.\ it is not scalable.
+(1) In the unary representation the $n$-qubit computational
+basis state $|k\rangle$ is a single photon in optical mode
+$k$, so the computer's state space is the $N$-dimensional
+single-photon subspace of $N = 2^n$ modes. On this subspace a
+beamsplitter coupling modes $j$ and $k$ acts as the embedded
+$2\times2$ beamsplitter unitary
+$B(\theta) = \left[\begin{smallmatrix}\cos\theta &
+-i\sin\theta\\ -i\sin\theta & \cos\theta\end{smallmatrix}
+\right]$ (plus an internal phase), and a phase shifter in
+mode $j$ acts as the diagonal phase $e^{i\phi}$ in position
+$j$. By the triangular decomposition of Reck et al.\ (used
+also in Exercise 7.9), an arbitrary $N\times N$ unitary
+$U$ factorizes into a mesh of $N(N-1)/2$ two-mode
+beamsplitters (each a rotation $R_{jk}(\theta)$ killing one
+off-diagonal matrix element at a time) followed by $N$
+single-mode phase shifters. Acting on the single-photon
+subspace, this mesh realizes exactly $U$ on the unary states:
+arbitrary unitaries require nothing but linear optics.
+
+(2) One qubit means two modes, mode 0 and mode 1. Prepare
+the photon in mode 0, pass it through a $50{:}50$ beamsplitter
+($\theta = \pi/4$), creating the superposition
+$(\text{mode }0 + \text{mode }1)/\sqrt2$; the phase oracle
+$U_f|x\rangle = (-1)^{f(x)}|x\rangle$ is then: for the constant
+functions, $U_f = I$ (for $f \equiv 0$) or $U_f = -I$ (for
+$f \equiv 1$), the latter being an unobservable global phase
+(a phase shifter $\pi$ in each mode), so both constant cases
+leave the state unchanged; for the balanced functions, $U_f =
+\mathrm{diag}(1,-1)$ (for $f(x) = x$, one $\pi$ phase shifter
+in mode 1) or $\mathrm{diag}(-1,1)$ (for $f(x) = \bar x$),
+which are equivalent up to a global phase. A second
+$50{:}50$ beamsplitter then recombines the modes: for a
+constant $f$ the photon emerges with certainty in the first
+output port, for a balanced $f$ in the second, so a single
+photon at a single detector answers Deutsch--Jozsa in one
+run.
+
+(3) Two qubit quantum search means four modes, one photon.
+The initial uniform superposition
+$|s\rangle = \frac12\sum_{j=0}^{3}|j\rangle$ is produced from
+a photon in mode 0 by a fan-out cascade: a beamsplitter
+splitting modes 0 and 2 with amplitude ratio
+$1/\sqrt2$, then two beamsplitters each splitting the two
+resulting amplitudes again with ratio $1/\sqrt2$ (relative
+phases corrected by phase shifters), giving amplitude $1/2$
+in each of the four modes. The oracle is a single $\pi$
+phase shifter in mode $x_0$. The conditional phase shift
+$P = \mathrm{diag}(1,-1,-1,-1)$ is three $\pi$ phase
+shifters, and the surrounding Hadamards $H^{\otimes2}$ are
+the fan-out cascade and its inverse, so the whole Grover
+iteration $G = H^{\otimes2}PH^{\otimes2}O$ is a fixed
+network of beamsplitters and phase shifters on four modes.
+For $N = 4$ one iteration suffices: $G|s\rangle = |x_0\rangle$
+up to a global phase, so the photon exits with certainty in
+mode $x_0$, and four detectors, one per mode, read off the
+location of the marked item in a single run.
+
+(4) An arbitrary $N\times N$ unitary has $N^2$ real
+parameters ($N^2 - 1$ after removing the global phase). A
+network of $B$ beamsplitters and $P$ phase shifters has at
+most $2B + P$ real parameters, two per beamsplitter
+(mixing angle and internal phase) and one per phase shifter.
+Covering any open subset of $U(N)$ therefore requires
+$2B + P \geq N^2 - 1$; since $N = 2^n$, the number of
+components is at least of order $4^n/2$, i.e.\ exponential
+in $n$. The triangular decomposition of part (1) shows the
+bound is achievable up to a constant factor, with
+$N(N-1)/2$ beamsplitters and $N$ phase shifters, so the
+unary representation trades simplicity and decoherence
+freedom for an exponential hardware cost.
 \end{solutionbox}
 
 \bigskip
