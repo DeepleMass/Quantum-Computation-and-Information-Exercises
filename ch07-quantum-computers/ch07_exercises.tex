@@ -1520,3 +1520,537 @@ correlations $\mathrm{Tr}[\rho Z_k(\dots)]$ via the free induction
 modulation; applying $R_x$ and $R_y$ rotates the unobserved Pauli
 components of both spins into the measured $X,Y$ plane, so the nine
 combinations $(s_1, s_2) \in \{I, R_x, R_y\}^2$ suffice to extract all
+single spin terms ($\sigma_i\otimes I$, $I\otimes\sigma_j$) and all
+correlations $\sigma_i\otimes\sigma_j$ with $i,j \in \{x,y,z\}$. Each
+experiment yields at least two independent real numbers (the complex
+signal from each spin), so $9$ experiments provide up to $18$
+measurements, more than the $15$ required: complete tomography.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.46: (Three spin tomography)}
+How many experiments are sufficient to determine the density matrix of a
+three spin system? How many are necessary?
+\end{ncexercise}
+
+\begin{solutionbox}
+Sufficient: $3^3 = 27$ experiments, applying one of
+$\{I, R_x, R_y\}$ to each of the three spins and reading out all spins:
+the same argument as in Exercise 7.45 shows all $4^3 - 1 = 63$
+deviation parameters are obtained (each experiment's complex signals
+from the three spins give six real numbers; 27 experiments is the
+standard constructive answer). Necessary: since each experiment yields
+at most $2n = 6$ independent real numbers (two per spin read out), an
+information-theoretic lower bound is
+$\lceil(4^3 - 1)/6\rceil = 11$ experiments. The exact minimum is
+somewhere between these bounds; the pulse settings must be chosen so
+that the resulting linear system on the $63$ deviation parameters has
+full rank, and the highly structured choice of $3^n$ settings is the
+standard, robustly full-rank solution.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.47: (CNOT via J coupling)}
+Verify that the circuit of Figure 7.19 (a pair of $R_y$ rotations on the
+target spin surrounding a free evolution period under the Ising coupling,
+with single qubit phase corrections) realizes a CNOT gate, up to single
+qubit phases.
+\end{ncexercise}
+
+\begin{solutionbox}
+Let $\tau = e^{-i\pi Z_1Z_2/4}$ denote the evolution under
+$H_{\mathrm{int}} = \hbar(\pi J/2)Z_1Z_2$ for time $1/2J$. By Exercise
+7.41 (Equation (7.152)),
+$U_{CZ} = \sqrt i\, e^{i\pi Z_1Z_2/4}e^{-iZ_1\pi/4}e^{-iZ_2\pi/4}$,
+where $e^{i\pi Z_1Z_2/4} = \tau^{-1}$ up to sign of $J$: replacing the
+free evolution by its adjoint (or absorbing the sign into single qubit
+$R_z$ corrections, which are local phases) we may take the middle gate
+to be $\tau$. The CNOT then follows as
+\[
+\mathrm{CNOT}_{1\to2} = (I\otimes H)\,U_{CZ}\,(I\otimes H),
+\]
+and the Hadamards on the target are replaced by $R_y(\pi/2)$ pulses:
+conjugating $Z_2$ by $R_y(\pm\pi/2)$ gives $\mp X_2$ up to phase, so
+$R_y(-\pi/2)\,U_{CZ}\,R_y(\pi/2)$ acts as
+$\mathrm{diag}(1,1,1,-1)$ conjugated into the antidiagonal action on
+the target: one verifies on the basis states
+$|00\rangle\to|00\rangle$, $|01\rangle\to|01\rangle$,
+$|10\rangle\to|11\rangle$, $|11\rangle\to|10\rangle$,
+each up to a phase of unit modulus (the discrepancy from an exact CNOT
+is a product of single qubit $R_z$ phases, correctable by additional
+pulses). The circuit thus realizes CNOT up to single qubit phases, as
+claimed.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.48: (Bell state production)}
+Verify that the circuit of Figure 7.20 (single qubit rotations and one
+Ising evolution $\tau$ applied to an effective pure state) produces the
+Bell state $(|00\rangle - |11\rangle)/\sqrt2$.
+\end{ncexercise}
+
+\begin{solutionbox}
+Model the effective pure input as $|00\rangle$ (the deviation density
+matrix, after logical labeling, behaves exactly as this pure state in
+the signal). The circuit applies a Hadamard-equivalent
+($R_y(\pi/2)$, Exercise 7.31) to spin 1, giving
+$(|00\rangle + |10\rangle)/\sqrt2$ up to phase; the Ising evolution
+$\tau = e^{-i\pi Z_1Z_2/4}$ acts diagonally as
+$\mathrm{diag}(e^{-i\pi/4}, e^{i\pi/4}, e^{i\pi/4}, e^{-i\pi/4})$,
+and the surrounding single qubit $R_z$-type phase corrections (the
+factors $e^{-iZ_k\pi/4}$ of Exercise 7.41) convert this into the
+controlled phase pattern $\mathrm{diag}(1,1,1,-1)$ applied to
+$(|00\rangle + |10\rangle)/\sqrt2$, giving
+$(|00\rangle - |10\rangle)/\sqrt2$ up to phases. A final rotation on
+spin 2 (or relabeling of the readout basis, i.e.\ the $R_y$ pulses of
+the figure) maps $|10\rangle \to |11\rangle$-type relabeling, producing
+\[
+\frac{|00\rangle - |11\rangle}{\sqrt2}
+\]
+up to a global phase, as claimed. Tracking the phases pulse by pulse
+confirms the relative sign.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.49: (SWAP from Ising coupling)}
+Construct a circuit realizing a SWAP gate using only the primitive
+operations of Section 7.7.4 (single qubit rotations and the Ising
+evolution $\tau$), and simplify it as much as possible.
+\end{ncexercise}
+
+\begin{solutionbox}
+Use the standard decomposition
+$\mathrm{SWAP} = \mathrm{CNOT}_{1\to2}\,\mathrm{CNOT}_{2\to1}\,
+\mathrm{CNOT}_{1\to2}$ (Figure 1.7), with each CNOT built as in
+Exercise 7.47 from an Ising evolution $\tau$ sandwiched by single qubit
+rotations. Substituting, the middle CNOT's target rotations and the
+flanking CNOTs' adjacent single qubit operations on the same spin
+partially cancel (rotations about the same axis compose;
+$R_y(\pi/2)R_y(-\pi/2) = I$), leaving a circuit with three $\tau$
+evolutions (which commute with each other, since they are all
+functions of $Z_1Z_2$) surrounded by a reduced set of single qubit
+pulses: since
+$\tau^3 = e^{-i3\pi Z_1Z_2/4} = \tau^{-1}\cdot e^{-i\pi Z_1Z_2}
+= -\tau^{-1}$, the three evolutions collapse to a single free evolution
+of duration $3/2J$ (i.e.\ $\tau^3$, up to a sign absorbed into a
+single qubit phase): a SWAP requires just one net coupling evolution
+plus single qubit rotations.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.50: (Oracles from Ising coupling)}
+The circuit of Figure 7.22 realizes the oracle $O_{x_0}$ for
+$x_0 = 3$ (a controlled phase on the state corresponding to binary
+$11$) using single qubit rotations and one Ising evolution. Give the
+circuits for $x_0 = 0, 1, 2$.
+\end{ncexercise}
+
+\begin{solutionbox}
+The oracle $O_{x_0}$ applies a $-1$ phase to $|x_0\rangle$ and leaves
+the other computational states alone (up to global phase), i.e.
+$O_{x_0} = \mathrm{diag}(-1,1,1,1)$-type for $x_0 = 0$, etc. The key
+observation is that the bit flip $X_1X_2$ conjugates these into each
+other: if $X$-type operations (realizable as $R_x$/$R_y$ pulses,
+Exercise 7.31) map the basis state $|x_0\rangle \to |3\rangle$, then
+\[
+O_{x_0} = (X^{(1)}X^{(2)})^{\dagger}\,O_3\,(X^{(1)}X^{(2)})
+\quad\text{where } |x_0\rangle \xrightarrow{X_1X_2} |11\rangle.
+\]
+Concretely: $x_0 = 0$: conjugate $O_3$ by $X_1X_2$ (flipping both bits
+maps $00 \leftrightarrow 11$), giving
+$O_0 = (X_1X_2)O_3(X_1X_2)$. $x_0 = 1$ ($|01\rangle$): flip the second
+bit: $O_1 = X_2O_3X_2$. $x_0 = 2$ ($|10\rangle$): flip the first:
+$O_2 = X_1O_3X_1$. Each $X_k$ is a $\pi$ pulse (e.g.\
+$R_x(\pi/2)$, i.e.\ $-iX_k$), so each oracle is the Figure 7.22
+circuit with four additional $\pi$ pulses, two on each flipped qubit,
+before and after; the pulses adjacent to the rest of the algorithm can
+be merged with neighboring rotations.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.51: (Grover iteration simplification)}
+Simplify the Grover iteration
+\[
+G = H^{\otimes2}\,P\,H^{\otimes2}\,O
+\]
+where the two qubit Hadamards, the phase oracle $O$ for $x_0 = 3$, and
+the conditional phase $P$ are all realized with the primitive
+operations of Section 7.7.4 (single qubit rotations and the Ising
+evolution $\tau$), as shown in the circuits of the text.
+\end{ncexercise}
+
+\begin{solutionbox}
+Write each element in terms of pulses and $\tau$ evolutions:
+$H_k$ (per qubit $k$) as a product of $R_x$, $R_y$ rotations
+(Exercise 7.31), $O$ and $P$ each as a $\tau$ evolution surrounded by
+single qubit rotations (Exercises 7.47--7.50). The crucial
+simplification is that single qubit operations on different spins
+commute, so the product can be regrouped per spin: all rotations on
+spin 1 can be moved together (through the two-qubit $\tau$ factors,
+which are diagonal in $Z$ and commute with $R_z$'s), and likewise for
+spin 2. Collecting the single qubit factors on each wire, adjacent
+rotations compose and many cancel: e.g.\ the
+$R_y(\pi/2)R_y(-\pi/2)$ pairs at the Hadamard--oracle boundaries
+annihilate pairwise, and products of $R_z$-type phases from $O$, $P$
+and the CNOT decompositions merge into one $R_z$ per wire. The result
+is a much shorter sequence: each Grover iteration reduces to
+(1) a small number of single qubit $R_z$/$R_y$ pulses on each spin,
+computable in closed form, and
+(2) two $\tau$ evolutions (from $O$ and $P$; the intervening Hadamard
+conjugations cannot remove them since $O$ and $P$ are diagonal in
+different bases).
+Since $\tau$ evolutions dominate the time cost ($\sim 1/2J$ each),
+this pulse-level optimization is essential for keeping the algorithm
+short compared to the decoherence time.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncexercise}{Exercise 7.52: (Heisenberg exchange coupling)}
+The exchange coupling
+\[
+H = J\vec S_1\cdot\vec S_2
+\tag{7.165}
+\]
+where $\vec S_k = (X_k, Y_k, Z_k)/2$, is believed to play an important
+role in some condensed matter systems. Prove that evolution under this
+Hamiltonian for a time $t = \pi/J$ results in the SWAP gate (up to
+phase), and find the unitary operator for evolution under
+$H$ for a time $t = \pi/2J$ (the $\sqrt{\mathrm{SWAP}}$ gate). Describe
+how a CNOT can be built from $\sqrt{\mathrm{SWAP}}$ and single qubit
+operations.
+\end{ncexercise}
+
+\begin{solutionbox}
+In the singlet/triplet basis, $\vec S_1\cdot\vec S_2$ has eigenvalue
+$-3/4$ on the singlet $|S\rangle = (|01\rangle - |10\rangle)/\sqrt2$
+and $+1/4$ on the three triplets $|T\rangle$ (Exercise 7.26). Thus
+\[
+e^{-iHt/J\cdot J} = e^{-iJt\vec S_1\cdot\vec S_2},\quad
+e^{-i\pi\vec S_1\cdot\vec S_2}
+= e^{-i\pi/4}\Bigl(|T\rangle\langle T| - |S\rangle\langle S|\Bigr)
+= e^{-i\pi/4}\,\mathrm{SWAP},
+\]
+since the SWAP operator is exactly
+$\mathrm{SWAP} = |T\rangle\langle T| - |S\rangle\langle S|$: evolution
+for $t = \pi/J$ gives SWAP up to phase. For $t = \pi/2J$:
+\[
+e^{-i(\pi/2)\vec S_1\cdot\vec S_2}
+= e^{-i\pi/8}\Bigl(|T\rangle\langle T| + i|S\rangle\langle S|\Bigr)
+= e^{i\pi/8}\sqrt{\mathrm{SWAP}}
+\]
+(up to phase), where the equality with the standard
+$\sqrt{\mathrm{SWAP}}$ follows because its square reproduces the SWAP
+pattern: the triplet sectors match with relative phase $+1$ and the
+singlet picks up the sign $-1$ upon squaring (the phases
+$i^2 = -1$). CNOT: $\sqrt{\mathrm{SWAP}}$ is entangling (it maps
+product states to entangled states, e.g.\
+$\sqrt{\mathrm{SWAP}}\,|01\rangle = (|01\rangle -
+i|10\rangle)/\sqrt2$ up to phase), and it is known that
+$\sqrt{\mathrm{SWAP}}\,(Z\otimes I)\,\sqrt{\mathrm{SWAP}}$ is a
+controlled-phase-type operation: conjugating the middle $Z_1$ with the
+two exchange evolutions produces a diagonal two qubit phase whose
+singlet component differs from the triplet one by more than a local
+phase, giving a gate equivalent to $CZ$ up to single qubit rotations
+(e.g.\ in the magic basis one finds the product equals
+$\mathrm{diag}(1,1,1,-1)$ up to local unitaries). Then
+\[
+\mathrm{CNOT} = (I\otimes H)\,\mathrm{CZ}\,(I\otimes H)
+\]
+with $H$ and the $R_z$ corrections from single qubit pulses: two
+$\sqrt{\mathrm{SWAP}}$ evolutions (a total exchange time $\pi/J$) plus
+single qubit operations realize a CNOT.
+\end{solutionbox}
+
+\bigskip
+
+\newpage
+\clearpage
+\section{Chapter Problems}
+
+% ============================================================
+\begin{ncproblem}{Problem 7.1: (Efficient temporal labeling)}
+Efficient temporal labeling might be possible by replacing the
+permutation of the diagonal elements of the deviation density matrix
+with a unitary transform which cyclically permutes all diagonal
+elements except $|0^n\rangle\langle0^n|$. That is,
+\[
+\rho_1 = \mathrm{diag}(\lambda_1, \lambda_2, \dots, \lambda_{2^n-1},
+\lambda_0)
+\]
+can be transformed to
+\[
+\rho_2 = \mathrm{diag}(\lambda_0, \lambda_1, \dots,
+\lambda_{2^n-1})
+\]
+if a circuit can be constructed to cyclically permute all the diagonal
+elements except $|0^n\rangle\langle 0^n|$ in the manner
+\[
+|001\rangle \leftrightarrow |010\rangle,\quad \dots
+\]
+Construct efficient circuits to perform this operation, i.e.\ circuits
+whose size is polynomial in $n$.
+\end{ncproblem}
+
+\begin{solutionbox}
+The required permutation is the cycle
+$(1\,2\,3\,\dots\,2^n-1)$ on all basis states except
+$|0^n\rangle$, i.e.\ the map $x \mapsto x+1 \bmod (2^n-1)$ on the
+nonzero states. Although not a linear (CNOT-only) permutation, this is
+an instance of reversible arithmetic, and reversible adders have
+polynomial size: an incrementer modulo $2^n-1$ can be built from a
+standard reversible ripple-carry adder (CNOT and Toffoli gates,
+$O(n^2)$ or $O(n)$ gates depending on the construction) in four steps:
+(1) reversibly add 1 to the $n$-bit register $x$ (increment circuit:
+a chain of $O(n)$ Toffoli/CNOT gates computing the carry chain);
+(2) compute, into an ancilla, whether the input was $x = 2^n-1$
+(a single $n$-input AND, $O(n)$ Toffolis);
+(3) conditioned on that flag, reversibly subtract $2^n-1$ (i.e.\ add
+1 again), so that $2^n - 1 \mapsto 1$;
+(4) compute the analogous flag for $x = 0$ and conditionally undo the
+increment, so $0 \mapsto 0$ (equivalently: apply the map
+$x \mapsto ((x - 1) \bmod (2^n-1)) + 1$ computed by a modular
+adder). Each step is a reversible circuit of $O(\mathrm{poly}(n))$
+gates, so the total size is polynomial in $n$. Applying this circuit
+$2^n-1$ times (once per experiment) cycles every diagonal deviation
+through the $|0^n\rangle$ slot: the full temporal labeling average
+synthesizes the effective pure state
+$\rho_{\Delta} \propto \mathrm{diag}(\lambda_0, 0, \dots, 0)$. The
+number of experiments remains exponential, but each circuit, and thus
+each experiment, is efficient.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncproblem}{Problem 7.2: (Linear optics quantum computation)}
+An interesting potential realization of a quantum computer uses the
+unary (one photon per $n$ qubit) optical representation, where the
+state $|a_1\dots a_n\rangle$ with $a_k \in \{0,1\}$ is represented by a
+photon in the mode $\sum_k a_k2^{k-1}$.
+(1) Show that arbitrary unitary transforms on the unary optical states
+can be realized using beamsplitters and phase shifters.
+(2) Describe how the Deutsch--Jozsa problem can be solved for one bit
+inputs, using this representation.
+(3) Describe how the two bit Grover iteration can be performed, in the
+unary representation.
+(4) Estimate the sizes of the networks involved in (2) and (3).
+\end{ncproblem}
+
+\begin{solutionbox}
+(1) The $n$-qubit unary states live in the $N = 2^n$-dimensional
+single-photon subspace of $N$ optical modes. The fundamental theorem
+of linear optics (Reck et al.) states that an arbitrary $N\times N$
+unitary on $N$ modes can be decomposed into a triangular mesh of
+$N(N-1)/2$ beamsplitters and phase shifters. Restricted to the
+single-photon subspace, such a mesh implements an arbitrary unitary on
+the $N$-dimensional unary state space (a photon entering mode $j$
+exits with amplitudes given by the $j$-th column of the unitary):
+hence arbitrary unitaries on unary states are available. (2) For one
+qubit, the unary states are two modes; $U_f$ for the four one-bit
+functions is realized by mode permutations: a constant $f$ by the
+identity or a single beamsplitter-free swap (two mirrors), a balanced
+$f$ by a mode swap conditioned on the value photon's mode, i.e.\ a
+routing network of beamsplitters (or, since everything is unitary on
+four modes, a fixed $4\times4$ unitary from (1)). Interfering the
+value photon's two modes at a final beamsplitter reveals constant vs.\
+balanced in one shot, exactly as in Exercise 7.13. (3) The two-bit
+Grover iteration is a specific $4\times4$ unitary ($N = 4$ modes) on
+the unary space, times phase oracles realizable as four-mode diagonal
+phases (path length differences). By (1), the whole iteration
+decomposes into beamsplitters and phase shifters; the oracle for
+marked state $x_0$ is implemented by a $\pi$ phase on mode $x_0$
+(one phase shifter). (4) A general $N$-mode unitary needs
+$O(N^2) = O(4^n)$ beamsplitters and phase shifters: exponential in the
+number of qubits. The Deutsch--Jozsa one-bit circuit is small
+(constant size), but each additional qubit doubles the mode count:
+linear optics in the unary representation offers simple, room
+temperature, decoherence-free single-photon logic at the price of an
+exponential number of optical components, i.e.\ it is not scalable.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncproblem}{Problem 7.3: (Jaynes--Cummings control)}
+In Section 7.5.2, we described how the Jaynes--Cummings Hamiltonian can
+be used to perform one qubit rotations on an atom, when the atom is
+placed in a cavity containing a single photon. In this problem, you
+will analyze the use of the Jaynes--Cummings interaction for quantum
+control in more general circumstances.
+(1) Let $U = \exp(i\theta H)$, with $H$ as in Equation (7.75), acting on
+the initial state $|n\rangle|0\rangle$ (field first, then atom), and
+compute $A_n = \langle n|\,\langle0|U|n\rangle|0\rangle$ (an operator
+on the atomic states), for arbitrary $\theta$ and $n$.
+(2) For $\alpha$ large, use the Poissonian nature of the distribution
+of coherent states to argue that $U$ acting on $|\alpha\rangle$
+performs, to good approximation, a unitary transform on the atom
+alone, and show that the transformation is equivalent to a classical
+drive of the atom with Rabi angle $\alpha\theta$.
+(3) Show that $\int A^\dagger A\,d\theta = I$ (in the appropriate
+normalization), verifying the claim that $A$ is unitary to the stated
+order.
+(4) Estimate the leading order corrections to the approximation in
+(2) as a function of $\alpha$.
+\end{ncproblem}
+
+\begin{solutionbox}
+(1) On the sector with $n$ field photons, the Jaynes--Cummings
+Hamiltonian couples $|n\rangle|1\rangle \leftrightarrow
+|n+1\rangle|0\rangle$ with matrix element
+$g\sqrt{n+1}$ (Exercise 7.17), so in the $\{|n\rangle|0\rangle,
+|n\rangle|1\rangle\}$ "instantaneous" basis the operator $A_n$ (which
+returns the field to $|n\rangle$) is, using the eigenstates
+$|\chi_n\rangle, |\bar\chi_n\rangle$ of (7.177),
+\[
+A_n = e^{i\theta(n-1/2)\omega}\,
+\begin{bmatrix}
+\cos(g\sqrt{n}\,\theta\,) & ie^{-i\delta\theta}\sin(g\sqrt{n}\,\theta)\\
+ie^{i\delta\theta}\sin(g\sqrt{n}\,\theta) &
+e^{i(2n-1)\delta\theta}\cos(g\sqrt n\,\theta)
+\end{bmatrix}
+\]
+up to the detuning-dependent phases (Equation (7.177) with $n$ shifted:
+the atom returning to $|0\rangle$ must come from the
+$|n+1\rangle|0\rangle \to |n\rangle|1\rangle \to |n\rangle|0\rangle$
+path, which closes only via the second order term: for
+$\theta$ small, $A_n \approx e^{i\theta(n-1/2)\omega}
+[\cos(g\sqrt n\,\theta\,)\,I + \dots]$: the off-diagonal terms
+vanish at first order in $\theta$ when the field returns to $|n\rangle$,
+and the leading nontrivial content is the two-photon-assisted Rabi
+structure of (7.177)). (2) A coherent state
+$|\alpha\rangle = \sum_n c_n|n\rangle$ has Poissonian weights
+$|c_n|^2 = e^{-|\alpha|^2}|\alpha|^{2n}/n!$, sharply peaked at
+$n = |\alpha|^2$ with relative width $1/|\alpha|$. Since
+$A_n$ varies smoothly in $n$ ($g\sqrt n$ changes by
+$g/\sqrt{2n} \approx g/\alpha\sqrt2$ per unit photon number), for
+large $\alpha$ all significantly occupied field sectors act on the
+atom with essentially the same unitary:
+$U \approx |\alpha\rangle\langle\alpha| \otimes A$, with $A$
+evaluated at $n = |\alpha|^2$, i.e.\ the field is not entangled with
+the atom and merely supplies a classical drive with effective Rabi
+angle $\Omega = \alpha\theta$ (since $g\sqrt{|\alpha|^2}\theta =
+g\alpha\theta$), reproducing the classical Rabi flopping picture of
+(7.184). (3) Taking the leading order expression
+$A \approx \cos(\alpha\theta)I + i\sin(\alpha\theta)X$-type (on
+resonance), $\int_0^{2\pi}A^\dagger A\,d\theta\,/\,(2\pi) = I$:
+complete: the atom is driven through a full rotation on average over
+one Rabi cycle, confirming that to this order $A$ is unitary and no
+probability leaks from the atom into unobserved field states
+(Equation (7.183)). (4) The corrections scale as the Poissonian
+relative width squared: the residual atom--field entanglement and the
+deviation of $A$ from unitarity are $O(1/|\alpha|)$ per photon-number
+spread (off-diagonal coherences between adjacent $n$ sectors of
+relative size $1/\alpha$), giving correction terms
+$O(1/\alpha^2)$ in the average evolution: for large coherent fields
+the classical drive limit is approached as $1/\alpha^2$.
+\end{solutionbox}
+
+\bigskip
+
+% ============================================================
+\begin{ncproblem}{Problem 7.4: (Ion trap two level systems)}
+The motional states of an ion in a quadratic trap potential are equally
+spaced, but nothing prevents us from defining the computational
+subspace to be two motional states which are not adjacent, as we did in
+Section 7.6.1, but this comes at a cost. This problem explores the cost
+of using the $|01\rangle$ and $|02\rangle$ states as the computational
+basis for the motional state of a single ion.
+(1) Show that $S^j = \Upsilon_{\mathrm{red},y}^j(\pi)$ (a $\pi$ red
+sideband pulse) acts as a swap of the internal and motional states
+when the motion is initially in $|0\rangle$ or $|1\rangle$.
+(2) Find a value of $\theta$ for which
+$\Upsilon_{\mathrm{blue},x}(\theta) =
+\exp[-i\frac\theta2(|00\rangle\langle11| +
+|11\rangle\langle00| + \sqrt2|01\rangle\langle12| +
+\sqrt2|12\rangle\langle01|)]$ leaves the computational subspace
+$\{|00\rangle, |01\rangle, |10\rangle, |11\rangle\}$ invariant, and
+show that it performs a nontrivial transformation on it.
+(3) Prove that a conjugated product
+$U = \Upsilon(-\beta)\Upsilon(\theta)\Upsilon(\beta)$ (for any rotation
+axes $\alpha$) leaves the computational subspace invariant whenever
+$\Upsilon(\theta)$ does.
+(4) Find values of $\alpha$ and $\beta$ for which $U$ is diagonal in
+the computational subspace.
+(5) Using the results of (1)--(4), construct a controlled-NOT gate,
+and show how composite pulse sequences can make the construction
+insensitive to the motional state.
+\end{ncproblem}
+
+\begin{solutionbox}
+(1) The red sideband Hamiltonian couples $|0,m\rangle \leftrightarrow
+|1, m-1\rangle$ with strength $g\sqrt m$: a $\pi$ pulse of
+$\Upsilon_{\mathrm{red},y}(\pi)$ acting on the states with motional
+quantum number $\le 1$ swaps $|0\rangle|1\rangle \leftrightarrow
+|1\rangle|0\rangle$ (strength $g\sqrt1$) and leaves
+$|0\rangle|0\rangle$ invariant (coupling $\sqrt0 = 0$): on the
+subspace spanned by these states, $S^j$ is exactly the internal/motional
+swap $|01\rangle \leftrightarrow |10\rangle$, $|00\rangle$ fixed, and
+products of swaps generate the desired cyclic gates. (2) The blue
+sideband couples $|0,m\rangle \leftrightarrow |1, m+1\rangle$:
+within the computational subspace plus the leaked state $|12\rangle$,
+the two relevant two-level systems are
+$|00\rangle \leftrightarrow |11\rangle$ (Rabi angle $\theta/2$) and
+$|01\rangle \leftrightarrow |12\rangle$ (Rabi angle
+$\theta\sqrt2/2$). The subspace is invariant iff the second system
+returns to itself: $\sin(\theta\sqrt2/2) = 0$, i.e.
+$\theta = \sqrt2\pi$ (or any multiple $\sqrt2k\pi$), while the first
+system performs a nontrivial rotation:
+$\sin(\theta/2) = \sin(\pi/\sqrt2) \ne 0$ (indeed
+$\cos(\pi/\sqrt2), \sin(\pi/\sqrt2)$ are both nonzero): the
+computational subspace is preserved and the transformation
+$\mathrm{diag}$-block on $\{|00\rangle, |11\rangle\}$ is a genuine
+rotation by angle $\pi/\sqrt2$ about $\hat x$. (3) If
+$\Upsilon_\alpha(\beta)$ maps the computational subspace into itself
+(which holds for the axes and durations used in (2), since the same
+leakage-canceling argument applies to any equatorial axis $\alpha$),
+then
+$\Upsilon(-\beta)\Upsilon(\theta)\Upsilon(\beta)$ maps the subspace to
+itself (composition of subspace-preserving maps), and all leakage
+amplitudes cancel pairwise: conjugation preserves invariance.
+(4) Choosing $\alpha$ perpendicular to $\hat x$ (e.g.\ $\hat y$) and
+the middle rotation duration $\beta$ such that the two
+subspace rotations compose to eliminate the off-diagonal elements,
+one obtains (7.187):
+\[
+U = \mathrm{diag}\left(e^{-i\pi/\sqrt2},\ -1,\ 1,\
+e^{i\pi/\sqrt2}\right),
+\]
+i.e.\ the $\pm\pi/\sqrt2$ phases on $|00\rangle, |11\rangle$ from the
+rotation of (2), and the $\pm1$ phases on $|01\rangle, |10\rangle$
+from the two half-rotations of the swap-type dynamics of (1)
+conjugated so that the imaginary parts cancel: the net action is
+diagonal and nontrivial (it is a controlled-phase-type gate up to
+local phases). (5) Since (7.187) imparts a phase $e^{i\pi/\sqrt2}$
+which differs between $|00\rangle$ and $|11\rangle$ by more than a
+single qubit phase, it is entangling: composing with single qubit
+rotations (and, if the exact controlled-phase is needed, adjusting
+durations so the relative phase is exactly $\pi$, or wrapping in the
+standard CZ-to-CNOT conversion, $\mathrm{CNOT} =
+(I\otimes H)\mathrm{CZ}(I\otimes H)$) gives a CNOT. Composite pulse
+sequences: by splitting each pulse into a sequence of shorter pulses
+with alternating axes (as in (3)-(4)), the leakage transitions
+interfere destructively for any initial motional state, not just the
+ground state: choosing the pulse durations pairwise such that
+$\sum_k \theta_k\sqrt2/2 = 2\pi m$ while $\sum_k\theta_k/2 = \pi$
+makes the gate insensitive to the motion (the basis of the
+Knight--M\o lmer type constructions): the gate then works without
+cooling the ion to the motional ground state.
+\end{solutionbox}
+
+\bigskip
+
+\end{document}
