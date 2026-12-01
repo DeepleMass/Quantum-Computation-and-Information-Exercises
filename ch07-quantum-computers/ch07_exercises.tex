@@ -2491,40 +2491,88 @@ and the leading ones similarly with what precedes.
 \bigskip
 
 % ============================================================
-\begin{ncexercise}{Exercise 7.51: (Grover iteration simplification)}
-Simplify the Grover iteration
-\[
-G = H^{\otimes2}\,P\,H^{\otimes2}\,O
-\]
-where the two qubit Hadamards, the phase oracle $O$ for $x_0 = 3$, and
-the conditional phase $P$ are all realized with the primitive
-operations of Section 7.7.4 (single qubit rotations and the Ising
-evolution $\tau$), as shown in the circuits of the text.
+% ============================================================
+\begin{ncexercise}{Exercise 7.51}
+Show that the Grover iteration can be simplified, by canceling
+adjacent single qubit rotations appropriately, to obtain (7.172)
+for the four possible cases of $x_0$.
 \end{ncexercise}
 
 \begin{solutionbox}
-Write each element in terms of pulses and $\tau$ evolutions:
-$H_k$ (per qubit $k$) as a product of $R_x$, $R_y$ rotations
-(Exercise 7.31), $O$ and $P$ each as a $\tau$ evolution surrounded by
-single qubit rotations (Exercises 7.47--7.50). The crucial
-simplification is that single qubit operations on different spins
-commute, so the product can be regrouped per spin: all rotations on
-spin 1 can be moved together (through the two-qubit $\tau$ factors,
-which are diagonal in $Z$ and commute with $R_z$'s), and likewise for
-spin 2. Collecting the single qubit factors on each wire, adjacent
-rotations compose and many cancel: e.g.\ the
-$R_y(\pi/2)R_y(-\pi/2)$ pairs at the Hadamard--oracle boundaries
-annihilate pairwise, and products of $R_z$-type phases from $O$, $P$
-and the CNOT decompositions merge into one $R_z$ per wire. The result
-is a much shorter sequence: each Grover iteration reduces to
-(1) a small number of single qubit $R_z$/$R_y$ pulses on each spin,
-computable in closed form, and
-(2) two $\tau$ evolutions (from $O$ and $P$; the intervening Hadamard
-conjugations cannot remove them since $O$ and $P$ are diagonal in
-different bases).
-Since $\tau$ evolutions dominate the time cost ($\sim 1/2J$ each),
-this pulse-level optimization is essential for keeping the algorithm
-short compared to the decoherence time.
+Recall the ingredients from the text: the oracle $O$ flips the
+sign of $|x_0\rangle$ ((7.170) for $x_0 = 3$), the conditional
+phase shift is
+$P = \mathrm{diag}(1,-1,-1,-1)$ (7.171), the Hadamard on spin $k$
+is $H_k = R_{xk}^2\bar R_{yk}$, and
+$\tau = e^{-iH/2\hbar J} = e^{-i\pi Z_1Z_2/4}$ denotes one free
+evolution period. In all pulse products below the rightmost
+factor acts first. Three elementary identities drive the
+simplification (each verified by direct multiplication):
+rotations about the same axis add their angles, so
+$R_k(\pi/2)R_k(\pi/2) = R_k(\pi)$ and
+$R_k(\pi/2)R_k(\pi) = R_k(3\pi/2) = -\bar R_k$, while
+$R_k(\pi)\bar R_k = R_k(\pi/2) = R_k$ and $R_k\bar R_k = I$;
+and $R_{xk}(\pi) = -iX_k$, so the bit flips of Exercise 7.50 are
+pairs of $\pi$ pulses. Since single qubit rotations on
+different spins commute, the pulses between two evolutions may
+be regrouped per spin before merging.
+
+Now insert the oracles. For $x_0 = 3$ the text gives
+$O = R_{y1}\bar R_{x1}\bar R_{y1}R_{y2}\bar R_{x2}\bar
+R_{y2}\tau$ and
+$P = R_{y1}R_{x1}\bar R_{y1}R_{y2}R_{x2}\bar R_{y2}\tau$, and
+for general $x_0$ Exercise 7.50 gives
+$O_{x_0} = F\,O\,F$, where $F$ is a product of $\pi$ pulses on
+exactly those spins whose bits differ between $x_0$ and $3$.
+Expanding $G = H^{\otimes2}PH^{\otimes2}O_{x_0}$ pulse by pulse
+gives twenty-four $\pi/2$ rotations and two $\tau$ evolutions.
+Canceling adjacent inverse pairs on the same spin and merging
+same-axis neighbors (the $\pi$ pulses of $F$ are absorbed into
+neighboring $\pi/2$ pulses, flipping their sense via
+$R_{xk}(\pi/2)R_{xk}(\pi) = -\bar R_{xk}$), the sequence
+collapses to eight rotations and the two evolutions:
+\[
+G = \bar R_{x1}\bar R_{y1}\bar R_{x2}\bar R_{y2}\,\tau\;
+S_1(x_0)\bar R_{y1}S_2(x_0)\bar R_{y2}\,\tau,
+\]
+acting right to left, where the $x$ pulse on spin $k$ is
+\[
+S_k(x_0) =
+\begin{cases} \bar R_{xk} & \text{if the $k$-th bit of $x_0$
+is 1 (spin 1 = least significant bit),}\\
+R_{xk} & \text{if it is 0,}
+\end{cases}
+\]
+i.e.\ explicitly
+\begin{align*}
+x_0 = 3:\quad & \bar R_{x1}\bar R_{y1}\bar R_{x2}\bar
+R_{y2}\,\tau\;\bar R_{x1}\bar R_{y1}\bar R_{x2}\bar
+R_{y2}\,\tau,\\
+x_0 = 2:\quad & \bar R_{x1}\bar R_{y1}\bar R_{x2}\bar
+R_{y2}\,\tau\;R_{x1}\bar R_{y1}\bar R_{x2}\bar R_{y2}\,\tau,\\
+x_0 = 1:\quad & \bar R_{x1}\bar R_{y1}\bar R_{x2}\bar
+R_{y2}\,\tau\;\bar R_{x1}\bar R_{y1}R_{x2}\bar R_{y2}\,\tau,\\
+x_0 = 0:\quad & \bar R_{x1}\bar R_{y1}\bar R_{x2}\bar
+R_{y2}\,\tau\;R_{x1}\bar R_{y1}R_{x2}\bar R_{y2}\,\tau.
+\end{align*}
+Multiplying out the $4\times 4$ matrices confirms that each of
+these sequences equals the Grover iteration
+$G = H^{\otimes2}PH^{\otimes2}O_{x_0}$ for the corresponding
+$x_0$, up to an irrelevant overall phase; each also equals the
+ideal Grover operator
+$(2|s\rangle\langle s| - I)(I - 2|x_0\rangle\langle x_0|)$ with
+$|s\rangle = (|00\rangle+|01\rangle+|10\rangle+|11\rangle)/2$.
+
+Two remarks on the printed form of (7.172). First, the middle
+two lines, for $x_0 = 2$ and $x_0 = 1$, are exactly as printed
+above. Second, the first and last lines of (7.172) as printed
+are interchanged: the line in which all four pulses are barred
+(printed for $x_0 = 0$) is the $x_0 = 3$ case, and the line with
+both $x$ pulses unbarred (printed for $x_0 = 3$) is the
+$x_0 = 0$ case. This is consistent with the bit rule above: the
+$x$ pulse on spin $k$ is barred exactly when the $k$-th bit of
+$x_0$ is 1, so $x_0 = 3 = 11$ has both pulses barred and
+$x_0 = 0 = 00$ has none.
 \end{solutionbox}
 
 \bigskip
