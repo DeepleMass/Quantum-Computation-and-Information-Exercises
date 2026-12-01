@@ -2146,36 +2146,130 @@ preparation, $27$ repetitions in total).
 \bigskip
 
 % ============================================================
-\begin{ncexercise}{Exercise 7.47: (CNOT via J coupling)}
-Verify that the circuit of Figure 7.19 (a pair of $R_y$ rotations on the
-target spin surrounding a free evolution period under the Ising coupling,
-with single qubit phase corrections) realizes a CNOT gate, up to single
-qubit phases.
+% ============================================================
+\begin{ncexercise}{Exercise 7.47: (NMR controlled-NOT gate)}
+Verify that the circuit shown in the top left of Figure 7.19
+(in which an $R_x$ pulse on the second spin is followed by a
+free evolution period $e^{-iH/2\hbar J}$ of duration $1/2J$,
+followed by an $R_y$ pulse on the second spin) performs a
+controlled-NOT gate, up to single qubit phases; that is, it
+acts properly on classical input states, and furthermore can be
+turned into a proper controlled-NOT gate by applying additional
+single qubit $R_z$ rotations. Give another circuit using the
+same building blocks to realize a proper CNOT gate.
 \end{ncexercise}
 
 \begin{solutionbox}
-Let $\tau = e^{-i\pi Z_1Z_2/4}$ denote the evolution under
-$H_{\mathrm{int}} = \hbar(\pi J/2)Z_1Z_2$ for time $1/2J$. By Exercise
-7.41 (Equation (7.152)),
-$U_{CZ} = \sqrt i\, e^{i\pi Z_1Z_2/4}e^{-iZ_1\pi/4}e^{-iZ_2\pi/4}$,
-where $e^{i\pi Z_1Z_2/4} = \tau^{-1}$ up to sign of $J$: replacing the
-free evolution by its adjoint (or absorbing the sign into single qubit
-$R_z$ corrections, which are local phases) we may take the middle gate
-to be $\tau$. The CNOT then follows as
+In the rotating frame the two spin Hamiltonian is the Ising
+coupling (7.169). As printed, $H = 2\pi\hbar JZ_1Z_2$ would make
+the evolution box $e^{-iH/2\hbar J} = e^{-i\pi Z_1Z_2} = -I$, a
+pure global phase with no entangling power; the physically
+correct scalar coupling of (7.138) carries a factor $1/4$,
 \[
-\mathrm{CNOT}_{1\to2} = (I\otimes H)\,U_{CZ}\,(I\otimes H),
+H = \frac{2\pi\hbar J}{4}\,Z_1Z_2 = \frac{\pi\hbar J}{2}Z_1Z_2,
 \]
-and the Hadamards on the target are replaced by $R_y(\pi/2)$ pulses:
-conjugating $Z_2$ by $R_y(\pm\pi/2)$ gives $\mp X_2$ up to phase, so
-$R_y(-\pi/2)\,U_{CZ}\,R_y(\pi/2)$ acts as
-$\mathrm{diag}(1,1,1,-1)$ conjugated into the antidiagonal action on
-the target: one verifies on the basis states
-$|00\rangle\to|00\rangle$, $|01\rangle\to|01\rangle$,
-$|10\rangle\to|11\rangle$, $|11\rangle\to|10\rangle$,
-each up to a phase of unit modulus (the discrepancy from an exact CNOT
-is a product of single qubit $R_z$ phases, correctable by additional
-pulses). The circuit thus realizes CNOT up to single qubit phases, as
-claimed.
+and only with this normalization does the quoted duration
+$t = 1/2J \approx 2.3\,\mathrm{ms}$ (for $J = 215\,$Hz) give
+the entangling box
+\[
+\tau = e^{-iHt/\hbar} = e^{-i\pi Z_1Z_2/4},
+\]
+the same $\tau$ as in Exercise 7.41. We use this $\tau$ below.
+
+Read the figure's pulses as $90^\circ$ rotations on the target
+spin 2: first $R_x(\pi/2)$, then the evolution $\tau$, then
+$\bar R_y = R_y(-\pi/2)$ (reading instead $R_x \to \bar R_x$ and
+$R_y \to R_y$ gives the same classical action, since
+$(s_x,s_y,s_\tau)$ and $(-s_x,-s_y,s_\tau)$ act identically on
+basis states). The circuit is
+\[
+U_0 = \bigl(I\otimes R_y(-\tfrac{\pi}{2})\bigr)\,
+\tau\,
+\bigl(I\otimes R_x(\tfrac{\pi}{2})\bigr).
+\]
+Act on the classical states. For example, for $|10\rangle$:
+$R_x(\pi/2)$ gives
+$|1\rangle(|0\rangle-i|1\rangle)/\sqrt2$; the evolution $\tau$
+adds the phases $e^{\mp i\pi z_1z_2/4}$, giving
+$e^{i\pi/4}(|10\rangle - ie^{-i\pi/2}|11\rangle)/\sqrt2
+= e^{i\pi/4}(|10\rangle+|11\rangle)/\sqrt2$; and
+$R_y(-\pi/2)$, which maps
+$|0\rangle\mapsto(|0\rangle-|1\rangle)/\sqrt2$ and
+$|1\rangle\mapsto(|0\rangle+|1\rangle)/\sqrt2$, leaves only
+$|11\rangle$. Carrying out the same computation for all four
+inputs,
+\[
+\begin{array}{c|c}
+|00\rangle \mapsto e^{-i\pi/4}|00\rangle &
+|01\rangle \mapsto e^{i\pi/4}|01\rangle\\[2pt]
+|10\rangle \mapsto e^{-3i\pi/4}|11\rangle &
+|11\rangle \mapsto e^{-i\pi/4}|10\rangle
+\end{array}
+\]
+This is exactly the classical truth table of a controlled-NOT
+with control spin 1 and target spin 2 (the $|10\rangle$ and
+$|11\rangle$ populations are exchanged, as seen in the measured
+output of Figure 7.19), up to phases. The residual phases are
+purely single qubit: direct multiplication of the $4\times4$
+matrices gives
+\[
+U_0 \;=\; e^{-i\pi/4}\;
+\mathrm{CNOT}\;
+e^{i\pi Z_1/4}\,e^{-i\pi Z_2/4}
+\;=\; e^{-i\pi/4}\;
+\mathrm{CNOT}\;
+R_{z1}\!\left(-\tfrac{\pi}{2}\right)
+R_{z2}\!\left(\tfrac{\pi}{2}\right),
+\]
+so appending $R_z(\pi/2)$ to spin 1 and $R_z(-\pi/2)$ to spin 2
+turns the circuit into an exact controlled-NOT gate,
+\[
+U_0\,R_{z1}\!\left(\tfrac{\pi}{2}\right)
+R_{z2}\!\left(-\tfrac{\pi}{2}\right)
+= e^{-i\pi/4}\,\mathrm{CNOT}.
+\]
+In the rotating frame, $R_z$ pulses are synthesized from the
+available $R_x$ and $R_y$ pulses, e.g.\ exactly
+\[
+R_z\!\left(-\tfrac{\pi}{2}\right) = R_x\!\left(\tfrac{\pi}{2}\right)
+R_y\!\left(-\tfrac{\pi}{2}\right)R_x\!\left(-\tfrac{\pi}{2}\right).
+\]
+
+Another circuit with the same building blocks follows from the
+construction of Exercise 7.41. With no Zeeman precession in the
+rotating frame, the controlled phase gate of (7.152) is
+\[
+U_{CZ} = e^{-i\pi/4}\;\tau\;
+R_{z1}\!\left(\tfrac{3\pi}{2}\right)
+R_{z2}\!\left(\tfrac{3\pi}{2}\right),
+\]
+and since the single qubit $z$ factors commute with $U_{CZ}$,
+the Hadamards of $\mathrm{CNOT}=(I\otimes H)U_{CZ}(I\otimes H)$
+may be replaced by plain $R_y$ pulses,
+$H = i\,R_y(\pi/2)Z$ with $Z^2 = I$:
+\[
+\mathrm{CNOT} =
+\bigl(I\otimes R_y(\tfrac{\pi}{2})\bigr)\,
+U_{CZ}\,
+\bigl(I\otimes R_y(-\tfrac{\pi}{2})\bigr).
+\]
+Explicitly, the circuit
+\[
+\bigl(I\otimes R_y(\tfrac{\pi}{2})\bigr)\;
+\tau\;
+R_{z1}\!\left(\tfrac{3\pi}{2}\right)
+R_{z2}\!\left(\tfrac{3\pi}{2}\right)\;
+\bigl(I\otimes R_y(-\tfrac{\pi}{2})\bigr)
+\;=\; e^{i\pi/4}\,\mathrm{CNOT}
+\]
+realizes a proper controlled-NOT gate (verified by direct
+multiplication), using one free evolution period of duration
+$1/2J$, two $R_y$ pulses on the target spin, and the two
+$R_z(3\pi/2)$ phase corrections, each synthesized from three
+$R_x$/$R_y$ pulses. Running the original figure circuit with
+the pulses applied to spin 1 instead of spin 2 gives,
+analogously, a controlled-NOT with control and target
+interchanged.
 \end{solutionbox}
 
 \bigskip
