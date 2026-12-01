@@ -717,42 +717,84 @@ without absorbing them.
 
 % ============================================================
 \begin{ncexercise}{Exercise 7.21}
-Explicitly exponentiate the two-photon Hamiltonian block (7.85) and show
-that the two photon phase shift is
+Explicitly exponentiate (7.82) and show that
 \[
 \varphi_{ab} = \arg\left[e^{i\delta t}\left(\cos\Omega' t -
 i\frac{\delta}{\Omega'}\sin\Omega' t\right)\right],
-\quad \Omega' = \sqrt{\delta^2 + g_a^2 + g_b^2},
+\tag{7.86}
 \]
-and use this to compute the nonlinear Kerr phase shift $\chi_3$.
+where $\Omega' = \sqrt{\delta^2 + g_a^2 + g_b^2}$. Use this to compute
+$\chi_3$, the nonlinear Kerr phase shift.
 \end{ncexercise}
 
 \begin{solutionbox}
-In the $\{|110\rangle, |011\rangle, |102\rangle\}$ block the Hamiltonian
-(7.85) is
+In the two-photon sector, the relevant block of (7.82) is $H_2$ of
+(7.85),
 \[
 H_2 = \begin{bmatrix}-\delta & g_a & g_b\\
-g_a & \delta & 0\\ g_b & 0 & \delta\end{bmatrix}.
+g_a & \delta & 0\\ g_b & 0 & \delta\end{bmatrix},
 \]
-The symmetric combination
-$|s\rangle = (g_a|011\rangle + g_b|102\rangle)/g$, $g =
-\sqrt{g_a^2+g_b^2}$, couples to $|110\rangle$ with strength $g$, while
-the antisymmetric combination
-$(g_b|011\rangle - g_a|102\rangle)/g$ is an eigenstate with eigenvalue
-$\delta$ (a dark state). On $\{|110\rangle, |s\rangle\}$ the Hamiltonian
-has the same $2\times2$ structure as before with $g \to g$ and
-$\delta \to -\delta$, so by Exercise 7.18
-$\langle 110|U|110\rangle = e^{i\delta t}(\cos\Omega't - i
-\frac{\delta}{\Omega'}\sin\Omega't)$ with $\Omega' =
-\sqrt{\delta^2 + g_a^2 + g_b^2}$, giving $\varphi_{ab}$ as claimed. The
-single photon shifts $\varphi_a, \varphi_b$ are the same expression with
-$\Omega_a = \sqrt{\delta^2+g_a^2}$, $\Omega_b =
-\sqrt{\delta^2+g_b^2}$, and the Kerr nonlinearity is
+in the basis $|110\rangle, |011\rangle, |102\rangle$. Let
+$g = \sqrt{g_a^2 + g_b^2}$ and form the symmetric combination
+$|s\rangle = (g_a|011\rangle + g_b|102\rangle)/g$, which couples to
+$|110\rangle$ with strength $g$, while the orthogonal combination
+$|d\rangle = (g_b|011\rangle - g_a|102\rangle)/g$ is a dark state,
+$H_2|d\rangle = \delta|d\rangle$, decoupled from $|110\rangle$. In the
+basis $\{|110\rangle, |s\rangle, |d\rangle\}$,
 \[
-\chi_3 = \varphi_{ab} - \varphi_a - \varphi_b,
+H_2 = \begin{bmatrix}-\delta & g & 0\\ g & \delta & 0\\ 0 & 0 &
+\delta\end{bmatrix},
 \]
-which is nonzero because $\Omega' \ne \Omega_a, \Omega_b$: the two photons
-together detune the atom differently than either alone.
+so the nontrivial part is the $2\times 2$ block $-\delta Z + gX$ on
+$\{|110\rangle, |s\rangle\}$, with eigenvalues $\pm\Omega'$,
+$\Omega' = \sqrt{\delta^2 + g^2} = \sqrt{\delta^2 + g_a^2 + g_b^2}$.
+Exponentiating ($U = e^{iHt}$ in this section), using
+$e^{i\vec{n}\cdot\vec{\sigma}} = i\hat{n}\cdot\vec{\sigma}$-type
+rotation formulas as in Exercise 7.18,
+\[
+\langle 110|U|110\rangle = \cos\Omega't -
+i\frac{\delta}{\Omega'}\sin\Omega't,
+\]
+while $\langle 000|U|000\rangle = e^{-i\delta t}$ (from $H_0 = -\delta$).
+The two photon phase shift is the phase of the first relative to the
+second,
+\[
+\varphi_{ab} = \arg\left[\langle 110|U|110\rangle\right] -
+\arg\left[\langle 000|U|000\rangle\right]
+= \arg\left[e^{i\delta t}\left(\cos\Omega't -
+i\frac{\delta}{\Omega'}\sin\Omega't\right)\right],
+\]
+which is (7.86).
+
+The single photon phase shifts follow the same way from the $H_1$
+block (7.84), which decouples into two $2\times 2$ blocks with
+$\Omega_a = \sqrt{\delta^2 + g_a^2}$ and $\Omega_b =
+\sqrt{\delta^2 + g_b^2}$:
+\[
+\varphi_a = \arg\left[e^{i\delta t}\left(\cos\Omega_a t -
+i\frac{\delta}{\Omega_a}\sin\Omega_a t\right)\right],
+\]
+and similarly for $\varphi_b$. The nonlinear Kerr phase shift is the
+part of the two photon shift not accounted for by the single photon
+shifts (called $\chi_1$ in the text, where Figure 7.5 shows it;
+$\chi_3$ here denotes the same quantity),
+\[
+\chi_3 = \varphi_{ab} - \varphi_a - \varphi_b
+= -\arctan\left[\frac{\delta}{\Omega'}\tan\Omega't\right]
++ \arctan\left[\frac{\delta}{\Omega_a}\tan\Omega_at\right]
++ \arctan\left[\frac{\delta}{\Omega_b}\tan\Omega_bt\right].
+\]
+For a linear medium this would vanish; here it does not, because
+$\Omega' = \sqrt{\delta^2+g_a^2+g_b^2}$ differs from both
+$\sqrt{\delta^2+g_a^2}$ and $\sqrt{\delta^2+g_b^2}$: the pair of
+photons together detunes the dressed atomic levels differently than
+either photon alone, which is the microscopic origin of the Kerr
+effect in this model. In the weak-coupling regime $g_a, g_b \ll
+|\delta|$, expanding to first order in $g^2/\delta^2$ the single photon
+shifts cancel exactly between the three terms and the leading
+contribution to $\chi_3$ is second order, of order
+$(g_ag_b)^2t/\delta^3$: the cross phase modulation is a genuinely
+nonlinear (fourth-order in the field amplitudes) effect.
 \end{solutionbox}
 
 \bigskip
