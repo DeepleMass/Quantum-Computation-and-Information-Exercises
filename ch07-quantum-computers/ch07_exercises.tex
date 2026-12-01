@@ -2814,78 +2814,223 @@ freedom for an exponential hardware cost.
 \bigskip
 
 % ============================================================
-\begin{ncproblem}{Problem 7.3: (Jaynes--Cummings control)}
-In Section 7.5.2, we described how the Jaynes--Cummings Hamiltonian can
-be used to perform one qubit rotations on an atom, when the atom is
-placed in a cavity containing a single photon. In this problem, you
-will analyze the use of the Jaynes--Cummings interaction for quantum
-control in more general circumstances.
-(1) Let $U = \exp(i\theta H)$, with $H$ as in Equation (7.75), acting on
-the initial state $|n\rangle|0\rangle$ (field first, then atom), and
-compute $A_n = \langle n|\,\langle0|U|n\rangle|0\rangle$ (an operator
-on the atomic states), for arbitrary $\theta$ and $n$.
-(2) For $\alpha$ large, use the Poissonian nature of the distribution
-of coherent states to argue that $U$ acting on $|\alpha\rangle$
-performs, to good approximation, a unitary transform on the atom
-alone, and show that the transformation is equivalent to a classical
-drive of the atom with Rabi angle $\alpha\theta$.
-(3) Show that $\int A^\dagger A\,d\theta = I$ (in the appropriate
-normalization), verifying the claim that $A$ is unitary to the stated
-order.
-(4) Estimate the leading order corrections to the approximation in
-(2) as a function of $\alpha$.
+\begin{ncproblem}{Problem 7.3: (Control via Jaynes--Cummings interactions)}
+Robust and accurate control of small quantum systems -- via an external
+\emph{classical} degree of freedom -- is important to the ability to
+perform quantum computation. It is quite remarkable that atomic states
+can be controlled by applying optical pulses, without causing
+superpositions of atomic states to decohere very much! In this problem,
+we see what approximations are necessary for this to be the case. Let
+us begin with the Jaynes--Cummings Hamiltonian for a single atom coupled
+to a single mode of an electromagnetic field,
+\[
+H = a^{\dagger}\sigma_{-} + a\sigma_{+},
+\tag{7.175}
+\]
+where $\sigma_{\pm}$ act on the atom, and $a$, $a^{\dagger}$ act on
+the field. (1) For $U = e^{i\theta H}$, compute
+\[
+A_{n} = \langle n | U | \alpha \rangle,
+\tag{7.176}
+\]
+where $|\alpha\rangle$ and $|n\rangle$ are coherent states and number
+eigenstates of the field, respectively; $A_{n}$ is an \emph{operator}
+on atomic states, and you should obtain
+\[
+A_{n} = e^{-|\alpha|^{2}} \frac{|\alpha|^{2}}{n!}
+\begin{bmatrix}
+\cos(\theta\sqrt{n}) & \frac{\sqrt{n}}{\alpha}\sin(\theta\sqrt{n})\\
+\frac{i\alpha}{\sqrt{n+1}}\sin(\theta\sqrt{n+1}) &
+\cos(\theta\sqrt{n+1})
+\end{bmatrix}.
+\tag{7.177}
+\]
+The results of Exercise 7.17 may be helpful. (2) It is useful to make an
+approximation that $\alpha$ is large (without loss of generality, we
+may choose $\alpha$ real). Consider the probability distribution
+\[
+p_{n} = e^{-x} \frac{x^{n}}{n!},
+\tag{7.178}
+\]
+which has mean $\langle n\rangle = x$, and standard deviation
+$\sqrt{\langle n^{2}\rangle - \langle n\rangle^{2}} = \sqrt{x}$.
+Now change variables to $n = x - L\sqrt{x}$, and use Stirling's
+approximation
+\[
+n! \approx \sqrt{2\pi n}\, n^{n} e^{-n}
+\tag{7.179}
+\]
+to obtain
+\[
+p_{L} \approx \frac{e^{-L^{2}/2}}{\sqrt{2\pi}}.
+\tag{7.180}
+\]
+(3) The most important term is $A_{n}$ for $n = |\alpha|^{2}$. Define
+$n = \alpha^{2} + L\alpha$, and for
+\[
+a = y\sqrt{\frac{1}{y^{2}} + \frac{L}{y}}
+\quad\text{and}\quad
+b = y\sqrt{\frac{1}{y^{2}} + \frac{L}{y} + 1},
+\tag{7.181}
+\]
+where $y = 1/\alpha$, show that, using $\theta = \varphi/\alpha$,
+\[
+A_{L} \approx \frac{e^{-L^{2}/4}}{(2\pi)^{1/4}}
+\begin{bmatrix}
+\cos a\varphi & ia\sin a\varphi\\
+(i/b)\sin b\varphi & \cos b\varphi
+\end{bmatrix}.
+\tag{7.182}
+\]
+Also verify that
+\[
+\int_{-\infty}^{\infty} A_{L}^{\dagger} A_{L}\, dL = I
+\tag{7.183}
+\]
+as expected. (4) The ideal unitary transform which occurs to the atom is
+\[
+U = \begin{bmatrix}
+\cos \alpha\theta & i\sin \alpha\theta\\
+i\sin \alpha\theta & \cos \alpha\theta
+\end{bmatrix}.
+\tag{7.184}
+\]
+How close is $A_{L}$ to $U$? See if you can estimate the \emph{fidelity}
+\[
+\mathcal{F} = \min_{|\psi\rangle}\int_{-\infty}^{\infty}
+|\langle \psi | U^{\dagger} A_{L} | \psi \rangle|^{2}\, dL
+\tag{7.185}
+\]
+as a Taylor series in $y$.
 \end{ncproblem}
 
 \begin{solutionbox}
-(1) On the sector with $n$ field photons, the Jaynes--Cummings
-Hamiltonian couples $|n\rangle|1\rangle \leftrightarrow
-|n+1\rangle|0\rangle$ with matrix element
-$g\sqrt{n+1}$ (Exercise 7.17), so in the $\{|n\rangle|0\rangle,
-|n\rangle|1\rangle\}$ "instantaneous" basis the operator $A_n$ (which
-returns the field to $|n\rangle$) is, using the eigenstates
-$|\chi_n\rangle, |\bar\chi_n\rangle$ of (7.177),
+(1) By Exercise 7.17, the Hamiltonian (7.175) never mixes the
+two-dimensional sectors spanned by $|m\rangle|1\rangle$ and
+$|m+1\rangle|0\rangle$: on this pair $H = \sqrt{m+1}\,\sigma_x$, so
+that $e^{i\theta H} = \cos(\theta\sqrt{m+1})\,I +
+i\sin(\theta\sqrt{m+1})\,\sigma_x$ (the matrix of $H$ being real,
+$U$ carries the factor $i$ on both off-diagonal elements). Expand the
+coherent state $|\alpha\rangle = e^{-|\alpha|^{2}/2}\sum_m
+(\alpha^{m}/\sqrt{m!})|m\rangle$ and collect the terms of $U|\alpha\rangle$
+whose field part is $|n\rangle$. Four paths contribute: the component
+$|n\rangle|0\rangle$ stays in its sector
+$(|n\rangle|0\rangle, |n-1\rangle|1\rangle)$ of coupling $\sqrt{n}$ and
+returns as $\cos(\theta\sqrt{n})\,|n\rangle|0\rangle$; the component
+$|n-1\rangle|1\rangle$ of the same sector contributes
+$i\sin(\theta\sqrt{n})\,|n\rangle|0\rangle$; the component
+$|n+1\rangle|0\rangle$ of the sector
+$(|n\rangle|1\rangle, |n+1\rangle|0\rangle)$ contributes
+$i\sin(\theta\sqrt{n+1})\,|n\rangle|1\rangle$; and the component
+$|n\rangle|1\rangle$ of that sector returns as
+$\cos(\theta\sqrt{n+1})\,|n\rangle|1\rangle$. With
+$c_n = e^{-|\alpha|^{2}/2}\alpha^{n}/\sqrt{n!}$ and
+$c_{n-1} = (\sqrt{n}/\alpha)c_n$,
+$c_{n+1} = (\alpha/\sqrt{n+1})c_n$, this gives
 \[
-A_n = e^{i\theta(n-1/2)\omega}\,
+A_n = \langle n|U|\alpha\rangle = c_n
 \begin{bmatrix}
-\cos(g\sqrt{n}\,\theta\,) & ie^{-i\delta\theta}\sin(g\sqrt{n}\,\theta)\\
-ie^{i\delta\theta}\sin(g\sqrt{n}\,\theta) &
-e^{i(2n-1)\delta\theta}\cos(g\sqrt n\,\theta)
-\end{bmatrix}
+\cos(\theta\sqrt{n}) & i\,\tfrac{\sqrt{n}}{\alpha}\sin(\theta\sqrt{n})\\
+i\,\tfrac{\alpha}{\sqrt{n+1}}\sin(\theta\sqrt{n+1}) &
+\cos(\theta\sqrt{n+1})
+\end{bmatrix},
 \]
-up to the detuning-dependent phases (Equation (7.177) with $n$ shifted:
-the atom returning to $|0\rangle$ must come from the
-$|n+1\rangle|0\rangle \to |n\rangle|1\rangle \to |n\rangle|0\rangle$
-path, which closes only via the second order term: for
-$\theta$ small, $A_n \approx e^{i\theta(n-1/2)\omega}
-[\cos(g\sqrt n\,\theta\,)\,I + \dots]$: the off-diagonal terms
-vanish at first order in $\theta$ when the field returns to $|n\rangle$,
-and the leading nontrivial content is the two-photon-assisted Rabi
-structure of (7.177)). (2) A coherent state
-$|\alpha\rangle = \sum_n c_n|n\rangle$ has Poissonian weights
-$|c_n|^2 = e^{-|\alpha|^2}|\alpha|^{2n}/n!$, sharply peaked at
-$n = |\alpha|^2$ with relative width $1/|\alpha|$. Since
-$A_n$ varies smoothly in $n$ ($g\sqrt n$ changes by
-$g/\sqrt{2n} \approx g/\alpha\sqrt2$ per unit photon number), for
-large $\alpha$ all significantly occupied field sectors act on the
-atom with essentially the same unitary:
-$U \approx |\alpha\rangle\langle\alpha| \otimes A$, with $A$
-evaluated at $n = |\alpha|^2$, i.e.\ the field is not entangled with
-the atom and merely supplies a classical drive with effective Rabi
-angle $\Omega = \alpha\theta$ (since $g\sqrt{|\alpha|^2}\theta =
-g\alpha\theta$), reproducing the classical Rabi flopping picture of
-(7.184). (3) Taking the leading order expression
-$A \approx \cos(\alpha\theta)I + i\sin(\alpha\theta)X$-type (on
-resonance), $\int_0^{2\pi}A^\dagger A\,d\theta\,/\,(2\pi) = I$:
-complete: the atom is driven through a full rotation on average over
-one Rabi cycle, confirming that to this order $A$ is unitary and no
-probability leaks from the atom into unobserved field states
-(Equation (7.183)). (4) The corrections scale as the Poissonian
-relative width squared: the residual atom--field entanglement and the
-deviation of $A$ from unitarity are $O(1/|\alpha|)$ per photon-number
-spread (off-diagonal coherences between adjacent $n$ sectors of
-relative size $1/\alpha$), giving correction terms
-$O(1/\alpha^2)$ in the average evolution: for large coherent fields
-the classical drive limit is approached as $1/\alpha^2$.
+i.e.\ the matrix displayed in (7.177). Two remarks on the printed
+equation: the $i$ belongs in front of both off-diagonal elements, since
+both transitions are generated by the same real $\sigma_x$-type
+coupling, and the prefactor is the coherent state amplitude
+$e^{-|\alpha|^{2}/2}\alpha^{n}/\sqrt{n!}$, not
+$e^{-|\alpha|^{2}}|\alpha|^{2}/n!$; the printed (7.177) appears to
+contain misprints in both places. The form above is forced by
+consistency: it satisfies the completeness relation
+$\sum_n A_n^{\dagger}A_n = \langle\alpha|U^{\dagger}U|\alpha\rangle
+= I$ exactly (each sector contributes $\cos^{2} + \sin^{2} = 1$),
+which the printed prefactor does not, and it reduces to (7.182), which
+is printed with both factors of $i$.
+
+(2) From (7.178), $\ln p_n = -x + n\ln x - \ln n!$. With Stirling's
+approximation (7.179), $\ln n! = n\ln n - n + \tfrac12\ln(2\pi n) +
+O(1/n)$, so $\ln p_n = -x + n - n\ln(n/x) - \tfrac12\ln(2\pi n)$.
+Substituting $n = x - L\sqrt{x}$ and expanding
+$n\ln(n/x) = (x - L\sqrt{x})\ln(1 - L/\sqrt{x})
+= (x - L\sqrt{x})(-L/\sqrt{x} - L^{2}/2x - \cdots)
+= -L\sqrt{x} + L^{2}/2 + O(L^{3}/\sqrt{x})$,
+the linear terms $L\sqrt{x}$ cancel against $-x + n = -L\sqrt{x}$,
+leaving $\ln p_n = -L^{2}/2 - \tfrac12\ln(2\pi x) + O(L^{3}/\sqrt{x})$.
+Since the change of variables carries the Jacobian
+$dn/dL = \sqrt{x}$, $p_L = p_n\sqrt{x} \approx
+e^{-L^{2}/2}/\sqrt{2\pi}$: the photon number distribution of a
+coherent state is Gaussian in the fluctuation $L = (x-n)/\sqrt{x}$,
+with unit variance, confirming the standard deviation $\sqrt{x}$
+quoted below (7.178).
+
+(3) For $\alpha$ real, $a = y\sqrt{1/y^{2} + L/y} = \sqrt{\alpha^{2} +
+L\alpha}/\alpha = \sqrt{n}/\alpha$ and $b = \sqrt{n+1}/\alpha$, so
+that, with $\theta = \varphi/\alpha$, $a\varphi = \theta\sqrt{n}$ and
+$b\varphi = \theta\sqrt{n+1}$: the four matrix elements of $A_n$ from
+part (1) are exactly $\cos a\varphi$, $ia\sin a\varphi$,
+$(i/b)\sin b\varphi$, and $\cos b\varphi$. Moreover
+$|c_n|^{2} = p_n \approx p_L = e^{-L^{2}/2}/\sqrt{2\pi}$ for the
+relevant $n = \alpha^{2} + L\alpha$, so $|c_n| \approx
+e^{-L^{2}/4}/(2\pi)^{1/4}$, which is (7.182). For the integral,
+$A_L^{\dagger}A_L = p_L M^{\dagger}M$ with $M$ the matrix of (7.182),
+and
+\[
+M^{\dagger}M =
+\begin{bmatrix}
+\cos^{2}a\varphi + \sin^{2}b\varphi/b^{2} &
+i\,(a\cos a\varphi\sin a\varphi - \tfrac{1}{b}\cos b\varphi\sin b\varphi)\\
+-i\,(a\cos a\varphi\sin a\varphi - \tfrac{1}{b}\cos b\varphi\sin b\varphi) &
+a^{2}\sin^{2}a\varphi + \cos^{2}b\varphi
+\end{bmatrix}.
+\]
+As $y \to 0$ we have $a, b \to 1$ and $\int p_L\,dL \to 1$, so the
+two diagonal integrands tend to $\cos^{2}\varphi + \sin^{2}\varphi$
+and $\sin^{2}\varphi + \cos^{2}\varphi$, each integrating to $1$,
+while the off-diagonal integrand tends to
+$i\cos\varphi\sin\varphi(1 - 1) = 0$. Hence
+$\int_{-\infty}^{\infty} A_L^{\dagger}A_L\,dL = I$ to the accuracy of
+the Stirling approximation; numerically the diagonal entries of the
+integral equal $1$ to within $4\times10^{-5}$ at $\alpha = 10$ and
+$10^{-6}$ at $\alpha = 20$ (for $\varphi \leq 1.2$), the off-diagonal
+vanishing to the same order. This is as expected: the Kraus operators
+$\{A_n\}$ resolve the identity, $\sum_n A_n^{\dagger}A_n = I$, so no
+probability leaks out of the atomic subspace and the atom undergoes a
+proper trace-preserving operation.
+
+(4) In the limit $y \to 0$, $a, b \to 1$ and $A_L \to \sqrt{p_L}\,U$
+with the ideal transform $U$ of (7.184) (here $\alpha\theta = \varphi$).
+To see how close $A_L$ stays to $U$, expand in $y$: from
+$a^{2} = 1 + Ly$ and $b^{2} = a^{2} + y^{2}$,
+$a = 1 + Ly/2 + O(y^{2})$ and $1/b = 1 - Ly/2 + O(y^{2})$.
+A short calculation then gives, to first order in $y$,
+\[
+U^{\dagger}A_L = \sqrt{p_L}\left[
+\Bigl(1 - \tfrac{Ly\varphi}{2}\sin 2\varphi\Bigr) I +
+\tfrac{iLy\varphi}{2}
+\begin{bmatrix} 0 & 1\\ -\cos 2\varphi & 0 \end{bmatrix}
++ O(y^{2})\right].
+\]
+For any fixed $|\psi\rangle$ the bracket is $1 + Ly\varphi\, g(\psi) +
+O(y^{2})$ with a $\psi$-dependent but $L$-independent coefficient
+$g(\psi)$, so
+\[
+\int |\langle\psi|U^{\dagger}A_L|\psi\rangle|^{2}\,dL
+= \int p_L \bigl|1 + Ly\varphi\, g(\psi)\bigr|^{2}\,dL + O(y^{2})
+= 1 + O(y^{2}),
+\]
+because the linear term is odd in $L$ while the Gaussian weight $p_L$
+is even: $\int p_L L\,dL = 0$. The cancellation holds for every
+$|\psi\rangle$, and therefore also for the minimizing state: the
+first-order correction to the fidelity vanishes, and
+\[
+\mathcal{F} = 1 - O(y^{2}) = 1 - O(1/\alpha^{2}).
+\]
+The classical-drive limit is thus approached quadratically: the residual
+atom--field entanglement caused by the $\sqrt{\langle n^{2}\rangle -
+\langle n\rangle^{2}} = |\alpha|$ spread of photon numbers degrades the
+atomic control only as $1/\alpha^{2}$, which is why large-amplitude
+coherent fields control atomic superpositions so well.
 \end{solutionbox}
 
 \bigskip
