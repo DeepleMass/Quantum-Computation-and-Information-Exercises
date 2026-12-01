@@ -258,36 +258,75 @@ advertised behavior up to the overall phase $-1$.
 \bigskip
 
 % ============================================================
-\begin{ncexercise}{Exercise 7.10: (Mach-Zehnder interferometer)}
+\begin{ncexercise}{Exercise 7.10: (Mach--Zehnder interferometer)}
 Interferometers are optical tools used to measure small phase shifts,
-constructed from two beamsplitters. Show that the Mach--Zehnder circuit
-(two $\theta = \pi/4$ beamsplitters with a phase shifter $\varphi$ on one
-rail between them) performs the identity operation when $\varphi = 0$,
-and compute the rotation it performs on dual-rail states as a function of
-$\varphi$.
+which are constructed from two beamsplitters. Their basic principle of
+operation can be understood by this simple exercise.
+(1) Note that this circuit performs the identity operation (the
+circuit is two $\theta = \pi/4$ beamsplitters in sequence, the second
+one drawn with its rails crossing so that its outputs are exchanged).
+(2) Compute the rotation operation (on dual-rail states) which this
+circuit performs, as a function of the phase shift $\varphi$ (the
+circuit is a $\theta = \pi/4$ beamsplitter, then a phase shifter
+$P(\varphi)$ on the top rail, then a second $\theta = \pi/4$
+beamsplitter drawn transversally).
 \end{ncexercise}
 
 \begin{solutionbox}
-With $B = B(\pi/4)$ and the phase shifter
-$P(\varphi) = \mathrm{diag}(1, e^{i\varphi})$ on the bottom rail, the total
-transform is $U = BP(\varphi)B$. For $\varphi = 0$:
-$B^2 = \begin{bmatrix}0 & -1\\ 1 & 0\end{bmatrix}$, which is $-I$ up to a
-global phase ($\pi$ rotation): the two beamsplitters recombine the paths
-perfectly, an identity operation on the logical state. In general, using
-$B = \frac{1}{\sqrt2}\begin{bmatrix}1 & -1\\ 1 & 1\end{bmatrix}$,
+On the $\{|01\rangle, |10\rangle\}$ manifold the beamsplitter acts as
+$B(\theta) = e^{i\theta Y}$, by (7.35), so
 \[
-U = \frac12\begin{bmatrix}1 & -1\\ 1 & 1\end{bmatrix}
-\begin{bmatrix}1 & 0\\ 0 & e^{i\varphi}\end{bmatrix}
-\begin{bmatrix}1 & -1\\ 1 & 1\end{bmatrix}
-= \frac{e^{i\varphi/2}}{2}\begin{bmatrix}
-1 + e^{-i\varphi} & -(1 - e^{-i\varphi})\\
-1 - e^{-i\varphi} & 1 + e^{-i\varphi}
-\end{bmatrix},
+B = B\left(\frac{\pi}{4}\right) = \frac{1}{\sqrt{2}}
+\left[\begin{array}{cc}1 & -1\\ 1 & 1\end{array}\right],
+\qquad
+B^{T} = \frac{1}{\sqrt{2}}
+\left[\begin{array}{cc}1 & 1\\ -1 & 1\end{array}\right],
 \]
-a rotation about $\hat y$ by angle $\varphi$ (up to phase):
-$U = e^{i\varphi/2}R_y(\varphi)$. Small phase shifts $\varphi$ in one arm
-are thus converted by the second beamsplitter into measurable population
-differences between the output rails.
+and $BB^{T} = I$ since $B$ is orthogonal. The second beamsplitter in
+the circuit is drawn transversally (its rails cross), so it performs
+$B^{T}$ when the output amplitudes are read off in the same top/bottom
+order as the inputs.
+
+\emph{(1)} Without the phase shifter the circuit performs
+\[
+B^{T}B = I,
+\]
+i.e.\ it is the identity operation: the two beamsplitters recombine
+the two paths perfectly, and the photon always leaves on the rail it
+entered on. (Note that $B^{2} = \left[\begin{array}{cc}0 &
+-1\\ 1 & 0\end{array}\right] \ne I$ would result if both beamsplitters
+had the same orientation; the transversal drawing of the second one is
+what makes the circuit the identity.)
+
+\emph{(2)} With the phase shifter $P(\varphi) =
+\mathrm{diag}(e^{i\varphi}, 1)$ on the top rail (Exercise 7.7), the
+circuit performs
+\[
+U = B^{T}P(\varphi)B
+= \frac{1}{2}\left[\begin{array}{cc}1 & 1\\ -1 &
+1\end{array}\right]
+\left[\begin{array}{cc}e^{i\varphi} & 0\\ 0 & 1\end{array}\right]
+\left[\begin{array}{cc}1 & -1\\ 1 & 1\end{array}\right],
+\]
+\[
+U = \frac{1}{2}\left[\begin{array}{cc}e^{i\varphi} + 1 & -e^{i\varphi}
++ 1\\ -e^{i\varphi} + 1 & e^{i\varphi} + 1\end{array}\right]
+= e^{i\varphi/2}\left[\begin{array}{cc}
+\cos\frac{\varphi}{2} & -i\sin\frac{\varphi}{2}\\
+-i\sin\frac{\varphi}{2} & \cos\frac{\varphi}{2}
+\end{array}\right],
+\]
+\[
+U = e^{i\varphi/2}\,R_{x}(\varphi),
+\]
+a rotation by $\varphi$ about the $\hat{x}$ axis (up to the global
+phase $e^{i\varphi/2}$), where $R_{x}(\theta) = e^{-i\theta X/2}$
+is the usual rotation operator. This is the principle of the
+Mach--Zehnder interferometer: an unknown phase shift $\varphi$
+accumulated in one arm is converted by the second beamsplitter into a
+population difference between the two output rails, since the
+probabilities of leaving on the two rails are
+$\cos^{2}(\varphi/2)$ and $\sin^{2}(\varphi/2)$.
 \end{solutionbox}
 
 \bigskip
