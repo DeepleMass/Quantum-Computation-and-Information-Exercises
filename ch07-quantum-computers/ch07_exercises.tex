@@ -1556,31 +1556,51 @@ This is refocusing, the mechanism behind the spin echo.
 \bigskip
 
 % ============================================================
-\begin{ncexercise}{Exercise 7.39: (Refocusing arbitrary single spin
-Hamiltonians)}
-Is there a sequence of unitary transformations which can refocus
-$H_{\mathrm{sys}} = \sum_k c_k\sigma_k$ for any choice of the $c_k$?
+\begin{ncexercise}{Exercise 7.39: (Three-dimensional refocusing)}
+What set of pulses can be used to refocus evolution under any single
+spin Hamiltonian $H = \sum_k c_k\sigma_k$, i.e.\ one whose axis
+$(c_x, c_y, c_z)$ is not known in advance?
 \end{ncexercise}
 
 \begin{solutionbox}
-Yes. Let $\hat c = \vec c/|\vec c|$ be the effective field direction. A
-$\pi$ rotation $R = e^{-i\pi\hat n\cdot\vec\sigma/2}$ about any axis
-$\hat n \perp \hat c$ anticommutes with $H$: since
-$R\hat c\cdot\vec\sigma R^\dagger$ reflects $\hat c$ through the plane
-perpendicular to $\hat n$, it sends
-$\hat c\cdot\vec\sigma \to -\hat c\cdot\vec\sigma$, hence
-$R H R^\dagger = -H$. The spin echo sandwich
+No single $\pi$ pulse refocuses an arbitrary Hamiltonian: a $\pi$
+rotation about $\hat n$ flips exactly the two Pauli components
+perpendicular to $\hat n$ and leaves the component along $\hat n$
+invariant, so it works only if the field direction is known
+($\hat n \perp \hat c$, giving $RHR^{\dagger} = -H$, the ordinary spin
+echo). For an unknown axis, interleave \emph{three} $\pi$ pulses about
+different axes with the free evolution: divide the total time $t$
+into four equal intervals and apply
 \[
-R\,e^{-iHt}R^\dagger\,e^{-iHt} = e^{+iHt}e^{-iHt} = I
+e^{-iHt/4}\;R_x(\pi)\;e^{-iHt/4}\;R_y(\pi)\;e^{-iHt/4}\;R_z(\pi)\;
+e^{-iHt/4},
 \]
-refocuses the evolution exactly, for arbitrary $c_k$ (the durations of
-the pulses are assumed negligible compared to the evolution). If the
-axis $\hat c$ is not known precisely, one can instead interleave $\pi$
-pulses about $\hat x$, $\hat y$ and $\hat z$: each conjugation flips two
-of the three Pauli components, and the average over a full cycle of such
-pulses leaves only the component(s) common to all conjugations, which
-can be made to vanish by choosing the pulse set appropriately. This is
-the principle behind magic echo and WAHUHA-type sequences.
+with $R_k(\pi) = -i\sigma_k$ (ideal, instantaneous pulses). In the
+zeroth-order average Hamiltonian approximation the cycle is governed
+by the average of the Hamiltonian as seen in the four intervals, i.e.\
+of $H$, $R_x(\pi)HR_x^{\dagger}(\pi) = R_x(\pi)HR_x(\pi)$,
+$R_y(\pi)HR_y(\pi)$ and $R_z(\pi)HR_z(\pi)$:
+\[
+R_x(\pi)HR_x(\pi) = c_x\sigma_x - c_y\sigma_y - c_z\sigma_z,
+\]
+\[
+R_y(\pi)HR_y(\pi) = -c_x\sigma_x + c_y\sigma_y - c_z\sigma_z,
+\]
+\[
+R_z(\pi)HR_z(\pi) = -c_x\sigma_x - c_y\sigma_y + c_z\sigma_z.
+\]
+Summing the four Hamiltonians,
+\[
+H + R_xHR_x + R_yHR_y + R_zHR_z = 0,
+\]
+since every coefficient appears twice with $+$ and twice with $-$:
+the average Hamiltonian vanishes identically, for \emph{any} values of
+$c_x, c_y, c_z$. The three-axis $\pi$ pulse cycle thus refocuses
+arbitrary single spin evolution, exactly in the ideal-pulse limit (and
+to zeroth order in the pulse durations; residual errors are of order
+$t_{\mathrm{pulse}}/t$, and higher-order corrections are handled by
+symmetrized variants, as in WAHUHA-type sequences used to average out
+dipolar couplings in solids).
 \end{solutionbox}
 
 \bigskip
